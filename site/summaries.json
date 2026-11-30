@@ -1,34 +1,40 @@
 {
   "2026-11-29": {
-    "commit_count": 72,
-    "relevant_commit_count": 28,
-    "relevant_signature": "740441,740453,740461,740465,740467,740468,740469,740470,740471,740475,740481,740496,740497,740506,740509,740517,740529,740530,740563,740635,740638,740640,740643,740644,740645,740648,740649,740650",
+    "commit_count": 88,
+    "relevant_commit_count": 32,
+    "relevant_signature": "740441,740453,740461,740465,740467,740468,740469,740470,740471,740475,740481,740496,740497,740506,740509,740517,740529,740530,740563,740635,740638,740640,740643,740644,740645,740648,740649,740650,740666,740667,740673,740687",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Extraction & Night Ops",
+        "title": "Extraction & Outpost",
         "items": [
           {
-            "text": "Night‑time alarm responses now search the surrounding area instead of pinpointing raiders, making nighttime extractions less predictable.",
+            "text": "Reduced the volume of the balloon signal alarm.",
+            "commit_ids": [
+              740465
+            ]
+          },
+          {
+            "text": "Alarms now search the surrounding area at night instead of pinpointing raider locations.",
             "commit_ids": [
               740467
             ]
           },
           {
-            "text": "Guards can spot raiders carrying a light at daylight range during night, changing detection mechanics.",
-            "commit_ids": [
-              740469
-            ]
-          },
-          {
-            "text": "Extraction UI now displays raid time of day and weather, and grants a night‑loot bonus for raids after dark.",
+            "text": "Extraction panel now shows each raid’s time of day and weather, and grants a night loot bonus.",
             "commit_ids": [
               740468
             ]
           },
           {
-            "text": "Partially completed jobs are reset in the hub if the raider extracts, fixing a progression issue.",
+            "text": "At night, guards can see raiders holding a light from daylight range.",
+            "commit_ids": [
+              740469
+            ]
+          },
+          {
+            "text": "When a raider extracts a partially completed job, the job restarts in the hub.",
             "commit_ids": [
               740475
             ]
@@ -36,10 +42,10 @@
         ]
       },
       {
-        "title": "Companion & Inventory",
+        "title": "Dogs",
         "items": [
           {
-            "text": "Dog harness now includes a storage container, letting dogs carry items for you.",
+            "text": "Dogs can now carry items via a container on their harnesses.",
             "commit_ids": [
               740529
             ]
@@ -47,48 +53,24 @@
         ]
       },
       {
-        "title": "UI & Stability",
+        "title": "UI & Inventory",
         "items": [
           {
-            "text": "Fixed a crash when selecting the hammer in the item panel and ensured blueprint items appear correctly in the item splitter panel.",
+            "text": "Fixed a crash that could occur when selecting a hammer in the item panel.",
             "commit_ids": [
-              740649,
+              740649
+            ]
+          },
+          {
+            "text": "Item splitter now correctly displays blueprint items.",
+            "commit_ids": [
               740650
             ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Quality of Life",
-        "items": [
-          {
-            "text": "Blueprints now display correctly in the item panel instead of a blank paper.",
-            "commit_ids": [
-              740645
-            ]
           },
           {
-            "text": "Dragging blueprints shows the paper background as intended.",
+            "text": "Combined health, water, and food gauges into a single HUD panel for clearer monitoring.",
             "commit_ids": [
-              740644
-            ]
-          },
-          {
-            "text": "Cursor correctly changes when hovering over interactive versus non‑interactive UI elements.",
-            "commit_ids": [
-              740635
-            ]
-          },
-          {
-            "text": "Hovering over settings tabs in panels is now responsive, eliminating lag.",
-            "commit_ids": [
-              740497
-            ]
-          },
-          {
-            "text": "Panel dropdowns open in the proper direction, fixing upward‑opening glitches.",
-            "commit_ids": [
-              740496
+              740673
             ]
           }
         ]
@@ -97,21 +79,56 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "NPC procedural look‑at distance culling works again, preventing endless looking at distant targets.",
+            "text": "NPCs' procedural look‑at now respects distance culling and properly disables when out of range, fixing visual oddities.",
             "commit_ids": [
               740563
             ]
           },
           {
-            "text": "Stock Check and Second Opinion dialogues are now approved and live, adding new conversation options.",
+            "text": "New Stock Check and Second Opinion dialogues are now live, adding fresh conversation options.",
             "commit_ids": [
               740471
             ]
           },
           {
-            "text": "Third‑person shoulder view and vehicle camera have smoother movement and refined spring dynamics, improving overall feel and responsiveness.",
+            "text": "Third‑person shoulder view and vehicle camera have been tuned for smoother movement and more responsive spring dynamics, improving overall feel and performance.",
             "commit_ids": [
               740481
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & UX",
+        "items": [
+          {
+            "text": "Blueprints display correctly in the item panel instead of a blank paper.",
+            "commit_ids": [
+              740645
+            ]
+          },
+          {
+            "text": "Dragged blueprints retain their paper background while moving.",
+            "commit_ids": [
+              740644
+            ]
+          },
+          {
+            "text": "Cursor no longer changes incorrectly when hovering over non‑interactable UI elements.",
+            "commit_ids": [
+              740635
+            ]
+          },
+          {
+            "text": "Hover delay on panels settings tabs fixed, making navigation snappier.",
+            "commit_ids": [
+              740497
+            ]
+          },
+          {
+            "text": "Panels dropdown menus now open in the correct direction, preventing downward expansion when they should open upward.",
+            "commit_ids": [
+              740496
             ]
           }
         ]
@@ -120,40 +137,18 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Extraction & Night Ops\n- Night‑time alarm responses now search the surrounding area instead of pinpointing raiders, making nighttime extractions less predictable.\n- Guards can spot raiders carrying a light at daylight range during night, changing detection mechanics.\n- Extraction UI now displays raid time of day and weather, and grants a night‑loot bonus for raids after dark.\n- Partially completed jobs are reset in the hub if the raider extracts, fixing a progression issue.\n\n### Companion & Inventory\n- Dog harness now includes a storage container, letting dogs carry items for you.\n\n### UI & Stability\n- Fixed a crash when selecting the hammer in the item panel and ensured blueprint items appear correctly in the item splitter panel.\n\n### UI & Quality of Life\n- Blueprints now display correctly in the item panel instead of a blank paper.\n- Dragging blueprints shows the paper background as intended.\n- Cursor correctly changes when hovering over interactive versus non‑interactive UI elements.\n- Hovering over settings tabs in panels is now responsive, eliminating lag.\n- Panel dropdowns open in the proper direction, fixing upward‑opening glitches.\n\n### Gameplay & Balance\n- NPC procedural look‑at distance culling works again, preventing endless looking at distant targets.\n- Stock Check and Second Opinion dialogues are now approved and live, adding new conversation options.\n- Third‑person shoulder view and vehicle camera have smoother movement and refined spring dynamics, improving overall feel and responsiveness.",
+    "summary": "### Extraction & Outpost\n- Reduced the volume of the balloon signal alarm.\n- Alarms now search the surrounding area at night instead of pinpointing raider locations.\n- Extraction panel now shows each raid’s time of day and weather, and grants a night loot bonus.\n- At night, guards can see raiders holding a light from daylight range.\n- When a raider extracts a partially completed job, the job restarts in the hub.\n\n### Dogs\n- Dogs can now carry items via a container on their harnesses.\n\n### UI & Inventory\n- Fixed a crash that could occur when selecting a hammer in the item panel.\n- Item splitter now correctly displays blueprint items.\n- Combined health, water, and food gauges into a single HUD panel for clearer monitoring.\n\n### Gameplay & Balance\n- NPCs' procedural look‑at now respects distance culling and properly disables when out of range, fixing visual oddities.\n- New Stock Check and Second Opinion dialogues are now live, adding fresh conversation options.\n- Third‑person shoulder view and vehicle camera have been tuned for smoother movement and more responsive spring dynamics, improving overall feel and performance.\n\n### UI & UX\n- Blueprints display correctly in the item panel instead of a blank paper.\n- Dragged blueprints retain their paper background while moving.\n- Cursor no longer changes incorrectly when hovering over non‑interactable UI elements.\n- Hover delay on panels settings tabs fixed, making navigation snappier.\n- Panels dropdown menus now open in the correct direction, preventing downward expansion when they should open upward.",
     "new_items": [
       {
-        "text": "Fixed a crash when selecting the hammer in the item panel and ensured blueprint items appear correctly in the item splitter panel.",
+        "text": "Combined health, water, and food gauges into a single HUD panel for clearer monitoring.",
         "commit_ids": [
-          740649,
-          740650
+          740673
         ],
-        "section": "UI & Stability"
-      },
-      {
-        "text": "Blueprints now display correctly in the item panel instead of a blank paper.",
-        "commit_ids": [
-          740645
-        ],
-        "section": "UI & Quality of Life"
-      },
-      {
-        "text": "Dragging blueprints shows the paper background as intended.",
-        "commit_ids": [
-          740644
-        ],
-        "section": "UI & Quality of Life"
-      },
-      {
-        "text": "Cursor correctly changes when hovering over interactive versus non‑interactive UI elements.",
-        "commit_ids": [
-          740635
-        ],
-        "section": "UI & Quality of Life"
+        "section": "UI & Inventory"
       }
     ],
-    "new_relevant_count": 5,
-    "new_summary": "- Fixed a crash when selecting the hammer in the item panel and ensured blueprint items appear correctly in the item splitter panel.\n- Blueprints now display correctly in the item panel instead of a blank paper.\n- Dragging blueprints shows the paper background as intended.\n- Cursor correctly changes when hovering over interactive versus non‑interactive UI elements."
+    "new_relevant_count": 1,
+    "new_summary": "- Combined health, water, and food gauges into a single HUD panel for clearer monitoring."
   },
   "2026-11-28": {
     "commit_count": 78,
