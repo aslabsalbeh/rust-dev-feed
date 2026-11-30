@@ -248,35 +248,81 @@
     "new_summary": ""
   },
   "2026-11-27": {
-    "commit_count": 170,
-    "relevant_commit_count": 62,
-    "relevant_signature": "739598,739599,739600,739601,739608,739609,739610,739611,739612,739613,739614,739615,739616,739627,739640,739648,739655,739689,739690,739691,739712,739718,739736,739748,739797,739798,739799,739800,739801,739802,739803,739804,739805,739818,739847,739879,739880,739896,739927,739937,739943,739944,739951,739953,739954,739955,739956,739958,739968,739969,739970,740000,740011,740037,740057,740079,740086,740088,740111,740116,740123,740172",
+    "commit_count": 164,
+    "relevant_commit_count": 58,
+    "relevant_signature": "739608,739609,739610,739611,739612,739613,739614,739615,739616,739627,739640,739648,739655,739689,739690,739691,739712,739718,739736,739748,739797,739798,739799,739800,739801,739802,739803,739804,739805,739818,739847,739879,739880,739896,739927,739937,739943,739944,739951,739953,739954,739955,739956,739958,739968,739969,739970,740000,740011,740037,740057,740079,740086,740088,740111,740116,740123,740172",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Structures & Combat",
+        "title": "Companion Dogs",
         "items": [
           {
-            "text": "Balloon platform size reduced and now has its own signal alarm.",
+            "text": "Improved heel responsiveness, realistic acceleration and turning, refined seek behavior with reliable sniffing of sleeping bags, players and animal corpses, enhanced fetch mechanics, and smoother free‑roam movement (reduced exaggerated leaning and eliminated turning on the spot).",
             "commit_ids": [
-              739599
+              739689,
+              739690,
+              739691,
+              739968
+            ]
+          }
+        ]
+      },
+      {
+        "title": "World Interactions",
+        "items": [
+          {
+            "text": "Restored proper interaction with tattoo chairs by fixing missing colliders.",
+            "commit_ids": [
+              739712
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rust+ Mobile Integration",
+        "items": [
+          {
+            "text": "Fixed the Rust+ server pairing screen to allow pairing attempts even without push‑enabled devices and to display an error when push notification fails.",
+            "commit_ids": [
+              739847
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cosmetics – Tattoos",
+        "items": [
+          {
+            "text": "Fixed a bug where tattoos could persist through a server wipe if the player was dead at wipe time.",
+            "commit_ids": [
+              739927
             ]
           },
           {
-            "text": "Balloon console can be typed at while its door opens, and the computer now hums.",
+            "text": "Added quality‑of‑life improvements for tattoos, including a new artist stool to aid placement.",
             "commit_ids": [
-              739600
+              740011
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Combat & Damage",
+        "items": [
           {
-            "text": "Open doors now take full explosive splash damage based on their actual colliders, fixing previous reduced damage.",
+            "text": "Open doors now take full explosive splash damage like closed doors, with splash calculations using the door's colliders.",
             "commit_ids": [
               740079
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Building & Placement",
+        "items": [
           {
-            "text": "Large furnaces and water catchers can no longer be placed under conditional triangle roofs when placed first; they require floor grills or placement outside.",
+            "text": "Large furnaces and large water catchers can no longer be placed under conditional triangle roofs when placed first; they now require floor grills or placement outside those roofs.",
             "commit_ids": [
               740123
             ]
@@ -284,54 +330,24 @@
         ]
       },
       {
-        "title": "Dog AI & Behavior",
+        "title": "Bug Fixes",
         "items": [
           {
-            "text": "Heel command more responsive, seek behavior refined, fetch enhanced, and dogs can now sniff sleeping bags, players, and animal corpses; distance confusion bug fixed.",
+            "text": "Fixed a memory leak that could crash the UI and stopped downed players from being unintentionally removed from UI screens.",
             "commit_ids": [
-              739689,
-              739690,
-              739691
+              739970
             ]
           },
           {
-            "text": "Free‑roam dogs have reduced exaggerated leaning, no longer turn on the spot, and now play idle animations when stopped.",
+            "text": "Stopped chat emoji videos in panels from continuing to play after a player disconnects.",
             "commit_ids": [
-              739968
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Player Appearance & Customization",
-        "items": [
-          {
-            "text": "Tattoos now correctly disappear on server wipe, fixing the bug where they survived when dead.",
-            "commit_ids": [
-              739927
+              739937
             ]
           },
           {
-            "text": "Added artist stool and other tattoo system improvements for easier customization.",
+            "text": "Corrected the raid window timer to display the accurate remaining raid time.",
             "commit_ids": [
-              740011
-            ]
-          },
-          {
-            "text": "Undergarments button now responds to clicks.",
-            "commit_ids": [
-              739598
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Rust+ Mobile App",
-        "items": [
-          {
-            "text": "Pairing screen now shows an error when trying to pair without any push‑enabled devices, instead of silently failing.",
-            "commit_ids": [
-              739847
+              739748
             ]
           }
         ]
@@ -340,55 +356,15 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Fixed a memory leak that could cause UI crashes and prevented downed players from being unexpectedly removed from the UI.",
-            "commit_ids": [
-              739970
-            ]
-          },
-          {
-            "text": "Corrected the raid window timer, ensuring the countdown displays accurately for players.",
-            "commit_ids": [
-              739748
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Performance & Stability",
-        "items": [
-          {
-            "text": "Resolved a DLSS startup issue that could hang the GPU, improving game launch stability for DLSS users.",
-            "commit_ids": [
-              739609
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Quality of Life",
-        "items": [
-          {
-            "text": "Item option icons now display correctly when panels are active.",
+            "text": "Item option icons now appear correctly when panels are enabled, fixing inventory visibility issues.",
             "commit_ids": [
               740116
             ]
           },
           {
-            "text": "Panels chat emoji videos stop correctly instead of looping until disconnect.",
+            "text": "DLSS no longer hangs the GPU on game start; a new preset setting and safety checks improve stability for DLSS users.",
             "commit_ids": [
-              739937
-            ]
-          },
-          {
-            "text": "Tattoo chairs now have proper colliders, restoring interaction.",
-            "commit_ids": [
-              739712
-            ]
-          },
-          {
-            "text": "Balloon signal alarm volume and pitch tuned for clearer audio cues.",
-            "commit_ids": [
-              739601
+              739609
             ]
           }
         ]
@@ -397,7 +373,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Structures & Combat\n- Balloon platform size reduced and now has its own signal alarm.\n- Balloon console can be typed at while its door opens, and the computer now hums.\n- Open doors now take full explosive splash damage based on their actual colliders, fixing previous reduced damage.\n- Large furnaces and water catchers can no longer be placed under conditional triangle roofs when placed first; they require floor grills or placement outside.\n\n### Dog AI & Behavior\n- Heel command more responsive, seek behavior refined, fetch enhanced, and dogs can now sniff sleeping bags, players, and animal corpses; distance confusion bug fixed.\n- Free‑roam dogs have reduced exaggerated leaning, no longer turn on the spot, and now play idle animations when stopped.\n\n### Player Appearance & Customization\n- Tattoos now correctly disappear on server wipe, fixing the bug where they survived when dead.\n- Added artist stool and other tattoo system improvements for easier customization.\n- Undergarments button now responds to clicks.\n\n### Rust+ Mobile App\n- Pairing screen now shows an error when trying to pair without any push‑enabled devices, instead of silently failing.\n\n### Gameplay & Balance\n- Fixed a memory leak that could cause UI crashes and prevented downed players from being unexpectedly removed from the UI.\n- Corrected the raid window timer, ensuring the countdown displays accurately for players.\n\n### Performance & Stability\n- Resolved a DLSS startup issue that could hang the GPU, improving game launch stability for DLSS users.\n\n### Quality of Life\n- Item option icons now display correctly when panels are active.\n- Panels chat emoji videos stop correctly instead of looping until disconnect.\n- Tattoo chairs now have proper colliders, restoring interaction.\n- Balloon signal alarm volume and pitch tuned for clearer audio cues.",
+    "summary": "### Companion Dogs\n- Improved heel responsiveness, realistic acceleration and turning, refined seek behavior with reliable sniffing of sleeping bags, players and animal corpses, enhanced fetch mechanics, and smoother free‑roam movement (reduced exaggerated leaning and eliminated turning on the spot).\n\n### World Interactions\n- Restored proper interaction with tattoo chairs by fixing missing colliders.\n\n### Rust+ Mobile Integration\n- Fixed the Rust+ server pairing screen to allow pairing attempts even without push‑enabled devices and to display an error when push notification fails.\n\n### Cosmetics – Tattoos\n- Fixed a bug where tattoos could persist through a server wipe if the player was dead at wipe time.\n- Added quality‑of‑life improvements for tattoos, including a new artist stool to aid placement.\n\n### Combat & Damage\n- Open doors now take full explosive splash damage like closed doors, with splash calculations using the door's colliders.\n\n### Building & Placement\n- Large furnaces and large water catchers can no longer be placed under conditional triangle roofs when placed first; they now require floor grills or placement outside those roofs.\n\n### Bug Fixes\n- Fixed a memory leak that could crash the UI and stopped downed players from being unintentionally removed from UI screens.\n- Stopped chat emoji videos in panels from continuing to play after a player disconnects.\n- Corrected the raid window timer to display the accurate remaining raid time.\n\n### Gameplay & Balance\n- Item option icons now appear correctly when panels are enabled, fixing inventory visibility issues.\n- DLSS no longer hangs the GPU on game start; a new preset setting and safety checks improve stability for DLSS users.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
