@@ -6,55 +6,59 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 01 Dec 2026 14:18:05 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:18:25 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 01</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;144 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;174 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741519"&gt;Updated floor colliders for twig, space station, and scrap king structures, fixing collision issues when building or moving on them.&lt;/li&gt;
-&lt;li data-rust-commits="741524"&gt;Tattoo system improvements: autosave now works on exit, handcuffs function correctly when seated, stools block item pickup, underwear defaults correctly, hand‑shaking pose fixed, and keyboard shortcut UI issue resolved.&lt;/li&gt;
-&lt;li data-rust-commits="741482"&gt;Female players can now equip clothing variants, expanding wardrobe options for all genders.&lt;/li&gt;
+&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Server‑authoritative melee system adds swept‑arc attacks, stances, shield profiles and training dummies for practice, improving hit detection and block mechanics.&lt;/li&gt;
+&lt;li data-rust-commits="741608,741609"&gt;Hatchet and pickaxe are now usable melee weapons and a dedicated melee arena with tools rack, trees, and ore nodes provides a space for testing and practice.&lt;/li&gt;
+&lt;li data-rust-commits="741197,741524,741564"&gt;Handcuffs now work when seated (including in tattoo chairs) and pose issues are resolved; additional tattoo fixes include autosave on exit, stool pickup blocking, default underwear setting, hands‑shaking pose, and a keyboard‑shortcut UI bug.&lt;/li&gt;
+&lt;li data-rust-commits="741292,741301,741606,741607"&gt;Inventory loot panel selection now persists when slots change and generated panel code works correctly; server‑browser filter settings are retained across sessions.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Boats &amp;amp; Upgrades&lt;/h3&gt;
+&lt;h3&gt;Melee Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741349"&gt;Added sheet metal upgrade tier for player boat blocks, allowing stronger constructions.&lt;/li&gt;
-&lt;li data-rust-commits="741350,741351,741352"&gt;Overhauled boat repair calculations: pricing now reflects each block&amp;#x27;s condition and retained metal, and unrecorded damage is repaired using full material cost, eliminating zero‑cost repairs.&lt;/li&gt;
+&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Server‑authoritative melee system adds swept‑arc attacks, stances, shield profiles and training dummies for practice, improving hit detection and block mechanics.&lt;/li&gt;
+&lt;li data-rust-commits="741608,741609"&gt;Hatchet and pickaxe are now usable melee weapons and a dedicated melee arena with tools rack, trees, and ore nodes provides a space for testing and practice.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Building &amp;amp; Structure&lt;/h3&gt;
+&lt;h3&gt;Boats&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741361"&gt;Fixed placement rules so walls and raised foundations can no longer be placed too close together, restoring proper blocking.&lt;/li&gt;
-&lt;li data-rust-commits="741519"&gt;Updated floor colliders for twig, space station, and scrap king structures, fixing collision issues when building or moving on them.&lt;/li&gt;
+&lt;li data-rust-commits="741349,741350,741351,741352"&gt;Added a sheet‑metal upgrade tier and reworked repair costs to charge per damaged block while preserving metal mass; repairs now use the whole boat’s material cost, skip zero‑round items, and prevent grade changes on finished boats, fixing unrecorded damage.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Server &amp;amp; UI&lt;/h3&gt;
+&lt;h3&gt;Building &amp;amp; Placement&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741334,741335"&gt;Verified server tag is now visible to all players, ensuring server status is correctly displayed.&lt;/li&gt;
-&lt;li data-rust-commits="741292"&gt;Loot panel selections are preserved when slot contents change, preventing accidental deselection.&lt;/li&gt;
-&lt;li data-rust-commits="741363"&gt;Server kick messages no longer expose raw tokens, showing a clean user‑friendly notice.&lt;/li&gt;
+&lt;li data-rust-commits="741361,741519"&gt;Walls and raised foundations can no longer be placed too close, preventing overlapping, and floor colliders for twig, space station, and scrap‑king blocks have been updated to improve movement and placement interactions.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741417"&gt;Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior.&lt;/li&gt;
+&lt;li data-rust-commits="741417"&gt;Critters that got stuck in flee loops (e.g., crabs trying to flee into water) are fixed, reducing AI processing load and eliminating odd stuck behavior.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay Systems&lt;/h3&gt;
+&lt;h3&gt;Tattoo &amp;amp; Handcuff&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741524"&gt;Tattoo system improvements: autosave now works on exit, handcuffs function correctly when seated, stools block item pickup, underwear defaults correctly, hand‑shaking pose fixed, and keyboard shortcut UI issue resolved.&lt;/li&gt;
+&lt;li data-rust-commits="741197,741524,741564"&gt;Handcuffs now work when seated (including in tattoo chairs) and pose issues are resolved; additional tattoo fixes include autosave on exit, stool pickup blocking, default underwear setting, hands‑shaking pose, and a keyboard‑shortcut UI bug.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;UI Improvements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741482"&gt;Female players can now equip clothing variants, expanding wardrobe options for all genders.&lt;/li&gt;
+&lt;li data-rust-commits="741292,741301,741606,741607"&gt;Inventory loot panel selection now persists when slots change and generated panel code works correctly; server‑browser filter settings are retained across sessions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Cosmetics&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741482"&gt;Female characters can now equip the full range of clothing items, as female-specific variants have been added.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741298"&gt;Loot panels now show the looted entity’s name as the panel title, clarifying what was collected.&lt;/li&gt;
+&lt;li data-rust-commits="741363"&gt;Kick messages from verified servers no longer expose raw authentication tokens.&lt;/li&gt;
+&lt;li data-rust-commits="741334"&gt;Verified server tags are now visible to all players, even those unable to join the server.&lt;/li&gt;
+&lt;li data-rust-commits="741298"&gt;Loot panels now display the name of the looted entity as the panel title.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 14:18:05 -0500</pubDate>
+      <pubDate>Tue, 01 Dec 2026 16:18:25 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Nov 30</title>
