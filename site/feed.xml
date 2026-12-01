@@ -6,36 +6,63 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 01 Dec 2026 08:17:31 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:18:11 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 01</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;42 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;117 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741292"&gt;Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.&lt;/li&gt;
-&lt;li data-rust-commits="741298"&gt;Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.&lt;/li&gt;
-&lt;li data-rust-commits="741296"&gt;Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.&lt;/li&gt;
-&lt;li data-rust-commits="741301"&gt;Loot panels now generate correctly, ensuring items display properly when looted.&lt;/li&gt;
-&lt;li data-rust-commits="741289"&gt;Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection.&lt;/li&gt;
+&lt;li data-rust-commits="741417"&gt;Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.&lt;/li&gt;
+&lt;li data-rust-commits="741482"&gt;Added female variants for clothing items, allowing female characters to wear them.&lt;/li&gt;
+&lt;li data-rust-commits="741415"&gt;Fixed foundation socket proximity issue, allowing building components to connect correctly.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;UI &amp;amp; Panels&lt;/h3&gt;
+&lt;h3&gt;Loot &amp;amp; UI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741292"&gt;Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.&lt;/li&gt;
-&lt;li data-rust-commits="741298"&gt;Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.&lt;/li&gt;
-&lt;li data-rust-commits="741296"&gt;Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.&lt;/li&gt;
+&lt;li data-rust-commits="741289,741292,741293,741298,741301"&gt;Fixed loot panel interaction issues: clicks no longer lost, selection persists across slot changes, correct titles for lantern panels and looted entities, and resolved generated panel code errors.&lt;/li&gt;
+&lt;li data-rust-commits="741290,741299,741300,741295,741296"&gt;Unified loot panel styling and migrated Dropbox and mailbox panels to the new system; moved code lock UI onto the shared dialog frame with proper keypad routing.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;Server Tag Visibility&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741301"&gt;Loot panels now generate correctly, ensuring items display properly when looted.&lt;/li&gt;
-&lt;li data-rust-commits="741289"&gt;Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection.&lt;/li&gt;
+&lt;li data-rust-commits="741334,741335"&gt;Restored visibility of the verified server tag for all players and renamed it from premium to verified.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Boats &amp;amp; Watercraft&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741349"&gt;Added a sheet metal upgrade tier for player boat blocks with greybox skins.&lt;/li&gt;
+&lt;li data-rust-commits="741350,741351,741352"&gt;Repair costs now scale with the number of damaged blocks, retain metal mass on small boats, each damaged block charges its own repair rate, grade changes are blocked on finished boats, and repairs use the boat&amp;#x27;s own materials while skipping ineffective items.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Building &amp;amp; Foundations&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741361"&gt;Walls and raised foundations now correctly block placement when too close, eliminating false placement rejections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;AI &amp;amp; Wildlife&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741417"&gt;Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Clothing &amp;amp; Appearance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741482"&gt;Added female variants for clothing items, allowing female characters to wear them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741415"&gt;Fixed foundation socket proximity issue, allowing building components to connect correctly.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quality of Life &amp;amp; UI&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741363"&gt;Fixed verified server kick messages to no longer display raw tokens, improving privacy/security.&lt;/li&gt;
+&lt;li data-rust-commits="741344"&gt;Corrected skin viewer display: cloth sash no longer appears on characters.&lt;/li&gt;
+&lt;li data-rust-commits="741343"&gt;Fixed skin viewer zoom bug that made tattoos appear too close in fullscreen, restoring proper view.&lt;/li&gt;
+&lt;li data-rust-commits="741340"&gt;Resolved skin viewer shadow rendering issue at 4K resolution, preventing visual glitches.&lt;/li&gt;
+&lt;li data-rust-commits="741237"&gt;Fixed blotchy tattoo rendering at the forehead UV seam, ensuring clean tattoo appearance.&lt;/li&gt;
+&lt;li data-rust-commits="741197"&gt;Applied multiple tattoo gun fixes, improving tattoo placement and stability.&lt;/li&gt;
+&lt;li data-rust-commits="741196"&gt;Fixed head IK gesture animations, restoring proper head movement during gestures.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 08:17:31 -0500</pubDate>
+      <pubDate>Tue, 01 Dec 2026 12:18:11 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Nov 30</title>

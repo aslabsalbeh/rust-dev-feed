@@ -1,47 +1,154 @@
 {
   "2026-12-01": {
-    "commit_count": 42,
-    "relevant_commit_count": 15,
-    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301",
+    "commit_count": 117,
+    "relevant_commit_count": 63,
+    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301,741334,741335,741338,741340,741343,741344,741345,741349,741350,741351,741352,741359,741360,741361,741363,741405,741415,741416,741417,741418,741419,741421,741426,741444,741445,741459,741468,741469,741470,741471,741472,741473,741474,741475,741476,741477,741478,741479,741480,741481,741482,741483,741484,741485,741486,741487,741488,741489",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "UI & Panels",
+        "title": "Loot & UI",
         "items": [
           {
-            "text": "Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.",
+            "text": "Fixed loot panel interaction issues: clicks no longer lost, selection persists across slot changes, correct titles for lantern panels and looted entities, and resolved generated panel code errors.",
             "commit_ids": [
-              741292
+              741289,
+              741292,
+              741293,
+              741298,
+              741301
             ]
           },
           {
-            "text": "Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.",
+            "text": "Unified loot panel styling and migrated Dropbox and mailbox panels to the new system; moved code lock UI onto the shared dialog frame with proper keypad routing.",
             "commit_ids": [
-              741298
-            ]
-          },
-          {
-            "text": "Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.",
-            "commit_ids": [
+              741290,
+              741299,
+              741300,
+              741295,
               741296
             ]
           }
         ]
       },
       {
-        "title": "UI & Quality of Life",
+        "title": "Server Tag Visibility",
         "items": [
           {
-            "text": "Loot panels now generate correctly, ensuring items display properly when looted.",
+            "text": "Restored visibility of the verified server tag for all players and renamed it from premium to verified.",
             "commit_ids": [
-              741301
+              741334,
+              741335
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Boats & Watercraft",
+        "items": [
+          {
+            "text": "Added a sheet metal upgrade tier for player boat blocks with greybox skins.",
+            "commit_ids": [
+              741349
             ]
           },
           {
-            "text": "Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection.",
+            "text": "Repair costs now scale with the number of damaged blocks, retain metal mass on small boats, each damaged block charges its own repair rate, grade changes are blocked on finished boats, and repairs use the boat's own materials while skipping ineffective items.",
             "commit_ids": [
-              741289
+              741350,
+              741351,
+              741352
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Building & Foundations",
+        "items": [
+          {
+            "text": "Walls and raised foundations now correctly block placement when too close, eliminating false placement rejections.",
+            "commit_ids": [
+              741361
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI & Wildlife",
+        "items": [
+          {
+            "text": "Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.",
+            "commit_ids": [
+              741417
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clothing & Appearance",
+        "items": [
+          {
+            "text": "Added female variants for clothing items, allowing female characters to wear them.",
+            "commit_ids": [
+              741482
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Fixed foundation socket proximity issue, allowing building components to connect correctly.",
+            "commit_ids": [
+              741415
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life & UI",
+        "items": [
+          {
+            "text": "Fixed verified server kick messages to no longer display raw tokens, improving privacy/security.",
+            "commit_ids": [
+              741363
+            ]
+          },
+          {
+            "text": "Corrected skin viewer display: cloth sash no longer appears on characters.",
+            "commit_ids": [
+              741344
+            ]
+          },
+          {
+            "text": "Fixed skin viewer zoom bug that made tattoos appear too close in fullscreen, restoring proper view.",
+            "commit_ids": [
+              741343
+            ]
+          },
+          {
+            "text": "Resolved skin viewer shadow rendering issue at 4K resolution, preventing visual glitches.",
+            "commit_ids": [
+              741340
+            ]
+          },
+          {
+            "text": "Fixed blotchy tattoo rendering at the forehead UV seam, ensuring clean tattoo appearance.",
+            "commit_ids": [
+              741237
+            ]
+          },
+          {
+            "text": "Applied multiple tattoo gun fixes, improving tattoo placement and stability.",
+            "commit_ids": [
+              741197
+            ]
+          },
+          {
+            "text": "Fixed head IK gesture animations, restoring proper head movement during gestures.",
+            "commit_ids": [
+              741196
             ]
           }
         ]
@@ -50,46 +157,32 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### UI & Panels\n- Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.\n- Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.\n- Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.\n\n### UI & Quality of Life\n- Loot panels now generate correctly, ensuring items display properly when looted.\n- Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection.",
+    "summary": "### Loot & UI\n- Fixed loot panel interaction issues: clicks no longer lost, selection persists across slot changes, correct titles for lantern panels and looted entities, and resolved generated panel code errors.\n- Unified loot panel styling and migrated Dropbox and mailbox panels to the new system; moved code lock UI onto the shared dialog frame with proper keypad routing.\n\n### Server Tag Visibility\n- Restored visibility of the verified server tag for all players and renamed it from premium to verified.\n\n### Boats & Watercraft\n- Added a sheet metal upgrade tier for player boat blocks with greybox skins.\n- Repair costs now scale with the number of damaged blocks, retain metal mass on small boats, each damaged block charges its own repair rate, grade changes are blocked on finished boats, and repairs use the boat's own materials while skipping ineffective items.\n\n### Building & Foundations\n- Walls and raised foundations now correctly block placement when too close, eliminating false placement rejections.\n\n### AI & Wildlife\n- Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.\n\n### Clothing & Appearance\n- Added female variants for clothing items, allowing female characters to wear them.\n\n### Gameplay & Balance\n- Fixed foundation socket proximity issue, allowing building components to connect correctly.\n\n### Quality of Life & UI\n- Fixed verified server kick messages to no longer display raw tokens, improving privacy/security.\n- Corrected skin viewer display: cloth sash no longer appears on characters.\n- Fixed skin viewer zoom bug that made tattoos appear too close in fullscreen, restoring proper view.\n- Resolved skin viewer shadow rendering issue at 4K resolution, preventing visual glitches.\n- Fixed blotchy tattoo rendering at the forehead UV seam, ensuring clean tattoo appearance.\n- Applied multiple tattoo gun fixes, improving tattoo placement and stability.\n- Fixed head IK gesture animations, restoring proper head movement during gestures.",
     "new_items": [
       {
-        "text": "Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.",
+        "text": "Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.",
         "commit_ids": [
-          741292
+          741417
         ],
-        "section": "UI & Panels"
+        "section": "AI & Wildlife"
       },
       {
-        "text": "Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.",
+        "text": "Added female variants for clothing items, allowing female characters to wear them.",
         "commit_ids": [
-          741298
+          741482
         ],
-        "section": "UI & Panels"
+        "section": "Clothing & Appearance"
       },
       {
-        "text": "Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.",
+        "text": "Fixed foundation socket proximity issue, allowing building components to connect correctly.",
         "commit_ids": [
-          741296
+          741415
         ],
-        "section": "UI & Panels"
-      },
-      {
-        "text": "Loot panels now generate correctly, ensuring items display properly when looted.",
-        "commit_ids": [
-          741301
-        ],
-        "section": "UI & Quality of Life"
-      },
-      {
-        "text": "Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection.",
-        "commit_ids": [
-          741289
-        ],
-        "section": "UI & Quality of Life"
+        "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 5,
-    "new_summary": "- Fixed loot panel selection bug that caused items to be deselected when slots changed, improving looting reliability.\n- Loot panels now show the name of the looted entity as the panel title, making it easier to identify loot sources.\n- Code lock keypads now correctly open the appropriate UI panel, fixing interaction issues with code locks.\n- Loot panels now generate correctly, ensuring items display properly when looted.\n- Console command suggestions no longer lose clicks to the resize edge, restoring reliable selection."
+    "new_relevant_count": 3,
+    "new_summary": "- Fixed critters getting stuck in flee loops (e.g., crabs trying to flee into water), improving AI behavior and reducing processing load.\n- Added female variants for clothing items, allowing female characters to wear them.\n- Fixed foundation socket proximity issue, allowing building components to connect correctly."
   },
   "2026-11-30": {
     "commit_count": 107,

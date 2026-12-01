@@ -1,5 +1,605 @@
 [
   {
+    "id": 741489,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "ed575d",
+    "created": "2026-12-01T16:43:40.1",
+    "message": "Stop exporting subsurface transmission",
+    "user": "lamalove"
+  },
+  {
+    "id": 741488,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "ef2cf0",
+    "created": "2026-12-01T16:43:40",
+    "message": "Send a vehicle module's parts and a constructable's build stage again when they change in place",
+    "user": "lamalove"
+  },
+  {
+    "id": 741487,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "2427df",
+    "created": "2026-12-01T16:43:40",
+    "message": "Lay snow aprons onto the terrain, keep particles' fixed facings, export entities the manifest's prefab list misses, and aim the MLRS",
+    "user": "lamalove"
+  },
+  {
+    "id": 741486,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "6c193b",
+    "created": "2026-12-01T16:43:40",
+    "message": "Paint livestock coats per animal, light thin cloth and subsurface materials through from behind, and fix the tents, frames, sails, siege parts and far props the render audit found",
+    "user": "lamalove"
+  },
+  {
+    "id": 741485,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "636166",
+    "created": "2026-12-01T16:43:39.9",
+    "message": "Send per-entity looks and keep LOD levels and shadow modes in the export",
+    "user": "lamalove"
+  },
+  {
+    "id": 741484,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "ba3670",
+    "created": "2026-12-01T16:43:39.9",
+    "message": "Export entities' flag-driven and code-driven looks, round LOD distances up, and fix the materials, skinning and decals the render audit found",
+    "user": "lamalove"
+  },
+  {
+    "id": 741483,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "1f30d2",
+    "created": "2026-12-01T16:43:39.9",
+    "message": "Keep clothing's skin override meshes in its GLBs, tagged with the wearer's skin material they take, so they never show without the clothing over them",
+    "user": "lamalove"
+  },
+  {
+    "id": 741482,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "e1acd6",
+    "created": "2026-12-01T16:43:39.8",
+    "message": "Write clothing's female variants and mark the female skin sets, so female players can wear them",
+    "user": "lamalove"
+  },
+  {
+    "id": 741481,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "abac2e",
+    "created": "2026-12-01T16:43:39.8",
+    "message": "Write clothing's skin override meshes as their own piece, so mannequins can leave them out and keep their own body parts",
+    "user": "lamalove"
+  },
+  {
+    "id": 741480,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "c3bb95",
+    "created": "2026-12-01T16:43:39.8",
+    "message": "Document building skin colour indices, the player's LOD distances and how mannequins map them in the README",
+    "user": "lamalove"
+  },
+  {
+    "id": 741479,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "99f9fa",
+    "created": "2026-12-01T16:43:39.7",
+    "message": "Describe probes as off by default in the README, and name the entity retention setting it uses",
+    "user": "lamalove"
+  },
+  {
+    "id": 741478,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "7ab270",
+    "created": "2026-12-01T16:43:39.7",
+    "message": "Regenerate camerarenderer.proberadius's help",
+    "user": "lamalove"
+  },
+  {
+    "id": 741477,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "4f3fea",
+    "created": "2026-12-01T16:43:39.7",
+    "message": "Always animate the player model when posing mannequins, and write infinite distances in arrays as null",
+    "user": "lamalove"
+  },
+  {
+    "id": 741476,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "9321df",
+    "created": "2026-12-01T16:43:39.6",
+    "message": "Turn keep-alive probes off by default until Ferrite, probe only entities missed for half their retention, test probe hits by collider ID and clear probes on reset",
+    "user": "lamalove"
+  },
+  {
+    "id": 741475,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "42dad5",
+    "created": "2026-12-01T16:43:39.6",
+    "message": "Write the player's LOD distances and building skin palettes as they are, and export mannequins again when the player model changes",
+    "user": "lamalove"
+  },
+  {
+    "id": 741474,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "606d5f",
+    "created": "2026-12-01T16:43:39.6",
+    "message": "Filter probed entities like ray hits and look up what probes hit within the lookup limit, and only describe mannequins again when their pose or clothes change",
+    "user": "lamalove"
+  },
+  {
+    "id": 741473,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "c56959",
+    "created": "2026-12-01T16:43:39.5",
+    "message": "Switch random wearable parts like Wearable.ApplyRandomisation, warn once per renderer about missing materials, and wrap comments at sentence ends",
+    "user": "lamalove"
+  },
+  {
+    "id": 741472,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "14ebf3",
+    "created": "2026-12-01T16:43:39.5",
+    "message": "Probe discovery off by default",
+    "user": "lamalove"
+  },
+  {
+    "id": 741471,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "a29b99",
+    "created": "2026-12-01T16:43:39.4",
+    "message": "Profiler samples for each step of the probe rays",
+    "user": "lamalove"
+  },
+  {
+    "id": 741470,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "1e040e",
+    "created": "2026-12-01T16:43:39.4",
+    "message": "Take baked albedo as is for material types whose deferred pass writes base colour",
+    "user": "lamalove"
+  },
+  {
+    "id": 741469,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "33c300",
+    "created": "2026-12-01T16:43:39.4",
+    "message": "Send ice wall styles, mannequins and carried shields, and probe for small entities",
+    "user": "lamalove"
+  },
+  {
+    "id": 741468,
+    "branch": "rustplus_camera_render_fixes",
+    "changeset": "6f74e8",
+    "created": "2026-12-01T16:43:39.2",
+    "message": "Fixes for camera rendering bugs",
+    "user": "lamalove"
+  },
+  {
+    "id": 741459,
+    "branch": "icesculpture_decalfix",
+    "changeset": "db4b14",
+    "created": "2026-12-01T16:36:49.6",
+    "message": "Fixed sculpture decal issues.",
+    "user": "peturag"
+  },
+  {
+    "id": 741453,
+    "branch": "▋▌▉▄",
+    "changeset": "█▆▍█▄▆",
+    "created": "2026-12-01T16:21:53.3",
+    "message": "▉ ▍▉█▊▋ ▌▌▄▌ ▇▉▆▆▆▍▇ ▇▄▉▄ █▆▉▇ █▆▌▉▇▅▆▇▊▅▌▅▋▉▆▍▄▄▄▊▍█▍█▉▍▍▅█▄▄▊▍▅▅█▄▇▋▋▅▆▊▅▇▌▊",
+    "user": "Ian Henderson"
+  },
+  {
+    "id": 741452,
+    "branch": "▆▌▋▉▉▄▇█▅▅█▋▊▌▍▍▊▄▌▇▇▍",
+    "changeset": "▅▌▅▅▅▋",
+    "created": "2026-12-01T16:20:46.5",
+    "message": "▄ ▊▌▆▆ ▌█▇▍▉▊▋ ▉▋▉▆▍▋▄ ▅▍ ▆▄▆▆▌▇▆▆▉▋▍ ▍▊▌▌▆▄█ ▊▅ ▋█▍▄▄▅ ▍▇█▌██",
+    "user": "Ian Henderson"
+  },
+  {
+    "id": 741451,
+    "branch": "▌▌▆█▄▄▅▊▄▊▅▇▊▆▆▋▌▄▆▊▉▍",
+    "changeset": "▅▍▄▆▍█",
+    "created": "2026-12-01T16:14:37.9",
+    "message": "█ ▇▅▄▋▍ ▍▌▌▅▌▍▍ ▆▌▊▉▅▄ ▋▌▍▍▌▅▆▉▊▍ ▋▇▋▉▊█ ▋█▇▆ ▅██ ▌▌▉▅▋▍▆▇▋▄▋ ▄▊▉ █▆▌▉█▇▌ ▄▋ ▅█▆ ▋▄▆▅▌ ▍▇▇▅▄▇▍█▉▇▊ ▄ ▇▍▉▍▍▇▆█ ▊▊▄▉▋▄▇ ▊▉▅▆▅ ▉▅▋▊ ▇▇▇▌▍▅▌▍▆▄▇ ▅▍▇▌▊▍▊ ▅▆▆ ▋▇▄▍▆▍█▅ ▉█▆▅ ▌▊▉▄▇ ▉▉▌▄▇ ▋▋▅▋▅▇▉▅▌▍ ▉█▉ ▄▇▍▊▅█▋▋▉ ▅▍▅▋▆▊▊▅▊█▅ █▊▇ ▋▉▋▄▊▇▊▆ ▊█▄ ▉▋▇▍ ▇▇ ▆▉▅ ▉▆▊█▅▌█▋▇▅ ▆▅ ▇▄▅ ▄██▅ ▇▍▌▇▋▋▊ ▍▆▆ ▆▄▌ ▍▉▋▉▍ ▇▌ ▋▍▌ ▌▉▅▌ ▅▊▆▌▍▍ ▅▅▅▊▌ ▌▋▉▍ ▅█▅▄ ▇▆▌▆▊▅▅▉ ▇█ ▅ ▄▌▉▌█ ▆▄█▆▅▋▋ ▇▅ ▊▄▉▇▌▋ █▋█▋▊▇█▊ ▊ ▋▇▌▊▄▊ ▄▇▌▄▊ ▅▄▌▍▊██▅ ▍▅▉▅█ ▊▋▆▇▋▆▅▌█▌ ▉▋▍ ▄▇ █▊▋▋▇▅ ▊▇▍█▅▅▌▆ ▋▉▆▆ ▇▄▇ ▇▊▉ ▊▍▌▊▆▇▆ ▋▇ ▅▋▆ ▇▌▌▆▄▇▇▍▊▄ ▆▉▋▆ ▇▉▉▄ ▍▄▄▅▅▇▇▍▅▉ ▆█▌ ▋▉█▅▇ ▇▄▄▄▄ ▋▍▉▊▆▍▍ ▄▋▅ ▆▅▊▆ ▅▊█▍▄▆▋ ▊ ▅▆▉▄▆▅▍ ▅█▄▍▄▆▆ ▉▋▄▄ ▅▉█▆▉▉ ▍▆ ▍▊▍▅▍▌ ▆▄▋▆▅ ▆▊▋ ▄▊▊▆ ▅▊ ▍▍▄▋▌ ▄▄ ▅▅▌ ▋▍▅▄ ▆▆ ▅▇▄ ▅▋▅█▇▉▋ ▇██▌▊▆▇▇▆▍ ▉▆▆▍▋▅▍▍▉▅▅ ▊▉▌ █▇▅▄▌▋ █▋▅▄▊▊▊ ▆▆ █▊ ▋▋▆▊▍▄▄▇▊▆ ▉▋█▊ ▊▌ ▊█▇ ▄▇███▌▄▅ ▆▅█▊▊▅█ ▇▌▇▆ █▆▄▊ ▅█ ▍▄▊█▍ ▋▄▌▍▇▇ ▇▇▋ ▌▌▍▌▅ ▆▊▌▊▍▆▌ ▉▇▄ ▄▍ ▊▆▍▉▋█▋ ▆ █▇▋▋▋ ▅▄▉▉█▉▇▆█▍ ▌▅▇ ▊▆ ▅▆▊▌▌▇ ▊▄▇▆▄█▆▉▋▍ ▌ ▄▍▋▅▆ ▍▍█ ▋▊▆▇ ▅▇▇ ▋█▅▅ ▊▍▍▇▉ ▄▆▇ ▇▄ ▅▋▊▄▍▄█▌▄▍▇▊ ▇▄▋▇▊▆ ▌▊▋ ▋▇▉ ▆▍▅ ▉▆▅▄▉▊█▊▌▉▆ ▆▆▌▌█▆▌ ▍▊▌ ▊▆▇ ▍ █▊▇▇ ▇▅▌▄ ▍▍▊▍▌▋▄▍█▌ ▌█▄▉▌▌▇▅▋ ▆▆▇▍▄▌▄ ▄▍▄▆ ███▅▇▍▅ █▇▄▍▋▇▋ ▇▍▍ ▍▌█▄▆▇▉▋▊▍▊▅ ▋▋▄ ▌▅▇▇▍ ▌▆▌▋▌▌▋ ▇▉ ▍▅▊▌▄▅▅ ▊▆ ▆▄▍▇▊▄█▇▉▇",
+    "user": "max.pasqua"
+  },
+  {
+    "id": 741447,
+    "branch": "▆█▋▊",
+    "changeset": "▄▅▌▉▍▊",
+    "created": "2026-12-01T16:11:39.3",
+    "message": "█ ▅▇▅▍█ ▆▌▇▊ ▍▌▅▅▄▅▌▊▍▆▆▄",
+    "user": "Dayaan"
+  },
+  {
+    "id": 741445,
+    "branch": "dlss_upgrade",
+    "changeset": "5b9b63",
+    "created": "2026-12-01T16:11:04.2",
+    "message": "Merge remote-tracking branch 'origin/main' into dlss_upgrade",
+    "user": "Dayaan"
+  },
+  {
+    "id": 741444,
+    "branch": "dlss_upgrade",
+    "changeset": "425550",
+    "created": "2026-12-01T16:11:04.2",
+    "message": "Keep DLSS paused until the local player first loads in alive on a server",
+    "user": "Dayaan"
+  },
+  {
+    "id": 741442,
+    "branch": "vent_size_increase",
+    "changeset": "ac4da6",
+    "created": "2026-12-01T16:05:45.5",
+    "message": "Vents resized in \"train tunnel entrance a\" and \"stairwell top country b\".",
+    "user": "hannah.watts"
+  },
+  {
+    "id": 741440,
+    "branch": "▆▄▄▄▅▄▌▍▌▇▌",
+    "changeset": "▄▇▊▇▇▌",
+    "created": "2026-12-01T16:05:22.7",
+    "message": "▋ ▅█▊▋ ▇▄▇█ ▄▋▇ ▇▉▅▌ ▌▆▋▉▇",
+    "user": "octo"
+  },
+  {
+    "id": 741439,
+    "branch": "▇▆▆▉▅▅▇▆▅▍█",
+    "changeset": "▆▉▋▋▄▋",
+    "created": "2026-12-01T16:05:22.6",
+    "message": "▆ ▌▋█ ▇█▊▌▇▋▄▊ ▊▄█▅█ ▊▋▅▆▄▌▊▍ █▆▅▊ ▄▍▉▊",
+    "user": "octo"
+  },
+  {
+    "id": 741438,
+    "branch": "▆▆▇▍▆▊▉▄▋█▌",
+    "changeset": "█▇▊▋▇▋",
+    "created": "2026-12-01T16:05:22.6",
+    "message": "▋ ▉▄▆▌▊▅▇▆ ▇▇▌ ▍█▋▉ ▄▄▊ ▋▄▋▋ ▇▌▌▇▉▇▆▉",
+    "user": "octo"
+  },
+  {
+    "id": 741437,
+    "branch": "█▆▄▌▆▉▅▌▌▌▅",
+    "changeset": "▊▉▌▆▅▌",
+    "created": "2026-12-01T16:05:22.6",
+    "message": "▅ ▆▇▄ █▋▋ ▌▅▍▉▄▆▍▄ ▍▊█▊▇ ▍▉▉▍ ▋▆█▍▄",
+    "user": "octo"
+  },
+  {
+    "id": 741436,
+    "branch": "▊▌▋█▆▆▅▄▅▊▊",
+    "changeset": "▍▇▆▅▊▍",
+    "created": "2026-12-01T16:05:22.5",
+    "message": "▊ ▍▊▌▍▌ ▆▇▍▊▌▆ ▉█▇▇ ▆▌▊▍ ▌▇▇ ▊▊▉▊▇▌",
+    "user": "octo"
+  },
+  {
+    "id": 741435,
+    "branch": "▉▍▋▋▉▌██▄▆▌",
+    "changeset": "▄▅█▉▄▅",
+    "created": "2026-12-01T16:05:22.5",
+    "message": "▅ ▊▍▊▉▍ ▌▌▌▆ ▄█▍▍▊ ▊▋ ▅▊▉ ▊▄▆▆",
+    "user": "octo"
+  },
+  {
+    "id": 741434,
+    "branch": "▄▆▄▅▆▊▆▉▄▇▋",
+    "changeset": "▇█▇▋▅▍",
+    "created": "2026-12-01T16:05:22.4",
+    "message": "▊ ▇▆█▄ ▅▇▇▋ ▌▇▋▆█ ▍▄ ▇▉▉▅▉ ▌▄▍█▆▍",
+    "user": "octo"
+  },
+  {
+    "id": 741433,
+    "branch": "▆▋▍▆▅▅▍▉▄▅▌",
+    "changeset": "▊█▉▋▄▇",
+    "created": "2026-12-01T16:05:22.4",
+    "message": "▄ ▄▉▅▊▆▍ ▌▊▉▊▍▉ ▌▆█ ▍▍▉▋ █▉▌▉▇ ▊▄█▍",
+    "user": "octo"
+  },
+  {
+    "id": 741432,
+    "branch": "█▆▇▋▆▆▍▅▌▋█",
+    "changeset": "▇▋▌▅▌▍",
+    "created": "2026-12-01T16:05:22.4",
+    "message": "▉ ▋▌▍ ▅▇█▇ █▅ ▌▅ ▌▇▉ ▌▉▇▉",
+    "user": "octo"
+  },
+  {
+    "id": 741431,
+    "branch": "█▊▄██▅█▍▌▋▌",
+    "changeset": "▋▄▍█▉▄",
+    "created": "2026-12-01T16:05:22.3",
+    "message": "▄ █▅▋▋ █▄▌▇ ▋▅▇ ▅▌▌▅ ▅▋▉▄ ▅▄▉▌▅▇▇▆",
+    "user": "octo"
+  },
+  {
+    "id": 741430,
+    "branch": "▊▅▌▊▅▄▅▅▌▄▄",
+    "changeset": "▊▅▇▊▌█",
+    "created": "2026-12-01T16:05:22.3",
+    "message": "▉ ▅█▉▆ ▊▉▇ ▆██▉█▇▅ ▉▊▄█ ▊▄ ▌▇▉▄▋█",
+    "user": "octo"
+  },
+  {
+    "id": 741429,
+    "branch": "▊▍▌▄▆▍▊▄▌▌▆",
+    "changeset": "▇█▊▉▇▆",
+    "created": "2026-12-01T16:05:22.3",
+    "message": "▄ ▌▋▇▌▋ ▅▌▅▄▊▋ ▋▌█▍▆ ██▆▌ ▉▆ ▅▍▄",
+    "user": "octo"
+  },
+  {
+    "id": 741428,
+    "branch": "▋▇▉▆▍▊▆▄█▋▇",
+    "changeset": "▊▇▄▋▄▋",
+    "created": "2026-12-01T16:05:22.2",
+    "message": "█ ▉▄▅ ▇▌▊▇▄▊ ▍▄▄▆ ▋▇ ▌▌█▌▋▇ ▄▌▌█",
+    "user": "octo"
+  },
+  {
+    "id": 741427,
+    "branch": "▍█▌▍",
+    "changeset": "▋▊▋▅▇▌",
+    "created": "2026-12-01T16:05:09.1",
+    "message": "▍▇▇▍▍▍ ▆▌▌▆ ▅▆█▋▄▊█ ▆▇█▊ ▄▌█▋ ▋▌▋▇█▉▇▌▄▅▋▉▄▅█▄▌▅▅▌▄▊▉▍▅▍▆▆▅▌▌█▌▅▅▄███▋▌▇▇▊▆▅█▅",
+    "user": "Ian Henderson"
+  },
+  {
+    "id": 741426,
+    "branch": "tech_tree_opening_optims",
+    "changeset": "19dddd",
+    "created": "2026-12-01T16:02:31.5",
+    "message": "Further tech tree opening optimizations (tier 2 tree 224ms → 54ms)\n* TechTreeDialog.GetFarthestExtents measures each node once instead of once per path through the tree\n* TechTreeEntry.Refresh sets each background straight to its final state instead of toggling them all off and on\n* TechTreeData.GetNodesWithPathForUnlock finds every unlockable node in one walk, instead of a search from the entry node per node\n* AddNodesRecursive drops a group scan that always gave the same answer, and leaves line lock state to UpdateLines",
+    "user": "cipeaX"
+  },
+  {
+    "id": 741425,
+    "branch": "wallpaper_inventory_model_2",
+    "changeset": "8ec408",
+    "created": "2026-12-01T16:00:42.4",
+    "message": "Wallpapers show in the skin viewer on the new wallpaper inventory model\n* Wallpaper inventory model, materials and textures\n* Skin viewer wall, floor and ceiling templates skin every wallpaper, next to the charm and tattoo templates\n* Skin viewer window can save transforms and zoom for the templates",
+    "user": "matt.i"
+  },
+  {
+    "id": 741421,
+    "branch": "npc_benchmark_setup",
+    "changeset": "3aff54",
+    "created": "2026-12-01T15:45:20.3",
+    "message": "Fix crash in benchmark scene",
+    "user": "Maverick"
+  },
+  {
+    "id": 741419,
+    "branch": "npc_benchmark_setup",
+    "changeset": "28eee7",
+    "created": "2026-12-01T15:30:44.5",
+    "message": "Apply rust style/formatting standards",
+    "user": "Maverick"
+  },
+  {
+    "id": 741418,
+    "branch": "npc_benchmark_setup",
+    "changeset": "68afc1",
+    "created": "2026-12-01T15:30:44.5",
+    "message": "Tidy up the NPC benchmark branch",
+    "user": "Maverick"
+  },
+  {
+    "id": 741417,
+    "branch": "npc_benchmark_setup",
+    "changeset": "68ae94",
+    "created": "2026-12-01T15:30:44.4",
+    "message": "Fix some critters being stuck in a flee loop (either nothing to flee from, or crab wanting to flee into water but being disallowed going into water), saves around 4% of ai time",
+    "user": "Maverick"
+  },
+  {
+    "id": 741416,
+    "branch": "npc_benchmark_setup",
+    "changeset": "153df9",
+    "created": "2026-12-01T15:30:44.4",
+    "message": "Skip encounter timer and network check when possible, -3% npc time",
+    "user": "Maverick"
+  },
+  {
+    "id": 741415,
+    "branch": "main",
+    "changeset": "40bceb",
+    "created": "2026-12-01T15:30:15.3",
+    "message": "Merge PR #370 from `fix_foundation_socket_proximity`",
+    "user": "Jake_Rich"
+  },
+  {
+    "id": 741410,
+    "branch": "▅▋▅▉▌█▄▍▆▉▌▊▄▄▍▍▋▋▋▍▇▅",
+    "changeset": "▄▊▉▆▌▍",
+    "created": "2026-12-01T15:16:13.2",
+    "message": "▄ ▇█▆▆ ▅▊▆▋▄▊▍▋ ▍▅▄▆ ▊▍▌▇ ▍▍▉ ▅▌▆ ▆▊▋▆▍▄▉▅▄██ ▆▌▍▄█▅ ▍▄▌▇▆▍▍▉▍ ▊█ ▅▇▌▅█▌ ▇▊▄▋▋▍",
+    "user": "Ian Henderson"
+  },
+  {
+    "id": 741405,
+    "branch": "fix_foundation_socket_proximity",
+    "changeset": "3dd1cf",
+    "created": "2026-12-01T15:10:14.9",
+    "message": "Cleanup",
+    "user": "Jake_Rich"
+  },
+  {
+    "id": 741402,
+    "branch": "▌▌▆▋▄▅▅█▌▄▍▅▄▌▍▇▄▆▍▋▋",
+    "changeset": "▌█▋▍▍▌",
+    "created": "2026-12-01T15:01:18.4",
+    "message": "▌ ▍▌▉▊ ▅▄▆ ▋▄▋▋▆▋ ▉▄▍▋▋▋▆ ▍▊▋ ▇▊▇▆ █▆▇ ▋▌▇▇▊ ▌▍▌▆▌",
+    "user": "WeakV"
+  },
+  {
+    "id": 741400,
+    "branch": "▅▇▌▋",
+    "changeset": "▄▅█▄▉▊",
+    "created": "2026-12-01T14:53:06.5",
+    "message": "▌▇█▅▋▇ ▅▆▉▇ ▇▅▌▋▅▌▄ █▊▄▄ █▇▄▅ █▊▄▌▊▉▆▄▇▊▉▆▊▉▅▆▇▊▄▊▆█▅▆▉▋▄▊▊█▇▄▇▄▇▋",
+    "user": "Flavien"
+  },
+  {
+    "id": 741394,
+    "branch": "tattoos",
+    "changeset": "c7d794",
+    "created": "2026-12-01T14:46:13.5",
+    "message": "Fixed tattoo worldmodel being the default chair",
+    "user": "Lukester"
+  },
+  {
+    "id": 741392,
+    "branch": "▆▉▅▅▊▅▄▅▅█▅▋▄█▉▌█▌▍▌▅▄",
+    "changeset": "▉▄▌▊█▉",
+    "created": "2026-12-01T14:44:15.9",
+    "message": "▊▄▌█▅█▉▆ ▉▇█▍ ▇▉▉▌▋▉█▍▍ ▉▍▆ ▇▆▌▄▊▆▊ ▅▋▅▌",
+    "user": "Flavien"
+  },
+  {
+    "id": 741373,
+    "branch": "▌▇▇█▌█▍▆▅▉▊▆▋▍▅▍▍▅",
+    "changeset": "█▆▍▋▌▋",
+    "created": "2026-12-01T14:11:58.6",
+    "message": "▋ █▉▇▉▋▄▋ ▅▇█▄▆▊▆▍▋▋▍▉█▌▋▊█▄█▆█▍▉▅▅ ▊▆▇ ▌▆▌ ▌▉▌▆ ▄██▆▋ ▊▄▊▌▄ ▅▄▌▋ ▍▌ █▇▋▇ ▆▋▆▍▊█ ▌▅▉ ▌▅▄▊▊ ▋▆▄▋ ▋▊▇▆ ▋▅▄▊ ▇▊",
+    "user": "cipeaX"
+  },
+  {
+    "id": 741364,
+    "branch": "▉▌▌▆",
+    "changeset": "▆▆▆▇▋▍",
+    "created": "2026-12-01T13:50:22.6",
+    "message": "▄▌▇██▍▄ ▅▄▄▋ ▄▄▍▍▇▍▅ ▊▄▆▊ ▆█▊▆ ▋▋▍▊▆▋▉█▅▄▇▄▇▋▊▇▄▍▊▉▅▉▋▌▊▌█▆▆█",
+    "user": "Flavien"
+  },
+  {
+    "id": 741363,
+    "branch": "verifiedserver_kick_message_fix",
+    "changeset": "6c293b",
+    "created": "2026-12-01T13:48:55.6",
+    "message": "Fixed verified server kick message showing a raw token",
+    "user": "Flavien"
+  },
+  {
+    "id": 741361,
+    "branch": "fix_foundation_socket_proximity",
+    "changeset": "b7949e",
+    "created": "2026-12-01T13:46:03",
+    "message": "Fix walls and raised foundations not being blocked as too close to each other",
+    "user": "Jake_Rich"
+  },
+  {
+    "id": 741360,
+    "branch": "fix_foundation_socket_proximity",
+    "changeset": "c6d3d2",
+    "created": "2026-12-01T13:46:02.9",
+    "message": "Resave foundation prefabs",
+    "user": "Jake_Rich"
+  },
+  {
+    "id": 741359,
+    "branch": "dogs_2026",
+    "changeset": "7f321b",
+    "created": "2026-12-01T13:44:34",
+    "message": "media animation changes + new anims",
+    "user": "Wes"
+  },
+  {
+    "id": 741352,
+    "branch": "metal_playerboat_baseline",
+    "changeset": "77e1b5",
+    "created": "2026-12-01T13:32:22.2",
+    "message": "Repair unrecorded player boat damage with the whole boat's materials and skip repair items that round to none",
+    "user": "Adam W"
+  },
+  {
+    "id": 741351,
+    "branch": "metal_playerboat_baseline",
+    "changeset": "99693b",
+    "created": "2026-12-01T13:32:22.2",
+    "message": "Charge player boat repairs at each damaged block's own rate and refuse grade changes on finished boats",
+    "user": "Adam W"
+  },
+  {
+    "id": 741350,
+    "branch": "metal_playerboat_baseline",
+    "changeset": "ca19b8",
+    "created": "2026-12-01T13:32:22.2",
+    "message": "Price player boat repairs by damaged blocks and keep metal mass on small boats",
+    "user": "Adam W"
+  },
+  {
+    "id": 741349,
+    "branch": "metal_playerboat_baseline",
+    "changeset": "300452",
+    "created": "2026-12-01T13:32:22.1",
+    "message": "Add sheet metal upgrade tier for player boat blocks with greybox skins",
+    "user": "Adam W"
+  },
+  {
+    "id": 741345,
+    "branch": "main",
+    "changeset": "25aa45",
+    "created": "2026-12-01T13:25:58.9",
+    "message": "Merge pull request #364 from Facepunch/premium_skinviewer_zoom_fix",
+    "user": "Flavien"
+  },
+  {
+    "id": 741344,
+    "branch": "skinviewer_sash_fix",
+    "changeset": "492991",
+    "created": "2026-12-01T13:23:28.7",
+    "message": "Fixed the skin viewer showing the cloth sash on your character",
+    "user": "Flavien"
+  },
+  {
+    "id": 741343,
+    "branch": "premium_skinviewer_zoom_fix",
+    "changeset": "baccfd",
+    "created": "2026-12-01T13:22:35.1",
+    "message": "Fixed tattoo skin viewer zooming way too close in fullscreen",
+    "user": "Flavien"
+  },
+  {
+    "id": 741340,
+    "branch": "skinviewer_uishadow_fix",
+    "changeset": "8adf00",
+    "created": "2026-12-01T13:19:07.2",
+    "message": "Fixed skin viewer true shadow shitting itself when using 4K res",
+    "user": "Flavien"
+  },
+  {
+    "id": 741338,
+    "branch": "main",
+    "changeset": "e26a84",
+    "created": "2026-12-01T13:15:34.7",
+    "message": "Merge pull request #362 from Facepunch/verifiedserver_tag_fix",
+    "user": "Flavien"
+  },
+  {
+    "id": 741335,
+    "branch": "verifiedserver_tag_fix",
+    "changeset": "dc1c59",
+    "created": "2026-12-01T13:12:29.6",
+    "message": "Verified server code renamed from premium to verified",
+    "user": "Flavien"
+  },
+  {
+    "id": 741334,
+    "branch": "verifiedserver_tag_fix",
+    "changeset": "cda56c",
+    "created": "2026-12-01T13:12:29.5",
+    "message": "Fixed verified server tag hidden from players who can't join",
+    "user": "Flavien"
+  },
+  {
     "id": 741303,
     "branch": "panels",
     "changeset": "a13f3a",
@@ -2310,165 +2910,5 @@
     "created": "2026-11-28T17:24:20.7",
     "message": "▍▉▇▊█▌▉ █▊▆▍▍▄▅ ▍▄▍▉▌▆ ▇▍▅▊▊▋ ▅▉ █▅▄█▇▊█",
     "user": "Flavien"
-  },
-  {
-    "id": 740321,
-    "branch": "▉▆▋▍",
-    "changeset": "▆▅█▍▇▇",
-    "created": "2026-11-28T16:41:44.9",
-    "message": "▅ ▋▆▌▉ █▊▍ ▄█▇▋▄▇▌▍ ▉▉█▆ ▊▋▍ ▅▇█ ▍█▌▊▆▄▅ ▆▍ ▌█▆▋▉▍ ▉▇▍▋▄▇▆ ▌▍█▋█▋█▇▌▅█ ▅█▆▅▇ ▆▇▊▋█▄",
-    "user": "Ian Henderson"
-  },
-  {
-    "id": 740320,
-    "branch": "▆▌▆▅▆▇▋▉▇█▊▆▋▍▉▅▋▌▄▋▉▉",
-    "changeset": "▄▅▄█▄▌",
-    "created": "2026-11-28T16:33:55.3",
-    "message": "▊ █▉▊▅ ▉▆█ ▍▄▊▍█▌▅▇ ▄▌█▌ ▉▉▋ ▋▆▋ ▅▌▉▌▌▋▋ ▆▉ ▋▉▉▉▍▅ ▆▋▌▆▅▍▆ ▋▌▇▆▋▉▆▅▋▋▇ ▇█▇▌▄",
-    "user": "Ian Henderson"
-  },
-  {
-    "id": 740291,
-    "branch": "panels",
-    "changeset": "171b13",
-    "created": "2026-11-28T15:02:57.9",
-    "message": "Removed the uGUI fallback for unconverted loot panels",
-    "user": "Flavien"
-  },
-  {
-    "id": 740290,
-    "branch": "panels",
-    "changeset": "c2eeb5",
-    "created": "2026-11-28T15:02:57.9",
-    "message": "Tool cupboard loot panel converted to panels",
-    "user": "Flavien"
-  },
-  {
-    "id": 740289,
-    "branch": "panels",
-    "changeset": "a4d61b",
-    "created": "2026-11-28T15:02:57.8",
-    "message": "Recycler sections lined up with the slots",
-    "user": "Flavien"
-  },
-  {
-    "id": 740288,
-    "branch": "panels",
-    "changeset": "b6cf40",
-    "created": "2026-11-28T15:02:57.8",
-    "message": "Loot panel headers lined up with the slots, finally",
-    "user": "Flavien"
-  },
-  {
-    "id": 740287,
-    "branch": "panels",
-    "changeset": "53fd3f",
-    "created": "2026-11-28T15:02:57.8",
-    "message": "Recycler loot panel converted to panels",
-    "user": "Flavien"
-  },
-  {
-    "id": 740286,
-    "branch": "panels",
-    "changeset": "311462",
-    "created": "2026-11-28T15:02:57.7",
-    "message": "Compile fix",
-    "user": "Flavien"
-  },
-  {
-    "id": 740285,
-    "branch": "▇▇▆▉▋▉",
-    "changeset": "▄▆▉▋▌▋",
-    "created": "2026-11-28T15:02:57.7",
-    "message": "▇▆▄▅▇▍▉ ▌▉▅▌▊▇ ▊▊█▇▅█▆ ▌▍▌ ▉▌▆▄ ▅▌▋▍▉▊",
-    "user": "Flavien"
-  },
-  {
-    "id": 740284,
-    "branch": "panels",
-    "changeset": "cfc943",
-    "created": "2026-11-28T15:02:57.7",
-    "message": "IHasLootPanel moved out of the uGUI loot panel",
-    "user": "Flavien"
-  },
-  {
-    "id": 740283,
-    "branch": "panels",
-    "changeset": "210b13",
-    "created": "2026-11-28T15:02:57.6",
-    "message": "Loot panels share a base, slot grid and glue",
-    "user": "Flavien"
-  },
-  {
-    "id": 740282,
-    "branch": "panels",
-    "changeset": "11f916",
-    "created": "2026-11-28T15:02:57.6",
-    "message": "Only the wiki link is clickable in the copy-paste tab",
-    "user": "Flavien"
-  },
-  {
-    "id": 740281,
-    "branch": "panels",
-    "changeset": "f0cdd3",
-    "created": "2026-11-28T15:02:57.6",
-    "message": "Dev tools console edge shows the resize cursor",
-    "user": "Flavien"
-  },
-  {
-    "id": 740280,
-    "branch": "panels",
-    "changeset": "80ad82",
-    "created": "2026-11-28T15:02:57.5",
-    "message": "Fixed the language tooltip link in panels settings",
-    "user": "Flavien"
-  },
-  {
-    "id": 740279,
-    "branch": "panels",
-    "changeset": "227897",
-    "created": "2026-11-28T15:02:57.5",
-    "message": "Loot panels route to panels or uGUI",
-    "user": "Flavien"
-  },
-  {
-    "id": 740278,
-    "branch": "panels",
-    "changeset": "a3c5ec",
-    "created": "2026-11-28T15:02:57.4",
-    "message": "Wire tool info readable over bright sky",
-    "user": "Flavien"
-  },
-  {
-    "id": 740277,
-    "branch": "panels",
-    "changeset": "14af92",
-    "created": "2026-11-28T15:02:57.4",
-    "message": "Progress bar readable over bright sky",
-    "user": "Flavien"
-  },
-  {
-    "id": 740276,
-    "branch": "panels",
-    "changeset": "5d3d6c",
-    "created": "2026-11-28T15:02:57.3",
-    "message": "Progress bar converted to panels",
-    "user": "Flavien"
-  },
-  {
-    "id": 740275,
-    "branch": "▇▊▋▄▋▉",
-    "changeset": "▉▊▉▇▍▄",
-    "created": "2026-11-28T15:02:57.3",
-    "message": "▅▆▅▄▌▆▄ ▌▇██▌█ █▊▆ ▅▍▆█▉█ ▅▄ ▌▌ █▍▅ ▊▆▍▊▅▌▌▇▍▌",
-    "user": "Flavien"
-  },
-  {
-    "id": 740257,
-    "branch": "█▉▅▊",
-    "changeset": "▍▆▄█▇▉",
-    "created": "2026-11-28T13:53:32.9",
-    "message": "▋ ▄▉▅ ▊▉▄▌▅▌ ▆▌▄▄▄▍ ▊▌ ▋█▅ ▄▅▋ ▅▆▍ ▌▅▅▉▅▇▊▉ ▄█▊ ▋▅▌▋ ▋▋▄▊▉▆ ▉▉▍▌▍ ▋▊▊▌▋▄",
-    "user": "andre"
   }
 ]
