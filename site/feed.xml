@@ -6,59 +6,65 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 01 Dec 2026 16:18:25 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 18:18:28 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 01</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;174 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;181 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Server‑authoritative melee system adds swept‑arc attacks, stances, shield profiles and training dummies for practice, improving hit detection and block mechanics.&lt;/li&gt;
-&lt;li data-rust-commits="741608,741609"&gt;Hatchet and pickaxe are now usable melee weapons and a dedicated melee arena with tools rack, trees, and ore nodes provides a space for testing and practice.&lt;/li&gt;
-&lt;li data-rust-commits="741197,741524,741564"&gt;Handcuffs now work when seated (including in tattoo chairs) and pose issues are resolved; additional tattoo fixes include autosave on exit, stool pickup blocking, default underwear setting, hands‑shaking pose, and a keyboard‑shortcut UI bug.&lt;/li&gt;
-&lt;li data-rust-commits="741292,741301,741606,741607"&gt;Inventory loot panel selection now persists when slots change and generated panel code works correctly; server‑browser filter settings are retained across sessions.&lt;/li&gt;
+&lt;li data-rust-commits="741608,741637,741638"&gt;Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Melee Combat&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Server‑authoritative melee system adds swept‑arc attacks, stances, shield profiles and training dummies for practice, improving hit detection and block mechanics.&lt;/li&gt;
-&lt;li data-rust-commits="741608,741609"&gt;Hatchet and pickaxe are now usable melee weapons and a dedicated melee arena with tools rack, trees, and ore nodes provides a space for testing and practice.&lt;/li&gt;
-&lt;/ul&gt;
 &lt;h3&gt;Boats&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741349,741350,741351,741352"&gt;Added a sheet‑metal upgrade tier and reworked repair costs to charge per damaged block while preserving metal mass; repairs now use the whole boat’s material cost, skip zero‑round items, and prevent grade changes on finished boats, fixing unrecorded damage.&lt;/li&gt;
+&lt;li data-rust-commits="741349"&gt;Added a sheet metal upgrade tier for player boat blocks with greybox skins.&lt;/li&gt;
+&lt;li data-rust-commits="741350,741351"&gt;Repair costs now scale with the number and type of damaged blocks, preserving metal mass on small boats and preventing grade changes on finished boats.&lt;/li&gt;
+&lt;li data-rust-commits="741352"&gt;Boat repairs now correctly use the boat&amp;#x27;s own materials and skip zero‑quantity repair items, preventing unrecorded damage from persisting.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Building &amp;amp; Placement&lt;/h3&gt;
+&lt;h3&gt;Inventory &amp;amp; Loot&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741361,741519"&gt;Walls and raised foundations can no longer be placed too close, preventing overlapping, and floor colliders for twig, space station, and scrap‑king blocks have been updated to improve movement and placement interactions.&lt;/li&gt;
+&lt;li data-rust-commits="741292"&gt;Loot panels now retain the selected slot when the inventory changes, preventing item loss during looting.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
+&lt;h3&gt;Building &amp;amp; Structures&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741417"&gt;Critters that got stuck in flee loops (e.g., crabs trying to flee into water) are fixed, reducing AI processing load and eliminating odd stuck behavior.&lt;/li&gt;
+&lt;li data-rust-commits="741361"&gt;Walls and raised foundations can no longer be placed too close together, restoring proper placement blocking.&lt;/li&gt;
+&lt;li data-rust-commits="741519"&gt;Floor colliders for twig, space station, and scrap king structures have been updated, fixing placement and interaction issues.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Tattoo &amp;amp; Handcuff&lt;/h3&gt;
+&lt;h3&gt;Player Interaction &amp;amp; Customization&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741197,741524,741564"&gt;Handcuffs now work when seated (including in tattoo chairs) and pose issues are resolved; additional tattoo fixes include autosave on exit, stool pickup blocking, default underwear setting, hands‑shaking pose, and a keyboard‑shortcut UI bug.&lt;/li&gt;
+&lt;li data-rust-commits="741524,741564"&gt;Handcuffs now work correctly when a player is seated and use the proper pose; tattoo system improvements include autosave on exit, default underwear setting, and fixed UI shortcut issues.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI Improvements&lt;/h3&gt;
+&lt;h3&gt;Melee Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741292,741301,741606,741607"&gt;Inventory loot panel selection now persists when slots change and generated panel code works correctly; server‑browser filter settings are retained across sessions.&lt;/li&gt;
+&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Server‑authoritative melee movesets with swept‑arc detection, stances, hit behaviours, shield block and parry have been added for swords, maces, spears, and longswords.&lt;/li&gt;
+&lt;li data-rust-commits="741608,741637,741638"&gt;Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Cosmetics&lt;/h3&gt;
+&lt;h3&gt;Server Browser&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741482"&gt;Female characters can now equip the full range of clothing items, as female-specific variants have been added.&lt;/li&gt;
+&lt;li data-rust-commits="741606"&gt;Server browser tabs now retain their filter settings when switching, preserving saved filters.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741609"&gt;Added a tools rack with hatchet and pickaxe, plus a tree and ore nodes, to the melee arena for on‑site resource gathering.&lt;/li&gt;
+&lt;li data-rust-commits="741197"&gt;Fixed issues with the tattoo gun, restoring proper tattoo application.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741363"&gt;Kick messages from verified servers no longer expose raw authentication tokens.&lt;/li&gt;
-&lt;li data-rust-commits="741334"&gt;Verified server tags are now visible to all players, even those unable to join the server.&lt;/li&gt;
+&lt;li data-rust-commits="741607"&gt;Server browser now correctly filters and displays verified servers.&lt;/li&gt;
+&lt;li data-rust-commits="741334"&gt;Verified server tag is now visible to all players, even those unable to join.&lt;/li&gt;
 &lt;li data-rust-commits="741298"&gt;Loot panels now display the name of the looted entity as the panel title.&lt;/li&gt;
+&lt;li data-rust-commits="741301"&gt;Resolved errors in generated loot panel code, ensuring panels appear correctly.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Cosmetics&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741482"&gt;Female players can now equip clothing sets with dedicated female variants.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 16:18:25 -0500</pubDate>
+      <pubDate>Tue, 01 Dec 2026 18:18:28 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Nov 30</title>
