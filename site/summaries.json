@@ -1,71 +1,63 @@
 {
   "2026-12-01": {
-    "commit_count": 181,
-    "relevant_commit_count": 83,
-    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301,741334,741335,741338,741340,741343,741344,741345,741349,741350,741351,741352,741359,741360,741361,741363,741405,741415,741416,741417,741418,741419,741421,741426,741444,741445,741459,741468,741469,741470,741471,741472,741473,741474,741475,741476,741477,741478,741479,741480,741481,741482,741483,741484,741485,741486,741487,741488,741489,741495,741519,741524,741536,741537,741564,741566,741572,741574,741575,741576,741577,741606,741607,741608,741609,741610,741637,741638,741680",
+    "commit_count": 187,
+    "relevant_commit_count": 84,
+    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301,741334,741335,741338,741340,741343,741344,741345,741349,741350,741351,741352,741359,741360,741361,741363,741405,741415,741416,741417,741418,741419,741421,741426,741444,741445,741459,741468,741469,741470,741471,741472,741473,741474,741475,741476,741477,741478,741479,741480,741481,741482,741483,741484,741485,741486,741487,741488,741489,741495,741519,741524,741536,741537,741564,741566,741572,741574,741575,741576,741577,741606,741607,741608,741609,741610,741637,741638,741680,741716",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Boats",
+        "title": "Boats & Repair",
         "items": [
           {
-            "text": "Added a sheet metal upgrade tier for player boat blocks with greybox skins.",
+            "text": "Added a new sheet metal upgrade tier for player boat blocks, with greybox skins.",
             "commit_ids": [
               741349
             ]
           },
           {
-            "text": "Repair costs now scale with the number and type of damaged blocks, preserving metal mass on small boats and preventing grade changes on finished boats.",
+            "text": "Boat repair now scales costs by damaged block type and count, preserves metal mass on small boats, prevents grade changes on finished boats, and automatically repairs unrecorded damage using the boat's own materials, skipping zero‑value repairs.",
             "commit_ids": [
               741350,
-              741351
-            ]
-          },
-          {
-            "text": "Boat repairs now correctly use the boat's own materials and skip zero‑quantity repair items, preventing unrecorded damage from persisting.",
-            "commit_ids": [
+              741351,
               741352
             ]
           }
         ]
       },
       {
-        "title": "Inventory & Loot",
+        "title": "Building System",
         "items": [
           {
-            "text": "Loot panels now retain the selected slot when the inventory changes, preventing item loss during looting.",
+            "text": "Improved building placement: walls and raised foundations no longer block adjacent construction, and updated floor colliders for twig, space station, and scrap king structures resolve placement and movement glitches.",
             "commit_ids": [
-              741292
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Building & Structures",
-        "items": [
-          {
-            "text": "Walls and raised foundations can no longer be placed too close together, restoring proper placement blocking.",
-            "commit_ids": [
-              741361
-            ]
-          },
-          {
-            "text": "Floor colliders for twig, space station, and scrap king structures have been updated, fixing placement and interaction issues.",
-            "commit_ids": [
+              741361,
               741519
             ]
           }
         ]
       },
       {
-        "title": "Player Interaction & Customization",
+        "title": "Server Experience",
         "items": [
           {
-            "text": "Handcuffs now work correctly when a player is seated and use the proper pose; tattoo system improvements include autosave on exit, default underwear setting, and fixed UI shortcut issues.",
+            "text": "Verified servers now show a visible “verified” tag (renamed from “premium”), kick messages no longer expose authentication tokens, and the server browser preserves filter settings across tabs.",
             "commit_ids": [
-              741524,
-              741564
+              741334,
+              741335,
+              741363,
+              741606
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI & NPC",
+        "items": [
+          {
+            "text": "Fixed critters getting stuck in flee loops (e.g., no threat or crabs fleeing into water), improving AI behavior and performance.",
+            "commit_ids": [
+              741417
             ]
           }
         ]
@@ -74,31 +66,36 @@
         "title": "Melee Combat",
         "items": [
           {
-            "text": "Server‑authoritative melee movesets with swept‑arc detection, stances, hit behaviours, shield block and parry have been added for swords, maces, spears, and longswords.",
+            "text": "Implemented a server‑authoritative melee system with swept‑arc movesets, stances, and hit behaviors for swords, maces, spears, longswords, hatchets, and pickaxes.",
             "commit_ids": [
               741572,
-              741574,
-              741575,
-              741576
+              741608
             ]
           },
           {
-            "text": "Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse.",
+            "text": "Added sweep‑based hit detection using recent position history for more accurate hits, and introduced shield profiles with block mitigation, raised‑shield sensitivity, and server‑side parry handling.",
             "commit_ids": [
-              741608,
-              741637,
+              741574,
+              741575
+            ]
+          },
+          {
+            "text": "Added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn), and reassigned secondary melee attacks to the middle mouse button while keeping right‑mouse for throwing/blocking; stance switching now occurs on reload or right‑mouse press per moveset.",
+            "commit_ids": [
+              741576,
               741638
             ]
           }
         ]
       },
       {
-        "title": "Server Browser",
+        "title": "Player Appearance & Interaction",
         "items": [
           {
-            "text": "Server browser tabs now retain their filter settings when switching, preserving saved filters.",
+            "text": "Fixed handcuff functionality while seated and corrected handcuff pose in the tattoo chair, ensuring restrained players behave correctly; also resolved several tattoo‑related bugs (autosave on exit, default underwear, UI shortcuts).",
             "commit_ids": [
-              741606
+              741524,
+              741564
             ]
           }
         ]
@@ -107,13 +104,19 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Added a tools rack with hatchet and pickaxe, plus a tree and ore nodes, to the melee arena for on‑site resource gathering.",
+            "text": "Added a tools rack with hatchet, pickaxe, tree and ore nodes to the melee arena, giving players new resource sources during melee matches.",
             "commit_ids": [
               741609
             ]
           },
           {
-            "text": "Fixed issues with the tattoo gun, restoring proper tattoo application.",
+            "text": "Enabled female characters to wear the newly added female clothing variants and skin sets.",
+            "commit_ids": [
+              741482
+            ]
+          },
+          {
+            "text": "Fixed issues with tattoos and gun interactions, restoring proper functionality for applying tattoos and using guns.",
             "commit_ids": [
               741197
             ]
@@ -124,38 +127,21 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Server browser now correctly filters and displays verified servers.",
-            "commit_ids": [
-              741607
-            ]
-          },
-          {
-            "text": "Verified server tag is now visible to all players, even those unable to join.",
-            "commit_ids": [
-              741334
-            ]
-          },
-          {
-            "text": "Loot panels now display the name of the looted entity as the panel title.",
+            "text": "Loot panels now display the name of the looted entity as the panel title, improving clarity of loot sources.",
             "commit_ids": [
               741298
             ]
           },
           {
-            "text": "Resolved errors in generated loot panel code, ensuring panels appear correctly.",
+            "text": "Loot panel selections are retained when inventory slots change, preventing loss of selected items.",
+            "commit_ids": [
+              741292
+            ]
+          },
+          {
+            "text": "Resolved a bug in generated loot panel code, ensuring panels load correctly.",
             "commit_ids": [
               741301
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Cosmetics",
-        "items": [
-          {
-            "text": "Female players can now equip clothing sets with dedicated female variants.",
-            "commit_ids": [
-              741482
             ]
           }
         ]
@@ -164,20 +150,10 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Boats\n- Added a sheet metal upgrade tier for player boat blocks with greybox skins.\n- Repair costs now scale with the number and type of damaged blocks, preserving metal mass on small boats and preventing grade changes on finished boats.\n- Boat repairs now correctly use the boat's own materials and skip zero‑quantity repair items, preventing unrecorded damage from persisting.\n\n### Inventory & Loot\n- Loot panels now retain the selected slot when the inventory changes, preventing item loss during looting.\n\n### Building & Structures\n- Walls and raised foundations can no longer be placed too close together, restoring proper placement blocking.\n- Floor colliders for twig, space station, and scrap king structures have been updated, fixing placement and interaction issues.\n\n### Player Interaction & Customization\n- Handcuffs now work correctly when a player is seated and use the proper pose; tattoo system improvements include autosave on exit, default underwear setting, and fixed UI shortcut issues.\n\n### Melee Combat\n- Server‑authoritative melee movesets with swept‑arc detection, stances, hit behaviours, shield block and parry have been added for swords, maces, spears, and longswords.\n- Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse.\n\n### Server Browser\n- Server browser tabs now retain their filter settings when switching, preserving saved filters.\n\n### Gameplay & Balance\n- Added a tools rack with hatchet and pickaxe, plus a tree and ore nodes, to the melee arena for on‑site resource gathering.\n- Fixed issues with the tattoo gun, restoring proper tattoo application.\n\n### UI & Quality of Life\n- Server browser now correctly filters and displays verified servers.\n- Verified server tag is now visible to all players, even those unable to join.\n- Loot panels now display the name of the looted entity as the panel title.\n- Resolved errors in generated loot panel code, ensuring panels appear correctly.\n\n### Cosmetics\n- Female players can now equip clothing sets with dedicated female variants.",
-    "new_items": [
-      {
-        "text": "Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse.",
-        "commit_ids": [
-          741608,
-          741637,
-          741638
-        ],
-        "section": "Melee Combat"
-      }
-    ],
-    "new_relevant_count": 3,
-    "new_summary": "- Hatchet and pickaxe are now part of melee movesets, full viewmodel animations play on all hits, and attack controls have been remapped (secondary attacks to middle mouse, right mouse now throws/block) with stance switching on reload or right‑mouse."
+    "summary": "### Boats & Repair\n- Added a new sheet metal upgrade tier for player boat blocks, with greybox skins.\n- Boat repair now scales costs by damaged block type and count, preserves metal mass on small boats, prevents grade changes on finished boats, and automatically repairs unrecorded damage using the boat's own materials, skipping zero‑value repairs.\n\n### Building System\n- Improved building placement: walls and raised foundations no longer block adjacent construction, and updated floor colliders for twig, space station, and scrap king structures resolve placement and movement glitches.\n\n### Server Experience\n- Verified servers now show a visible “verified” tag (renamed from “premium”), kick messages no longer expose authentication tokens, and the server browser preserves filter settings across tabs.\n\n### AI & NPC\n- Fixed critters getting stuck in flee loops (e.g., no threat or crabs fleeing into water), improving AI behavior and performance.\n\n### Melee Combat\n- Implemented a server‑authoritative melee system with swept‑arc movesets, stances, and hit behaviors for swords, maces, spears, longswords, hatchets, and pickaxes.\n- Added sweep‑based hit detection using recent position history for more accurate hits, and introduced shield profiles with block mitigation, raised‑shield sensitivity, and server‑side parry handling.\n- Added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn), and reassigned secondary melee attacks to the middle mouse button while keeping right‑mouse for throwing/blocking; stance switching now occurs on reload or right‑mouse press per moveset.\n\n### Player Appearance & Interaction\n- Fixed handcuff functionality while seated and corrected handcuff pose in the tattoo chair, ensuring restrained players behave correctly; also resolved several tattoo‑related bugs (autosave on exit, default underwear, UI shortcuts).\n\n### Gameplay & Balance\n- Added a tools rack with hatchet, pickaxe, tree and ore nodes to the melee arena, giving players new resource sources during melee matches.\n- Enabled female characters to wear the newly added female clothing variants and skin sets.\n- Fixed issues with tattoos and gun interactions, restoring proper functionality for applying tattoos and using guns.\n\n### UI & Quality of Life\n- Loot panels now display the name of the looted entity as the panel title, improving clarity of loot sources.\n- Loot panel selections are retained when inventory slots change, preventing loss of selected items.\n- Resolved a bug in generated loot panel code, ensuring panels load correctly.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-11-30": {
     "commit_count": 107,
