@@ -6,55 +6,59 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 01 Dec 2026 20:18:44 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 22:18:43 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 01</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;187 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;204 development commits&lt;/strong&gt;&lt;/p&gt;
 
 
-&lt;h3&gt;Boats &amp;amp; Repair&lt;/h3&gt;
+&lt;h3&gt;World &amp;amp; Environment&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741349"&gt;Added a new sheet metal upgrade tier for player boat blocks, with greybox skins.&lt;/li&gt;
-&lt;li data-rust-commits="741350,741351,741352"&gt;Boat repair now scales costs by damaged block type and count, preserves metal mass on small boats, prevents grade changes on finished boats, and automatically repairs unrecorded damage using the boat&amp;#x27;s own materials, skipping zero‑value repairs.&lt;/li&gt;
+&lt;li data-rust-commits="741243"&gt;Resized large vents on oil rigs by 20% and split vents on Levels 3‑5 into separate prefabs, improving vent interaction and map consistency.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Building System&lt;/h3&gt;
+&lt;h3&gt;Boats &amp;amp; Maritime&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741361,741519"&gt;Improved building placement: walls and raised foundations no longer block adjacent construction, and updated floor colliders for twig, space station, and scrap king structures resolve placement and movement glitches.&lt;/li&gt;
+&lt;li data-rust-commits="741349"&gt;Added a new sheet‑metal upgrade tier for player‑boat blocks with greybox skins.&lt;/li&gt;
+&lt;li data-rust-commits="741350,741351,741352"&gt;Overhauled boat repair economics: repair costs now scale per damaged block, retain metal mass on small boats, prevent grade changes on finished boats, and repairs correctly use the boat’s material inventory while skipping zero‑quantity items.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Server Experience&lt;/h3&gt;
+&lt;h3&gt;Building &amp;amp; Structures&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741334,741335,741363,741606"&gt;Verified servers now show a visible “verified” tag (renamed from “premium”), kick messages no longer expose authentication tokens, and the server browser preserves filter settings across tabs.&lt;/li&gt;
+&lt;li data-rust-commits="741361"&gt;Fixed wall and raised‑foundation placement blocking, preventing overlapping builds when structures are placed too close.&lt;/li&gt;
+&lt;li data-rust-commits="741519"&gt;Fixed floor colliders for twig, space station, and scrap‑king structures, improving placement and interaction.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Introduced server‑authoritative melee system with swept‑arc movesets, stances, shield block, mitigation, and server‑side parry; added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn).&lt;/li&gt;
+&lt;li data-rust-commits="741608,741638"&gt;Added hatchet and pickaxe as usable melee weapons, remapped secondary attacks to middle mouse (right mouse now throws/blocks), and enabled stance switching on reload.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;AI &amp;amp; NPC&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741417"&gt;Fixed critters getting stuck in flee loops (e.g., no threat or crabs fleeing into water), improving AI behavior and performance.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Melee Combat&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741572,741608"&gt;Implemented a server‑authoritative melee system with swept‑arc movesets, stances, and hit behaviors for swords, maces, spears, longswords, hatchets, and pickaxes.&lt;/li&gt;
-&lt;li data-rust-commits="741574,741575"&gt;Added sweep‑based hit detection using recent position history for more accurate hits, and introduced shield profiles with block mitigation, raised‑shield sensitivity, and server‑side parry handling.&lt;/li&gt;
-&lt;li data-rust-commits="741576,741638"&gt;Added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn), and reassigned secondary melee attacks to the middle mouse button while keeping right‑mouse for throwing/blocking; stance switching now occurs on reload or right‑mouse press per moveset.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Player Appearance &amp;amp; Interaction&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741524,741564"&gt;Fixed handcuff functionality while seated and corrected handcuff pose in the tattoo chair, ensuring restrained players behave correctly; also resolved several tattoo‑related bugs (autosave on exit, default underwear, UI shortcuts).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741609"&gt;Added a tools rack with hatchet, pickaxe, tree and ore nodes to the melee arena, giving players new resource sources during melee matches.&lt;/li&gt;
-&lt;li data-rust-commits="741482"&gt;Enabled female characters to wear the newly added female clothing variants and skin sets.&lt;/li&gt;
-&lt;li data-rust-commits="741197"&gt;Fixed issues with tattoos and gun interactions, restoring proper functionality for applying tattoos and using guns.&lt;/li&gt;
+&lt;li data-rust-commits="741417"&gt;Fixed a bug where certain critters (e.g., crabs) could get stuck in a flee loop, improving AI behavior and reducing unnecessary processing.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741298"&gt;Loot panels now display the name of the looted entity as the panel title, improving clarity of loot sources.&lt;/li&gt;
-&lt;li data-rust-commits="741292"&gt;Loot panel selections are retained when inventory slots change, preventing loss of selected items.&lt;/li&gt;
-&lt;li data-rust-commits="741301"&gt;Resolved a bug in generated loot panel code, ensuring panels load correctly.&lt;/li&gt;
+&lt;li data-rust-commits="741334,741335"&gt;Fixed verified server tag visibility and renamed it from “premium” to “verified,” ensuring players see the correct server status.&lt;/li&gt;
+&lt;li data-rust-commits="741606"&gt;Fixed server browser tabs losing filter settings, preserving player filters across tab switches.&lt;/li&gt;
+&lt;li data-rust-commits="741524,741564"&gt;Resolved several tattoo and restraint issues: autosave on exit, handcuffs work correctly when seated, stools block pickups, underwear defaults set, and hand‑shaking pose fixed.&lt;/li&gt;
+&lt;li data-rust-commits="741716"&gt;Fixed slow climb speed when climbing over platforms, restoring normal movement speed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Arena Enhancements&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741609"&gt;Added a tools rack with hatchet and pickaxe, plus tree and ore nodes, to the melee arena, enabling resource gathering during melee matches.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Customization&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741482"&gt;Female variants for clothing have been added and skin sets marked, allowing female characters to equip the full range of apparel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741363"&gt;Kick messages on verified servers now display a proper description instead of a raw token.&lt;/li&gt;
+&lt;li data-rust-commits="741301,741298,741292"&gt;Loot panels now correctly generate, show the looted entity’s name as the title, and preserve slot selections when items change.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 20:18:44 -0500</pubDate>
+      <pubDate>Tue, 01 Dec 2026 22:18:43 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Nov 30</title>
