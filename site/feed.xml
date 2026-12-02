@@ -6,48 +6,59 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 08:17:37 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 10:18:22 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 02</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;68 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;91 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741880,741881,741882"&gt;Melee combat has been overhauled: weapons now bounce back on hit, attack animations rewind to the contact point, swing paths and impacts are briefly visualized, and swing prediction is synced to the viewmodel with an adjustable attack‑speed parameter.&lt;/li&gt;
-&lt;li data-rust-commits="741888"&gt;All scientist generations now share a single faction, aligning their targeting and damage with Bradley, NPC turrets, and splash damage.&lt;/li&gt;
-&lt;li data-rust-commits="741886,741887,741897,741898,741902,741903"&gt;Scientist2 NPCs now spawn from the oil rig AI prefab, receive Jungle outbreak loadouts, patrol routes, wear appropriate gear, and can wield MP5/LR300, miniguns, flamethrowers (which now burn and reload), and SPAS‑12 shotguns, dropping dressed corpses on death.&lt;/li&gt;
-&lt;li data-rust-commits="741889,741895,741899,741900,741901"&gt;Bradley can deploy and recall Scientist2 alongside Gen1 heavies; CH47 pilots, RHIB crews, and PT boat crews are now Scientist2 NPCs, and outpost peacekeepers are Scientist2 that only engage hostile players.&lt;/li&gt;
-&lt;li data-rust-commits="741884"&gt;Bench scientists mode now refills and times Gen1 scientists alongside Gen2, affecting spawn and respawn timing.&lt;/li&gt;
-&lt;li data-rust-commits="741906"&gt;Gen2 NPCs collapse instantly on death, and flanker NPCs retain their movement speed while flanking.&lt;/li&gt;
-&lt;li data-rust-commits="741905"&gt;Outpost peacekeepers have their health increased to 300 and no longer throw grenades.&lt;/li&gt;
-&lt;li data-rust-commits="741912"&gt;Vent sizes have been upscaled to accommodate office building floors 3, 4, and 0b.&lt;/li&gt;
+&lt;li data-rust-commits="741948,741949,741950,741951,741967"&gt;Melee arena now spawns low‑health dummy groups of three; swings can hit multiple dummies, dummies respawn after 8 seconds, and swings continue through downed players while preserving server‑side stop points.&lt;/li&gt;
+&lt;li data-rust-commits="741932"&gt;Fixed a bug where players could be unintentionally destroyed while attached to or parented on another object.&lt;/li&gt;
+&lt;li data-rust-commits="741979"&gt;Fixed tattoo zoom issue in the skin viewer, allowing proper view of tattoos when zooming.&lt;/li&gt;
+&lt;li data-rust-commits="741973"&gt;Resolved tattoo placement on chairs, ensuring tattoos display correctly on chair objects.&lt;/li&gt;
+&lt;li data-rust-commits="741937"&gt;Ice sculptures now retain their custom light color after being picked up and placed again, preserving player‑set lighting.&lt;/li&gt;
+&lt;li data-rust-commits="741938"&gt;Disabled Alt+Drag orbit view in the sculpting dialog to prevent control conflicts, streamlining sculpting navigation.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
+&lt;h3&gt;Melee Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741880,741881,741882"&gt;Melee combat has been overhauled: weapons now bounce back on hit, attack animations rewind to the contact point, swing paths and impacts are briefly visualized, and swing prediction is synced to the viewmodel with an adjustable attack‑speed parameter.&lt;/li&gt;
+&lt;li data-rust-commits="741880,741881,741882"&gt;Melee weapons now bounce back after hitting a target, rewinding the attack animation to the moment of contact; swing paths and impact points are briefly visualized, and swing prediction is synced to the viewmodel with an attack‑speed parameter that holds the swing while blending to idle, improving feel and feedback.&lt;/li&gt;
+&lt;li data-rust-commits="741948,741949,741950,741951,741967"&gt;Melee arena now spawns low‑health dummy groups of three; swings can hit multiple dummies, dummies respawn after 8 seconds, and swings continue through downed players while preserving server‑side stop points.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Scientist NPCs &amp;amp; AI&lt;/h3&gt;
+&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741888"&gt;All scientist generations now share a single faction, aligning their targeting and damage with Bradley, NPC turrets, and splash damage.&lt;/li&gt;
-&lt;li data-rust-commits="741886,741887,741897,741898,741902,741903"&gt;Scientist2 NPCs now spawn from the oil rig AI prefab, receive Jungle outbreak loadouts, patrol routes, wear appropriate gear, and can wield MP5/LR300, miniguns, flamethrowers (which now burn and reload), and SPAS‑12 shotguns, dropping dressed corpses on death.&lt;/li&gt;
-&lt;li data-rust-commits="741889,741895,741899,741900,741901"&gt;Bradley can deploy and recall Scientist2 alongside Gen1 heavies; CH47 pilots, RHIB crews, and PT boat crews are now Scientist2 NPCs, and outpost peacekeepers are Scientist2 that only engage hostile players.&lt;/li&gt;
-&lt;li data-rust-commits="741884"&gt;Bench scientists mode now refills and times Gen1 scientists alongside Gen2, affecting spawn and respawn timing.&lt;/li&gt;
-&lt;li data-rust-commits="741906"&gt;Gen2 NPCs collapse instantly on death, and flanker NPCs retain their movement speed while flanking.&lt;/li&gt;
+&lt;li data-rust-commits="741888"&gt;All Scientist generations now share a single faction for interactions with Bradley, NPC turrets, and splash damage.&lt;/li&gt;
+&lt;li data-rust-commits="741889"&gt;Bradley can now deploy and recall Scientist2 units alongside Gen1 heavies.&lt;/li&gt;
+&lt;li data-rust-commits="741886,741887,741891,741890,741902,741903"&gt;Scientist2 NPCs follow defined patrol routes, wear appropriate loadouts, inherit Gen1 loadouts and loot at monuments, drop dressed corpses on death, and spawn from the oil rig AI prefab with Jungle Outbreak loadouts.&lt;/li&gt;
+&lt;li data-rust-commits="741895,741897,741898,741899,741900"&gt;Scientist2 variants serve as crew for CH47s, oil rigs, RHIB and PT boats, equipped with suitable weapons (MP5, LR300, minigun, flamethrower, SPAS‑12); NPCs can now use flamethrowers that burn and reload, and players are prevented from sitting in NPC seats.&lt;/li&gt;
+&lt;li data-rust-commits="741901,741905"&gt;Outpost peacekeeper Scientist2 units patrol their routes and only engage hostile players; peacekeepers have been rebalanced to 300 health and no longer throw grenades.&lt;/li&gt;
+&lt;li data-rust-commits="741906"&gt;Gen2 NPCs now die one frame after being killed, flankers retain their movement speed, and oil rig scientists drop dressed corpses on death.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Outpost &amp;amp; Peacekeeper Changes&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Structures&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741905"&gt;Outpost peacekeepers have their health increased to 300 and no longer throw grenades.&lt;/li&gt;
+&lt;li data-rust-commits="741912"&gt;Vent size scaling increased to support vents up to office building floors 3, 4, and 0b.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Environment&lt;/h3&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="741912"&gt;Vent sizes have been upscaled to accommodate office building floors 3, 4, and 0b.&lt;/li&gt;
+&lt;li data-rust-commits="741932"&gt;Fixed a bug where players could be unintentionally destroyed while attached to or parented on another object.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quality of Life&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741979"&gt;Fixed tattoo zoom issue in the skin viewer, allowing proper view of tattoos when zooming.&lt;/li&gt;
+&lt;li data-rust-commits="741973"&gt;Resolved tattoo placement on chairs, ensuring tattoos display correctly on chair objects.&lt;/li&gt;
+&lt;li data-rust-commits="741937"&gt;Ice sculptures now retain their custom light color after being picked up and placed again, preserving player‑set lighting.&lt;/li&gt;
+&lt;li data-rust-commits="741938"&gt;Disabled Alt+Drag orbit view in the sculpting dialog to prevent control conflicts, streamlining sculpting navigation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="741884"&gt;Bench scientist AI now refills automatically and its timing is aligned with Gen2 scientists, improving resource generation when using Gen1 scientists alongside Gen2.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-02</guid>
-      <pubDate>Wed, 02 Dec 2026 08:17:37 -0500</pubDate>
+      <pubDate>Wed, 02 Dec 2026 10:18:22 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 01</title>
