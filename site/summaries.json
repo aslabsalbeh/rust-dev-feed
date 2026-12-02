@@ -1,34 +1,39 @@
 {
   "2026-12-01": {
-    "commit_count": 204,
-    "relevant_commit_count": 88,
-    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301,741334,741335,741338,741340,741343,741344,741345,741349,741350,741351,741352,741359,741360,741361,741363,741405,741415,741416,741417,741418,741419,741421,741426,741444,741445,741459,741468,741469,741470,741471,741472,741473,741474,741475,741476,741477,741478,741479,741480,741481,741482,741483,741484,741485,741486,741487,741488,741489,741495,741519,741524,741536,741537,741564,741566,741572,741574,741575,741576,741577,741606,741607,741608,741609,741610,741637,741638,741680,741716,741733,741736,741742,741744",
+    "commit_count": 210,
+    "relevant_commit_count": 91,
+    "relevant_signature": "741196,741197,741237,741243,741289,741290,741291,741292,741293,741295,741296,741298,741299,741300,741301,741334,741335,741338,741340,741343,741344,741345,741349,741350,741351,741352,741359,741360,741361,741363,741405,741415,741416,741417,741418,741419,741421,741426,741444,741445,741459,741468,741469,741470,741471,741472,741473,741474,741475,741476,741477,741478,741479,741480,741481,741482,741483,741484,741485,741486,741487,741488,741489,741495,741519,741524,741536,741537,741564,741566,741572,741574,741575,741576,741577,741606,741607,741608,741609,741610,741637,741638,741680,741716,741733,741736,741742,741744,741773,741774,741775",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "World & Environment",
+        "title": "Combat & Weapons",
         "items": [
           {
-            "text": "Resized large vents on oil rigs by 20% and split vents on Levels 3‑5 into separate prefabs, improving vent interaction and map consistency.",
+            "text": "Melee combat overhauled with server‑authoritative movesets, swept arcs, stances, view‑based hit detection, shield block and parry mechanics, plus training dummies for practice.",
             "commit_ids": [
-              741243
+              741572,
+              741574,
+              741575,
+              741576
+            ]
+          },
+          {
+            "text": "Hatchet and pickaxe now have dedicated melee movesets, enabling attacks on walls, trees, ore and body armour; secondary attacks moved to middle mouse, right mouse throws or blocks, and stances switch on reload/right‑click.",
+            "commit_ids": [
+              741608,
+              741638
             ]
           }
         ]
       },
       {
-        "title": "Boats & Maritime",
+        "title": "Vehicles & Boats",
         "items": [
           {
-            "text": "Added a new sheet‑metal upgrade tier for player‑boat blocks with greybox skins.",
+            "text": "Added a sheet‑metal upgrade tier for boat blocks and changed repair pricing to use each damaged block’s cost, preserving metal mass on small boats and preventing grade changes; boat repair now fully consumes material cost and ignores zero‑quantity items.",
             "commit_ids": [
-              741349
-            ]
-          },
-          {
-            "text": "Overhauled boat repair economics: repair costs now scale per damaged block, retain metal mass on small boats, prevent grade changes on finished boats, and repairs correctly use the boat’s material inventory while skipping zero‑quantity items.",
-            "commit_ids": [
+              741349,
               741350,
               741351,
               741352
@@ -40,47 +45,15 @@
         "title": "Building & Structures",
         "items": [
           {
-            "text": "Fixed wall and raised‑foundation placement blocking, preventing overlapping builds when structures are placed too close.",
+            "text": "Walls and raised foundations now correctly block placement when too close, fixing proximity detection.",
             "commit_ids": [
               741361
             ]
           },
           {
-            "text": "Fixed floor colliders for twig, space station, and scrap‑king structures, improving placement and interaction.",
+            "text": "Fixed floor collider issues for twig, space station, and scrap king structures, improving building placement and interaction.",
             "commit_ids": [
               741519
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Combat & Melee",
-        "items": [
-          {
-            "text": "Introduced server‑authoritative melee system with swept‑arc movesets, stances, shield block, mitigation, and server‑side parry; added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn).",
-            "commit_ids": [
-              741572,
-              741574,
-              741575,
-              741576
-            ]
-          },
-          {
-            "text": "Added hatchet and pickaxe as usable melee weapons, remapped secondary attacks to middle mouse (right mouse now throws/blocks), and enabled stance switching on reload.",
-            "commit_ids": [
-              741608,
-              741638
-            ]
-          }
-        ]
-      },
-      {
-        "title": "AI & NPC",
-        "items": [
-          {
-            "text": "Fixed a bug where certain critters (e.g., crabs) could get stuck in a flee loop, improving AI behavior and reducing unnecessary processing.",
-            "commit_ids": [
-              741417
             ]
           }
         ]
@@ -89,70 +62,85 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Fixed verified server tag visibility and renamed it from “premium” to “verified,” ensuring players see the correct server status.",
+            "text": "Loot panels retain the selected item when slots change, preventing mis‑selection during looting.",
             "commit_ids": [
-              741334,
-              741335
+              741292,
+              741301
             ]
           },
           {
-            "text": "Fixed server browser tabs losing filter settings, preserving player filters across tab switches.",
+            "text": "Server browser tabs now remember their filter settings, so selected filters are not lost.",
             "commit_ids": [
               741606
             ]
           },
           {
-            "text": "Resolved several tattoo and restraint issues: autosave on exit, handcuffs work correctly when seated, stools block pickups, underwear defaults set, and hand‑shaking pose fixed.",
+            "text": "Various tattoo system fixes improve reliability: autosave works on exit, handcuffs function while seated, stools block item pickup, underwear defaults correctly, hand pose shaking resolved, and a keyboard shortcut UI issue fixed.",
             "commit_ids": [
               741524,
               741564
             ]
           },
           {
-            "text": "Fixed slow climb speed when climbing over platforms, restoring normal movement speed.",
-            "commit_ids": [
-              741716
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Arena Enhancements",
-        "items": [
-          {
-            "text": "Added a tools rack with hatchet and pickaxe, plus tree and ore nodes, to the melee arena, enabling resource gathering during melee matches.",
-            "commit_ids": [
-              741609
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Customization",
-        "items": [
-          {
-            "text": "Female variants for clothing have been added and skin sets marked, allowing female characters to equip the full range of apparel.",
-            "commit_ids": [
-              741482
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Bug Fixes",
-        "items": [
-          {
-            "text": "Kick messages on verified servers now display a proper description instead of a raw token.",
+            "text": "Server kick messages no longer expose raw authentication tokens.",
             "commit_ids": [
               741363
             ]
+          }
+        ]
+      },
+      {
+        "title": "AI & World",
+        "items": [
+          {
+            "text": "Certain critters (e.g., crabs) no longer get stuck in endless flee loops, improving AI behavior.",
+            "commit_ids": [
+              741417
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Climbing speed over platforms increased, eliminating previous slowdown.",
+            "commit_ids": [
+              741716
+            ]
           },
           {
-            "text": "Loot panels now correctly generate, show the looted entity’s name as the title, and preserve slot selections when items change.",
+            "text": "Melee arena now includes a tools rack with hatchet and pickaxe plus nearby tree and ore nodes for resource gathering.",
             "commit_ids": [
-              741301,
-              741298,
-              741292
+              741609
+            ]
+          },
+          {
+            "text": "Large vents on oil rigs are 20% bigger, boosting oil output from those structures.",
+            "commit_ids": [
+              741243
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life",
+        "items": [
+          {
+            "text": "Loot panels now display the name of the entity you looted, making it clearer what was harvested.",
+            "commit_ids": [
+              741298
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Content Updates",
+        "items": [
+          {
+            "text": "Female characters can now equip the full range of clothing items, with dedicated skin sets.",
+            "commit_ids": [
+              741482
             ]
           }
         ]
@@ -161,7 +149,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### World & Environment\n- Resized large vents on oil rigs by 20% and split vents on Levels 3‑5 into separate prefabs, improving vent interaction and map consistency.\n\n### Boats & Maritime\n- Added a new sheet‑metal upgrade tier for player‑boat blocks with greybox skins.\n- Overhauled boat repair economics: repair costs now scale per damaged block, retain metal mass on small boats, prevent grade changes on finished boats, and repairs correctly use the boat’s material inventory while skipping zero‑quantity items.\n\n### Building & Structures\n- Fixed wall and raised‑foundation placement blocking, preventing overlapping builds when structures are placed too close.\n- Fixed floor colliders for twig, space station, and scrap‑king structures, improving placement and interaction.\n\n### Combat & Melee\n- Introduced server‑authoritative melee system with swept‑arc movesets, stances, shield block, mitigation, and server‑side parry; added melee training dummies that can block, parry, attack, or duel (spawnable via meleedummy.spawn).\n- Added hatchet and pickaxe as usable melee weapons, remapped secondary attacks to middle mouse (right mouse now throws/blocks), and enabled stance switching on reload.\n\n### AI & NPC\n- Fixed a bug where certain critters (e.g., crabs) could get stuck in a flee loop, improving AI behavior and reducing unnecessary processing.\n\n### UI & Quality of Life\n- Fixed verified server tag visibility and renamed it from “premium” to “verified,” ensuring players see the correct server status.\n- Fixed server browser tabs losing filter settings, preserving player filters across tab switches.\n- Resolved several tattoo and restraint issues: autosave on exit, handcuffs work correctly when seated, stools block pickups, underwear defaults set, and hand‑shaking pose fixed.\n- Fixed slow climb speed when climbing over platforms, restoring normal movement speed.\n\n### Arena Enhancements\n- Added a tools rack with hatchet and pickaxe, plus tree and ore nodes, to the melee arena, enabling resource gathering during melee matches.\n\n### Customization\n- Female variants for clothing have been added and skin sets marked, allowing female characters to equip the full range of apparel.\n\n### Bug Fixes\n- Kick messages on verified servers now display a proper description instead of a raw token.\n- Loot panels now correctly generate, show the looted entity’s name as the title, and preserve slot selections when items change.",
+    "summary": "### Combat & Weapons\n- Melee combat overhauled with server‑authoritative movesets, swept arcs, stances, view‑based hit detection, shield block and parry mechanics, plus training dummies for practice.\n- Hatchet and pickaxe now have dedicated melee movesets, enabling attacks on walls, trees, ore and body armour; secondary attacks moved to middle mouse, right mouse throws or blocks, and stances switch on reload/right‑click.\n\n### Vehicles & Boats\n- Added a sheet‑metal upgrade tier for boat blocks and changed repair pricing to use each damaged block’s cost, preserving metal mass on small boats and preventing grade changes; boat repair now fully consumes material cost and ignores zero‑quantity items.\n\n### Building & Structures\n- Walls and raised foundations now correctly block placement when too close, fixing proximity detection.\n- Fixed floor collider issues for twig, space station, and scrap king structures, improving building placement and interaction.\n\n### UI & Quality of Life\n- Loot panels retain the selected item when slots change, preventing mis‑selection during looting.\n- Server browser tabs now remember their filter settings, so selected filters are not lost.\n- Various tattoo system fixes improve reliability: autosave works on exit, handcuffs function while seated, stools block item pickup, underwear defaults correctly, hand pose shaking resolved, and a keyboard shortcut UI issue fixed.\n- Server kick messages no longer expose raw authentication tokens.\n\n### AI & World\n- Certain critters (e.g., crabs) no longer get stuck in endless flee loops, improving AI behavior.\n\n### Gameplay & Balance\n- Climbing speed over platforms increased, eliminating previous slowdown.\n- Melee arena now includes a tools rack with hatchet and pickaxe plus nearby tree and ore nodes for resource gathering.\n- Large vents on oil rigs are 20% bigger, boosting oil output from those structures.\n\n### Quality of Life\n- Loot panels now display the name of the entity you looted, making it clearer what was harvested.\n\n### Content Updates\n- Female characters can now equip the full range of clothing items, with dedicated skin sets.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
