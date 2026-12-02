@@ -1,10 +1,255 @@
 {
   "2026-12-02": {
-    "commit_count": 91,
-    "relevant_commit_count": 51,
+    "commit_count": 138,
+    "relevant_commit_count": 75,
     "relevant_signature": "741807,741814,741815,741816,741819,741878,741880,741881,741882,741883,741884,741886,741887,741888,741889,741890,741891,741892,741894,741895,741897,741898,741899,741900,741901,741902,741903,741904,741905,741906,741912,741920,741921,741932,741935,741936,741937,741938,741939,741940,741944,741946,741947,741948,741949,741950,741951,741965,741967,741973,741979",
     "prompt_version": "structured-read-state-v8-stable-chunks",
-    "chunk_cache": {},
+    "chunk_cache": {
+      "741807,741814,741815,741816,741819,741878,741880,741881,741882,741883,741884,741886,741887,741888,741889,741890,741891,741892,741894,741895,741897,741898,741899,741900,741901": [
+        {
+          "title": "Melee Combat Overhaul",
+          "items": [
+            {
+              "text": "Melee weapons now bounce back to the attacker after hitting a target, including point‑blank hits, improving hit feedback.",
+              "commit_ids": [
+                741880
+              ]
+            },
+            {
+              "text": "Swing paths and impact points are drawn on screen for a few seconds for both server‑visible and client‑predicted attacks, helping players visualize melee range.",
+              "commit_ids": [
+                741881
+              ]
+            },
+            {
+              "text": "Swing timing is synced to the viewmodel animation with a dedicated attack‑speed parameter, making melee swings feel more responsive.",
+              "commit_ids": [
+                741882
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NPC & AI Behavior",
+          "items": [
+            {
+              "text": "All scientist generations now count as a single faction for Bradley turrets and splash damage, changing how NPCs are targeted.",
+              "commit_ids": [
+                741888
+              ]
+            },
+            {
+              "text": "Bradley can now deploy and recall Scientist2 units alongside Gen1 heavy NPCs.",
+              "commit_ids": [
+                741889
+              ]
+            },
+            {
+              "text": "Scientist2 units follow patrol routes defined by their spawner or AI zone, and when lacking an NpcZone they stay within the monument’s AI information zone.",
+              "commit_ids": [
+                741886,
+                741890
+              ]
+            },
+            {
+              "text": "Outpost peacekeeper NPCs are now Scientist2 that walk preset routes and only engage hostile players.",
+              "commit_ids": [
+                741901
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NPC Weapon Loadouts & Interactions",
+          "items": [
+            {
+              "text": "Oil rig Scientist2 now carry MP5 or LR300, heavies carry miniguns or flamethrowers, and shotgunners carry SPAS‑12, matching player weapon variety.",
+              "commit_ids": [
+                741897
+              ]
+            },
+            {
+              "text": "NPC‑held flamethrowers now burn and reload correctly, allowing heavy NPCs to use them.",
+              "commit_ids": [
+                741898
+              ]
+            },
+            {
+              "text": "Monument scientists (Scientist2) inherit Gen1 loadouts and loot, affecting available gear.",
+              "commit_ids": [
+                741891
+              ]
+            },
+            {
+              "text": "Players can no longer sit on NPC seats (e.g., RHIB and PT boat crews are now NPC Scientist2), preventing seat‑hijacking.",
+              "commit_ids": [
+                741899
+              ]
+            }
+          ]
+        }
+      ],
+      "741902,741903,741904,741905,741906,741912,741920,741921,741932,741935,741936,741937,741938,741939,741940,741944,741946,741947,741948,741949,741950,741951,741965,741967,741973": [
+        {
+          "title": "NPC & AI",
+          "items": [
+            {
+              "text": "Scientists (Scientist2) now spawn from the dev oil rig AI prefab and are included in Jungle outbreak loadouts.",
+              "commit_ids": [
+                741902,
+                741903
+              ]
+            },
+            {
+              "text": "Patrol boat gunners now keep their feet planted and step with turret rotation, improving stability.",
+              "commit_ids": [
+                741904
+              ]
+            },
+            {
+              "text": "Outpost peacekeepers no longer throw grenades and have their health set to 300, reverting to legacy values.",
+              "commit_ids": [
+                741905
+              ]
+            },
+            {
+              "text": "Gen2 NPCs now die one frame later, flankers retain their movement speed when flanking, oil rig scientists drop dressed corpses on death, NPC outfits are selected at spawn, and a missing sky counts as a day.",
+              "commit_ids": [
+                741906
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Map & Structure Changes",
+          "items": [
+            {
+              "text": "Vent size increased to accommodate office building floors 3, 4, and 0b, allowing larger vent placements.",
+              "commit_ids": [
+                741912
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Player Crash Prevention",
+          "items": [
+            {
+              "text": "Fixed a bug where players could be destroyed while attached/parented to objects, preventing unexpected death.",
+              "commit_ids": [
+                741932
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Melee Combat Overhaul",
+          "items": [
+            {
+              "text": "Mace and longsword heavy swings now use overhead attack animations baked from swing clips, providing more realistic heavy attacks.",
+              "commit_ids": [
+                741944,
+                741947
+              ]
+            },
+            {
+              "text": "When performing attacks, the name of each moveset attack briefly appears on a grey panel, giving clearer feedback.",
+              "commit_ids": [
+                741946
+              ]
+            },
+            {
+              "text": "Melee arena now spawns low‑health fodder dummy groups of three; dummies can be hit by a single swing, respawn after 8 seconds, and no longer die permanently.",
+              "commit_ids": [
+                741948,
+                741951,
+                741967
+              ]
+            },
+            {
+              "text": "Swings now continue through downed players, can hit multiple targets, and bounce back to the point where the server stopped the swing, improving melee flow.",
+              "commit_ids": [
+                741949,
+                741950,
+                741965
+              ]
+            }
+          ]
+        }
+      ],
+      "741979,741991,741992,741993,741994,741999,742007,742014,742019,742047,742060,742061,742062,742063,742064,742065,742067,742074,742077,742079,742080,742081,742082,742095,742098": [
+        {
+          "title": "Grapple Hook",
+          "items": [
+            {
+              "text": "Grapple hooks can now attach to cargo ships and the reeling mechanic no longer gets stuck.",
+              "commit_ids": [
+                741991,
+                741992
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vent Mechanics",
+          "items": [
+            {
+              "text": "Office B floor vent size increased and door collider fixed, improving vent entry/exit.",
+              "commit_ids": [
+                741999,
+                742019
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Audio Cues",
+          "items": [
+            {
+              "text": "Tattoo gun now emits an audible buzz for nearby players.",
+              "commit_ids": [
+                742074
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Crafting & UI Improvements",
+          "items": [
+            {
+              "text": "Crafting menu enhancements: clicking an ingredient jumps to its blueprint, search ends on selected blueprint, Enter focuses search, and selected blueprint tiles are highlighted in green.",
+              "commit_ids": [
+                742079
+              ]
+            },
+            {
+              "text": "Repair bench loot panel migrated to the new panel system for clearer UI.",
+              "commit_ids": [
+                742095
+              ]
+            },
+            {
+              "text": "New compass strip added to the HUD for better navigation.",
+              "commit_ids": [
+                742082
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Map & Navigation",
+          "items": [
+            {
+              "text": "Map updates: corrected markers, restored missing icebergs, improved grid readability, added dusk/dawn lighting, and introduced clearer grid labels with zoom fade effects.",
+              "commit_ids": [
+                742080,
+                742081
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "sections": [
       {
         "title": "Melee Combat",
@@ -143,60 +388,13 @@
         ]
       }
     ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
+    "status": "partial",
+    "notice": "This summary covers an earlier commit set; 44 relevant commit(s) are not yet included.",
+    "pending_relevant_count": 44,
     "summary": "### Melee Combat\n- Melee weapons now bounce back after hitting a target, rewinding the attack animation to the moment of contact; swing paths and impact points are briefly visualized, and swing prediction is synced to the viewmodel with an attack‑speed parameter that holds the swing while blending to idle, improving feel and feedback.\n- Melee arena now spawns low‑health dummy groups of three; swings can hit multiple dummies, dummies respawn after 8 seconds, and swings continue through downed players while preserving server‑side stop points.\n\n### NPC & AI\n- All Scientist generations now share a single faction for interactions with Bradley, NPC turrets, and splash damage.\n- Bradley can now deploy and recall Scientist2 units alongside Gen1 heavies.\n- Scientist2 NPCs follow defined patrol routes, wear appropriate loadouts, inherit Gen1 loadouts and loot at monuments, drop dressed corpses on death, and spawn from the oil rig AI prefab with Jungle Outbreak loadouts.\n- Scientist2 variants serve as crew for CH47s, oil rigs, RHIB and PT boats, equipped with suitable weapons (MP5, LR300, minigun, flamethrower, SPAS‑12); NPCs can now use flamethrowers that burn and reload, and players are prevented from sitting in NPC seats.\n- Outpost peacekeeper Scientist2 units patrol their routes and only engage hostile players; peacekeepers have been rebalanced to 300 health and no longer throw grenades.\n- Gen2 NPCs now die one frame after being killed, flankers retain their movement speed, and oil rig scientists drop dressed corpses on death.\n\n### Map & Structures\n- Vent size scaling increased to support vents up to office building floors 3, 4, and 0b.\n\n### Bug Fixes\n- Fixed a bug where players could be unintentionally destroyed while attached to or parented on another object.\n\n### Quality of Life\n- Fixed tattoo zoom issue in the skin viewer, allowing proper view of tattoos when zooming.\n- Resolved tattoo placement on chairs, ensuring tattoos display correctly on chair objects.\n- Ice sculptures now retain their custom light color after being picked up and placed again, preserving player‑set lighting.\n- Disabled Alt+Drag orbit view in the sculpting dialog to prevent control conflicts, streamlining sculpting navigation.\n\n### Gameplay & Balance\n- Bench scientist AI now refills automatically and its timing is aligned with Gen2 scientists, improving resource generation when using Gen1 scientists alongside Gen2.",
-    "new_items": [
-      {
-        "text": "Melee arena now spawns low‑health dummy groups of three; swings can hit multiple dummies, dummies respawn after 8 seconds, and swings continue through downed players while preserving server‑side stop points.",
-        "commit_ids": [
-          741948,
-          741949,
-          741950,
-          741951,
-          741967
-        ],
-        "section": "Melee Combat"
-      },
-      {
-        "text": "Fixed a bug where players could be unintentionally destroyed while attached to or parented on another object.",
-        "commit_ids": [
-          741932
-        ],
-        "section": "Bug Fixes"
-      },
-      {
-        "text": "Fixed tattoo zoom issue in the skin viewer, allowing proper view of tattoos when zooming.",
-        "commit_ids": [
-          741979
-        ],
-        "section": "Quality of Life"
-      },
-      {
-        "text": "Resolved tattoo placement on chairs, ensuring tattoos display correctly on chair objects.",
-        "commit_ids": [
-          741973
-        ],
-        "section": "Quality of Life"
-      },
-      {
-        "text": "Ice sculptures now retain their custom light color after being picked up and placed again, preserving player‑set lighting.",
-        "commit_ids": [
-          741937
-        ],
-        "section": "Quality of Life"
-      },
-      {
-        "text": "Disabled Alt+Drag orbit view in the sculpting dialog to prevent control conflicts, streamlining sculpting navigation.",
-        "commit_ids": [
-          741938
-        ],
-        "section": "Quality of Life"
-      }
-    ],
-    "new_relevant_count": 10,
-    "new_summary": "- Melee arena now spawns low‑health dummy groups of three; swings can hit multiple dummies, dummies respawn after 8 seconds, and swings continue through downed players while preserving server‑side stop points.\n- Fixed a bug where players could be unintentionally destroyed while attached to or parented on another object.\n- Fixed tattoo zoom issue in the skin viewer, allowing proper view of tattoos when zooming.\n- Resolved tattoo placement on chairs, ensuring tattoos display correctly on chair objects.\n- Ice sculptures now retain their custom light color after being picked up and placed again, preserving player‑set lighting.\n- Disabled Alt+Drag orbit view in the sculpting dialog to prevent control conflicts, streamlining sculpting navigation."
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-12-01": {
     "commit_count": 210,
