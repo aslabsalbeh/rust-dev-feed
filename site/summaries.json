@@ -1,16 +1,16 @@
 {
   "2026-12-03": {
-    "commit_count": 96,
-    "relevant_commit_count": 32,
-    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582,743585,743589,743600,743627,743628,743629,743630",
+    "commit_count": 140,
+    "relevant_commit_count": 44,
+    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582,743585,743589,743600,743627,743628,743629,743630,743688,743715,743717,743719,743720,743721,743723,743724,743729,743731,743735,743772",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Combat Feedback",
+        "title": "Combat Enhancements",
         "items": [
           {
-            "text": "Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.",
+            "text": "Combat text UI now shows attack names, blocks and parries in separate columns with a stacked timeline, fading older entries and a springy pop‑in for new rows.",
             "commit_ids": [
               743446,
               743447,
@@ -19,36 +19,41 @@
             ]
           },
           {
-            "text": "Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.",
+            "text": "Swing freeze resolved when queuing a new swing before the previous animation finishes.",
+            "commit_ids": [
+              743449,
+              743465,
+              743466
+            ]
+          },
+          {
+            "text": "Weapons can attack again after hit‑recovery once the blade stops on a surface, and a toggle label now indicates when the hit‑recovery cooldown is active.",
+            "commit_ids": [
+              743449,
+              743465,
+              743466
+            ]
+          },
+          {
+            "text": "Parried swings play a higher‑pitched shield impact sound, differentiating them from regular blocks.",
             "commit_ids": [
               743569
             ]
-          }
-        ]
-      },
-      {
-        "title": "Combat Mechanics",
-        "items": [
+          },
           {
-            "text": "Fixed a swing freeze bug that occurred when initiating a new swing before the previous animation finished, ensuring attacks register reliably.",
+            "text": "Duel dummy parry behavior adjusted to block roughly half of incoming swings, while block and parry dummies still defend every swing.",
             "commit_ids": [
-              743465
+              743585
             ]
           },
           {
-            "text": "Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.",
-            "commit_ids": [
-              743540
-            ]
-          },
-          {
-            "text": "Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.",
+            "text": "Shield hit detection improved: any swing intersecting the player’s body where the shield is positioned now registers as a shield hit, regardless of shield height.",
             "commit_ids": [
               743627
             ]
           },
           {
-            "text": "Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.",
+            "text": "Staggered weapons become invisible when they cannot attack and reappear when ready, providing clear visual cues for parry timing.",
             "commit_ids": [
               743628,
               743630
@@ -57,21 +62,10 @@
         ]
       },
       {
-        "title": "NPC Interaction",
+        "title": "World & Environment",
         "items": [
           {
-            "text": "NPC conversations have been moved to a panel UI, making dialogue easier to read and interact with.",
-            "commit_ids": [
-              743500
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Environment",
-        "items": [
-          {
-            "text": "Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.",
+            "text": "Collision issue fixed in Level 3 Vent (small oil rig); vent door frame faces restored, eliminating visible gaps.",
             "commit_ids": [
               743589
             ]
@@ -79,18 +73,37 @@
         ]
       },
       {
-        "title": "Combat & Mechanics",
+        "title": "Gameplay & Quality of Life",
         "items": [
           {
-            "text": "Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).",
+            "text": "Verified servers list now scrolls for long translations, letting players read full server details.",
             "commit_ids": [
-              743629
+              743729
             ]
           },
           {
-            "text": "Weapons can resume attacking immediately after hit recovery once the blade contacts a surface (debug toggle enabled, WIP).",
+            "text": "Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.",
             "commit_ids": [
-              743449
+              743724,
+              743546
+            ]
+          },
+          {
+            "text": "Companion app popup includes a web button for quick access to the Rust website.",
+            "commit_ids": [
+              743719
+            ]
+          },
+          {
+            "text": "Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out.",
+            "commit_ids": [
+              743717
+            ]
+          },
+          {
+            "text": "Shields now reliably block melee hits according to shield settings, adding a debug toggle for testing.",
+            "commit_ids": [
+              743629
             ]
           }
         ]
@@ -99,9 +112,20 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "The restore brush now correctly restores colors from the previous save point.",
+            "text": "Melee dummies now display their shields raising when they block or parry, giving players clear visual feedback during combat practice.",
             "commit_ids": [
-              743546
+              743540
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Interaction",
+        "items": [
+          {
+            "text": "NPC conversations have been switched to panel-style windows, making dialogue easier to read and interact with.",
+            "commit_ids": [
+              743500
             ]
           }
         ]
@@ -110,33 +134,40 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Combat Feedback\n- Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.\n- Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.\n\n### Combat Mechanics\n- Fixed a swing freeze bug that occurred when initiating a new swing before the previous animation finished, ensuring attacks register reliably.\n- Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.\n- Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.\n- Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.\n\n### NPC Interaction\n- NPC conversations have been moved to a panel UI, making dialogue easier to read and interact with.\n\n### Environment\n- Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.\n\n### Combat & Mechanics\n- Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).\n- Weapons can resume attacking immediately after hit recovery once the blade contacts a surface (debug toggle enabled, WIP).\n\n### Gameplay & Balance\n- The restore brush now correctly restores colors from the previous save point.",
+    "summary": "### Combat Enhancements\n- Combat text UI now shows attack names, blocks and parries in separate columns with a stacked timeline, fading older entries and a springy pop‑in for new rows.\n- Swing freeze resolved when queuing a new swing before the previous animation finishes.\n- Weapons can attack again after hit‑recovery once the blade stops on a surface, and a toggle label now indicates when the hit‑recovery cooldown is active.\n- Parried swings play a higher‑pitched shield impact sound, differentiating them from regular blocks.\n- Duel dummy parry behavior adjusted to block roughly half of incoming swings, while block and parry dummies still defend every swing.\n- Shield hit detection improved: any swing intersecting the player’s body where the shield is positioned now registers as a shield hit, regardless of shield height.\n- Staggered weapons become invisible when they cannot attack and reappear when ready, providing clear visual cues for parry timing.\n\n### World & Environment\n- Collision issue fixed in Level 3 Vent (small oil rig); vent door frame faces restored, eliminating visible gaps.\n\n### Gameplay & Quality of Life\n- Verified servers list now scrolls for long translations, letting players read full server details.\n- Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.\n- Companion app popup includes a web button for quick access to the Rust website.\n- Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out.\n- Shields now reliably block melee hits according to shield settings, adding a debug toggle for testing.\n\n### Gameplay & Balance\n- Melee dummies now display their shields raising when they block or parry, giving players clear visual feedback during combat practice.\n\n### UI & Interaction\n- NPC conversations have been switched to panel-style windows, making dialogue easier to read and interact with.",
     "new_items": [
       {
-        "text": "Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.",
+        "text": "Verified servers list now scrolls for long translations, letting players read full server details.",
         "commit_ids": [
-          743627
+          743729
         ],
-        "section": "Combat Mechanics"
+        "section": "Gameplay & Quality of Life"
       },
       {
-        "text": "Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.",
+        "text": "Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.",
         "commit_ids": [
-          743628,
-          743630
+          743724,
+          743546
         ],
-        "section": "Combat Mechanics"
+        "section": "Gameplay & Quality of Life"
       },
       {
-        "text": "Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).",
+        "text": "Companion app popup includes a web button for quick access to the Rust website.",
         "commit_ids": [
-          743629
+          743719
         ],
-        "section": "Combat & Mechanics"
+        "section": "Gameplay & Quality of Life"
+      },
+      {
+        "text": "Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out.",
+        "commit_ids": [
+          743717
+        ],
+        "section": "Gameplay & Quality of Life"
       }
     ],
-    "new_relevant_count": 4,
-    "new_summary": "- Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.\n- Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.\n- Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP)."
+    "new_relevant_count": 5,
+    "new_summary": "- Verified servers list now scrolls for long translations, letting players read full server details.\n- Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.\n- Companion app popup includes a web button for quick access to the Rust website.\n- Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out."
   },
   "2026-12-02": {
     "commit_count": 226,
