@@ -117,9 +117,9 @@ def test_timezone_boundaries_keep_correct_local_day_and_cutoff(monkeypatch,tmp_p
     assert [x['id'] for x in json.loads(path.read_text())]==[11,8]
 
 
-def test_page_shift_is_rejected(monkeypatch):
+def test_persistent_page_shift_is_rejected_after_bounded_retries(monkeypatch):
     replies=iter([Reply([record(2,'2026-11-09T20:00:00')]),
-                  Reply([record(3,'2026-11-09T21:00:00')])])
+                  Reply([record(3,'2026-11-09T21:00:00')])] * 3)
     monkeypatch.setattr(feed.requests,'get',lambda *a,**k:next(replies))
-    with pytest.raises(RuntimeError,match='changed during pagination'):
+    with pytest.raises(RuntimeError,match='after 3 attempts'):
         feed.fetch_source('Rust',datetime(2026,11,6,tzinfo=timezone.utc))

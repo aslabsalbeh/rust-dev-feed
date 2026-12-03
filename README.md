@@ -66,7 +66,7 @@ Daily summaries are generated using **Groq**, with **OpenRouter** available as a
 
 A player-relevance filter is applied before summarization to reduce development noise and prioritize useful changes.
 
-Large days are summarized in chunks. If a provider is temporarily rate-limited, completed chunks are cached and the next run resumes from them. While a day is incomplete, the feed shows a pending or coverage notice instead of presenting an older summary as current.
+Large days are summarized in chunks. If a provider is temporarily rate-limited, completed chunks are cached and the next run resumes from them. If Facepunch adds a commit while pages are being fetched, collection restarts from page 1 instead of risking a gap. If a large day's final merge still fails, a deterministic merge of every completed chunk preserves all commit coverage. While a day is incomplete, the feed shows a pending or coverage notice instead of presenting an older summary as current.
 
 ## Disclaimer
 

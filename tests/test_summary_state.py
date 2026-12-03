@@ -475,3 +475,68 @@ def test_rss_renders_pending_and_stale_notices(tmp_path, monkeypatch, entry, exp
     text = output.read_text(encoding="utf-8")
     assert expected in text
     assert "No notable player-facing changes" not in text
+
+
+def test_final_merge_failure_keeps_every_chunk_commit_once(monkeypatch):
+    """A 400/429-sized final merge must not discard completed chunk summaries."""
+    commits = [make_commit(commit_id) for commit_id in range(1, 102)]
+    calls = []
+
+    def fake_request(groq_key, openrouter_key, prompt, allowed_ids, label):
+        calls.append(label)
+        if "final merge" in label:
+            return None
+        return [
+            {
+                "title": "Gameplay",
+                "items": [
+                    {
+                        "text": f"Chunk {label}",
+                        "commit_ids": sorted(int(value) for value in allowed_ids),
+                    }
+                ],
+            }
+        ]
+
+    monkeypatch.setattr(summarize, "request_sections", fake_request)
+
+    sections, cache = summarize.call_ai("groq-key", "router-key", "2026-12-03", commits)
+    represented = summarize.represented_commit_ids_from_sections(sections)
+
+    assert sorted(int(value) for value in represented) == list(range(1, 102))
+    assert len(represented) == 101
+    assert cache == {}
+    assert any("final merge" in label for label in calls)
+    assert sum("chunk" in label for label in calls) == 5
+
+
+def test_fallback_section_merge_deduplicates_repeated_commit_ids():
+    sections = [
+        {"title": "Gameplay", "items": [{"text": "first", "commit_ids": [1, 2]}]},
+        {"title": "Gameplay", "items": [{"text": "second", "commit_ids": [2, 3]}]},
+    ]
+
+    merged = summarize.merge_chunk_sections_without_duplicates(sections)
+    represented = summarize.represented_commit_ids_from_sections(merged)
+
+    assert represented == {"1", "2", "3"}
+    assert [item["text"] for item in merged[0]["items"]] == ["first", "second"]
+
+
+def test_fallback_section_merge_skips_malformed_items():
+    sections = [
+        {
+            "title": "Gameplay",
+            "items": [
+                {"text": "good", "commit_ids": [1]},
+                {"commit_ids": [2]},
+                {"text": 3, "commit_ids": [3]},
+                {"text": "bad ids", "commit_ids": "4"},
+            ],
+        },
+    ]
+
+    merged = summarize.merge_chunk_sections_without_duplicates(sections)
+
+    assert summarize.represented_commit_ids_from_sections(merged) == {"1"}
+    assert [item["text"] for item in merged[0]["items"]] == ["good"]
