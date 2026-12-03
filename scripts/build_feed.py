@@ -19,6 +19,7 @@ SOURCE_URLS = {
 }
 URL = SOURCE_URLS["rust_reboot"]  # Legacy public endpoint.
 MAX_PAGES = 200
+PAGINATION_ATTEMPTS = 3
 MAX_SOURCE_AGE = timedelta(hours=36)
 OUTPUT_FILE = Path("site/commits.json")
 RETENTION = timedelta(days=3)
@@ -84,7 +85,38 @@ def parse_record(raw, source):
     }, created_at)
 
 
+class SourceChanged(RuntimeError):
+    """Raised when Facepunch changes the result set during one pagination pass."""
+
+
 def fetch_source(source, cutoff):
+    """Read a stable snapshot of every page intersecting the retained window.
+
+    New commits can arrive while pages are being fetched, shifting the
+    offsets. A single pass cannot distinguish a shift from a genuinely
+    incomplete page, so restart from page 1 when the advertised total
+    changes. Deduplication by commit ID makes a restart safe; bounded
+    attempts keep the workflow from spinning indefinitely.
+    """
+    last_error = None
+    for attempt in range(1, PAGINATION_ATTEMPTS + 1):
+        try:
+            return _fetch_source_once(source, cutoff)
+        except SourceChanged as error:
+            last_error = error
+            if attempt >= PAGINATION_ATTEMPTS:
+                break
+            print(
+                f"Facepunch {source} changed during pagination "
+                f"(attempt {attempt}/{PAGINATION_ATTEMPTS}); restarting."
+            )
+    raise RuntimeError(
+        f"{last_error} after {PAGINATION_ATTEMPTS} attempts; "
+        "archive preserved, retry on a later run."
+    ) from None
+
+
+def _fetch_source_once(source, cutoff):
     """Read every page intersecting the retained window, failing on gaps."""
     url = SOURCE_URLS[source]
     commits = []
@@ -110,7 +142,7 @@ def fetch_source(source, cutoff):
                 or (take is not None and page_take != take)):
             raise RuntimeError(f"Facepunch {source} returned incomplete pagination metadata on page {page}.")
         if total is not None and page_total != total:
-            raise RuntimeError(f"Facepunch {source} page count changed during collection.")
+            raise SourceChanged(f"Facepunch {source} page count changed during collection.")
         total, take = page_total, page_take
         expected = min(take, max(total - page_skip, 0))
         if len(results) != expected:
@@ -145,8 +177,13 @@ def fetch_source(source, cutoff):
     check.raise_for_status()
     check_payload = check.json()
     check_results = check_payload.get("results") if isinstance(check_payload, dict) else None
-    if not isinstance(check_results, list) or (check_results and check_results[0].get("id") != first_id):
-        raise RuntimeError(f"Facepunch {source} changed during pagination; retry later.")
+    check_total = check_payload.get("total") if isinstance(check_payload, dict) else None
+    if not isinstance(check_results, list) or type(check_total) is not int:
+        raise RuntimeError(f"Facepunch {source} returned a malformed consistency page.")
+    if check_total != total or (
+        check_results and str(check_results[0].get("id")) != str(first_id)
+    ):
+        raise SourceChanged(f"Facepunch {source} changed during pagination.")
     print(f"Facepunch {source}: pages={page_count}, fetched={raw_fetched}, "
           f"accepted={len(commits)}, newest_source={first_id if first_id else 'none'} "
           f"({source_newest.isoformat() if source_newest else 'none'}).")

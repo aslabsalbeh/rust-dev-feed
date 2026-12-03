@@ -41,8 +41,14 @@ COMMITS_FILE = Path("site/commits.json")
 SUMMARY_FILE = Path("site/summaries.json")
 LOCAL_TZ = ZoneInfo("America/Toronto")
 CHUNK_SIZE = 25
+# Final merges above this many chunks are the ones that have repeatedly hit
+# provider request/response limits. Smaller days keep the retry-on-next-run
+# behavior so a transient merge failure can still be polished by the model.
+MERGE_FALLBACK_MIN_CHUNKS = 4
 
-# Bump when prompt, relevance, merge, rescue, or chunk-cache behavior changes.
+# Bump when the prompt, relevance filter, or generated summary structure
+# changes. The deterministic failure fallback does not change successful output,
+# so it does not require cache invalidation.
 PROMPT_VERSION = "structured-read-state-v8-stable-chunks"
 
 
@@ -436,6 +442,21 @@ def call_ai(
     )
 
     if final_sections is None:
+        # A large merge can exceed a provider's request/response limit or
+        # exhaust rate-limit retries (HTTP 400/429). Every chunk is already
+        # validated and the chunks are disjoint, so a deterministic merge by
+        # section title preserves all source commits without duplication.
+        # Returning it as the final summary avoids retrying the same oversized
+        # request forever and keeps the day complete.
+        if len(chunks) >= MERGE_FALLBACK_MIN_CHUNKS:
+            fallback_sections = merge_chunk_sections_without_duplicates(chunk_sections)
+            if fallback_sections:
+                print(
+                    "Final merge failed; using deterministic merge of all "
+                    f"{len(chunks)} cached chunk summaries."
+                )
+                return fallback_sections, {}
+
         print(
             "Final merge failed. Cached chunk summaries will be "
             "reused on the next run."
@@ -520,6 +541,40 @@ def normalize_section_title(title):
     return " ".join(
         str(title).strip().casefold().split()
     )
+
+
+def merge_chunk_sections_without_duplicates(sections):
+    """Deterministically combine chunk sections, keeping each commit once.
+
+    Used only when the AI final merge fails. Chunks are normally disjoint, but
+    a provider can still repeat a commit ID inside a chunk; this fallback
+    removes that duplication while preserving every represented source commit.
+    """
+    merged = merge_sections_by_title([], sections)
+    seen = set()
+    result = []
+
+    for section in merged:
+        items = []
+        for item in section.get("items", []):
+            if not isinstance(item, dict) or not isinstance(item.get("text"), str):
+                continue
+            raw_ids = item.get("commit_ids", [])
+            if not isinstance(raw_ids, list):
+                continue
+            fresh_ids = []
+            for commit_id in raw_ids:
+                value = str(commit_id)
+                if value in seen:
+                    continue
+                seen.add(value)
+                fresh_ids.append(commit_id)
+            if fresh_ids:
+                items.append({"text": item["text"], "commit_ids": fresh_ids})
+        if items:
+            result.append({"title": section["title"], "items": items})
+
+    return result
 
 
 def merge_sections_by_title(
