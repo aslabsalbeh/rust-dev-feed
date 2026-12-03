@@ -1,8 +1,8 @@
 {
   "2026-12-03": {
-    "commit_count": 17,
-    "relevant_commit_count": 1,
-    "relevant_signature": "742365",
+    "commit_count": 52,
+    "relevant_commit_count": 16,
+    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [],
@@ -17,437 +17,34 @@
   "2026-12-02": {
     "commit_count": 226,
     "relevant_commit_count": 114,
-    "relevant_signature": "741807,741814,741815,741816,741819,741878,741880,741881,741882,741883,741884,741886,741887,741888,741889,741890,741891,741892,741894,741895,741897,741898,741899,741900,741901,741902,741903,741904,741905,741906,741912,741920,741921,741932,741935,741936,741937,741938,741939,741940,741944,741946,741947,741948,741949,741950,741951,741965,741967,741973,741979,741991,741992,741993,741994,741999,742007,742014,742019,742047,742060,742061,742062,742063,742064,742065,742067,742074,742077,742079,742080,742081,742082,742095,742098,742120,742124,742148",
+    "relevant_signature": "741807,741814,741815,741816,741819,741878,741880,741881,741882,741883,741884,741886,741887,741888,741889,741890,741891,741892,741894,741895,741897,741898,741899,741900,741901,741902,741903,741904,741905,741906,741912,741920,741921,741932,741935,741936,741937,741938,741939,741940,741944,741946,741947,741948,741949,741950,741951,741965,741967,741973,741979,741991,741992,741993,741994,741999,742007,742014,742019,742047,742060,742061,742062,742063,742064,742065,742067,742074,742077,742079,742080,742081,742082,742095,742098,742120,742124,742148,742255,742256,742259,742264,742265,742275,742276,742277,742278,742279,742281,742282,742283,742284,742285,742287,742288,742289,742290,742291,742292,742293,742294,742295,742296,742297,742298,742299,742300,742301,742302,742303,742304,742305,742306,742307",
     "prompt_version": "structured-read-state-v8-stable-chunks",
-    "chunk_cache": {
-      "741807,741814,741815,741816,741819,741878,741880,741881,741882,741883,741884,741886,741887,741888,741889,741890,741891,741892,741894,741895,741897,741898,741899,741900,741901": [
-        {
-          "title": "Melee combat improvements",
-          "items": [
-            {
-              "text": "Weapons now bounce back after hitting a target, including point‑blank hits, improving melee feel.",
-              "commit_ids": [
-                741880
-              ]
-            },
-            {
-              "text": "Swing paths and impact points are drawn in‑game for a few seconds for nearby players and client prediction, enabled by default.",
-              "commit_ids": [
-                741881
-              ]
-            },
-            {
-              "text": "Swing prediction is synced to the viewmodel animation, attack timings are baked per state speed, and an attack‑speed parameter holds the swing while blending to idle, refining melee timing.",
-              "commit_ids": [
-                741882
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Scientist NPC overhaul",
-          "items": [
-            {
-              "text": "All scientist generations now share a single faction for Bradley, NPC turrets, and splash damage, affecting combat targeting.",
-              "commit_ids": [
-                741888
-              ]
-            },
-            {
-              "text": "Bradley can now deploy and recall Scientist2 units alongside Gen1 heavies, expanding deployment options.",
-              "commit_ids": [
-                741889
-              ]
-            },
-            {
-              "text": "Monument scientists are now Scientist2 variants that inherit Gen1 loadouts and loot, changing available gear.",
-              "commit_ids": [
-                741891
-              ]
-            },
-            {
-              "text": "Oil rig Scientist2 now carry MP5/LR300, heavies carry a minigun or flamethrower, and shotgunners carry a SPAS‑12, updating NPC firepower.",
-              "commit_ids": [
-                741897
-              ]
-            },
-            {
-              "text": "NPC‑held flamethrowers now burn and reload, allowing heavies to use them effectively.",
-              "commit_ids": [
-                741898
-              ]
-            },
-            {
-              "text": "RHIB and PT boat crews are now Scientist2; players cannot sit on NPC seats, and gunners ride turrets as owners, altering vehicle crew interactions.",
-              "commit_ids": [
-                741899,
-                741900
-              ]
-            },
-            {
-              "text": "Outpost peacekeepers are Scientist2 that follow patrol routes and only engage hostile players, defining new non‑hostile NPC behavior.",
-              "commit_ids": [
-                741901
-              ]
-            },
-            {
-              "text": "Scientist2 now follow patrol routes defined by their spawner or AI zone, wear their loadout's clothes and weapons, and drop dressed corpses upon death, affecting visual and loot aspects.",
-              "commit_ids": [
-                741886,
-                741887
-              ]
-            }
-          ]
-        }
-      ],
-      "741902,741903,741904,741905,741906,741912,741920,741921,741932,741935,741936,741937,741938,741939,741940,741944,741946,741947,741948,741949,741950,741951,741965,741967,741973": [
-        {
-          "title": "NPC & AI",
-          "items": [
-            {
-              "text": "Scientist2 now spawns from the oil rig AI prefab and receives the same outbreak loadouts as other scientists.",
-              "commit_ids": [
-                741902,
-                741903
-              ]
-            },
-            {
-              "text": "Outpost peacekeepers no longer throw grenades and their health is increased to 300, matching legacy behavior.",
-              "commit_ids": [
-                741905
-              ]
-            },
-            {
-              "text": "Gen2 NPCs now die one frame after death, flankers retain their movement speed, and oil rig scientists drop their dressed corpses on death.",
-              "commit_ids": [
-                741906
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Vent & Map Changes",
-          "items": [
-            {
-              "text": "Vent size increased for office buildings on floors 3, 4 and 0b, allowing larger venting routes.",
-              "commit_ids": [
-                741912
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Player Stability",
-          "items": [
-            {
-              "text": "Fixed a bug where players could be unintentionally destroyed while attached to another object.",
-              "commit_ids": [
-                741932
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Melee Arena Overhaul",
-          "items": [
-            {
-              "text": "Added low‑health fodder dummy groups (three per spawn) in the melee arena; maces now slash up to three targets and dummy respawn bugs were fixed.",
-              "commit_ids": [
-                741948,
-                741967
-              ]
-            },
-            {
-              "text": "Swings now continue through downed players and can hit multiple targets; the sweep bounces back to the point where the server stopped it.",
-              "commit_ids": [
-                741949,
-                741950
-              ]
-            },
-            {
-              "text": "Downed melee dummies are revived after an 8‑second delay instead of staying dead.",
-              "commit_ids": [
-                741951
-              ]
-            }
-          ]
-        }
-      ],
-      "741979,741991,741992,741993,741994,741999,742007,742014,742019,742047,742060,742061,742062,742063,742064,742065,742067,742074,742077,742079,742080,742081,742082,742095,742098": [
-        {
-          "title": "Grapple Gun",
-          "items": [
-            {
-              "text": "Hooks can now attach to cargo ships",
-              "commit_ids": [
-                741991
-              ]
-            },
-            {
-              "text": "Fixed hook getting stuck while reeling",
-              "commit_ids": [
-                741992
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Vent Size Adjustments",
-          "items": [
-            {
-              "text": "Resized Office B floor 3 vent and door; fixed collider to prevent overlap",
-              "commit_ids": [
-                741999,
-                742019
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Tattoo Gun Audio",
-          "items": [
-            {
-              "text": "Tattoo gun now emits an audible buzz to nearby players",
-              "commit_ids": [
-                742074
-              ]
-            }
-          ]
-        }
-      ],
-      "742120,742124,742148,742255,742256,742259,742264,742265,742275,742276,742277,742278,742279,742281,742282,742283,742284,742285,742287,742288,742289,742290,742291,742292,742293": [
-        {
-          "title": "NPC & AI",
-          "items": [
-            {
-              "text": "Extensive overhaul of oil rig scientists AI: they now graze damage instead of stacking hits, back off at close range, anticipate player positions from cover, aim correctly after turning, retain heard targets as long as seen ones, avoid sharing cover spots, detect expected player locations faster, engage while peeking/flanking/chasing, have proper crouch vision, throw grenades only when landing near the player, coordinate pushes together, and punish camping by throwing grenades after 15‑20 s within 8 m.",
-              "commit_ids": [
-                742278,
-                742279,
-                742281,
-                742282,
-                742283,
-                742285,
-                742287,
-                742288,
-                742289,
-                742290,
-                742291,
-                742292
-              ]
-            }
-          ]
-        },
-        {
-          "title": "UI / Inventory",
-          "items": [
-            {
-              "text": "Fixed bug where opening the Tab would reopen the inventory at the mixing table, preventing accidental inventory swaps.",
-              "commit_ids": [
-                742256
-              ]
-            },
-            {
-              "text": "Damage direction now displayed via panels, improving combat feedback.",
-              "commit_ids": [
-                742120
-              ]
-            }
-          ]
-        }
-      ],
-      "742294,742295,742296,742297,742298,742299,742300,742301,742302,742303,742304,742305,742306,742307": [
-        {
-          "title": "Scientists AI & Combat Behavior",
-          "items": [
-            {
-              "text": "Scientists now emit a stronger laser beam when aiming in daylight, making their line of sight clearly visible.",
-              "commit_ids": [
-                742294,
-                742306
-              ]
-            },
-            {
-              "text": "Scientists automatically switch gear: they carry a laser pointer during the day and a flashlight at night, swapping at dusk and dawn.",
-              "commit_ids": [
-                742295,
-                742297
-              ]
-            },
-            {
-              "text": "Scientists will throw grenades at camping players from cover, even if they still see the target, and only the scientist on the same floor can throw, preventing upper‑floor blockage.",
-              "commit_ids": [
-                742296,
-                742305
-              ]
-            },
-            {
-              "text": "Scientists snap to full awareness when they glimpse a partially exposed player within 10 m, updating their last known position.",
-              "commit_ids": [
-                742298
-              ]
-            },
-            {
-              "text": "While shooting, scientists now step a few metres sideways instead of remaining static, adding lateral movement to engagements.",
-              "commit_ids": [
-                742299
-              ]
-            },
-            {
-              "text": "When smoke is deployed on a camper, scientists position themselves 7–10 m apart around the smoke and fire at the player emerging or clearing it.",
-              "commit_ids": [
-                742301
-              ]
-            },
-            {
-              "text": "Scientists now peek, flank, and search across zone edges on the same level, and will strafe along rails or zone edges when they cannot retreat, improving close‑quarter combat.",
-              "commit_ids": [
-                742302,
-                742303
-              ]
-            },
-            {
-              "text": "Multiple scientists pushing together will split up to search separate spots rather than crowding the same area.",
-              "commit_ids": [
-                742304
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Grenade Mechanics",
-          "items": [
-            {
-              "text": "Grenade throws no longer fail due to a cached velocity check, fixing a rare throw‑failure bug.",
-              "commit_ids": [
-                742300
-              ]
-            }
-          ]
-        }
-      ]
-    },
+    "chunk_cache": {},
     "sections": [
       {
-        "title": "Melee & Combat",
+        "title": "Melee Combat Enhancements",
         "items": [
           {
-            "text": "Melee weapons now bounce back to the attacker after hitting any target, with visual swing paths and synced timing for a more responsive feel.",
+            "text": "Weapons now bounce back after hitting a target, even at point‑blank range, improving melee feel.",
             "commit_ids": [
-              741880,
+              741880
+            ]
+          },
+          {
+            "text": "Swing paths and impact points are briefly visualized for nearby players, and swing prediction is synced to the viewmodel animation with attack‑speed blending, refining timing.",
+            "commit_ids": [
               741881,
               741882
             ]
           },
           {
-            "text": "Heavy melee attacks (mace, longsword) use dedicated overhead animations, and the name of each moveset attack briefly appears on a grey panel for clearer feedback.",
-            "commit_ids": [
-              741944,
-              741947,
-              741946
-            ]
-          },
-          {
-            "text": "Melee arena spawns low‑health dummy groups that respawn after 8 seconds; swings can continue through downed players, hit multiple targets, and bounce back to the point where the server stopped the swing, improving flow.",
+            "text": "Melee arena now features low‑health dummy groups, multi‑target swings that continue through downed players, automatic dummy revival after 8 s, and fixes to dummy respawn bugs.",
             "commit_ids": [
               741948,
-              741951,
               741967,
               741949,
               741950,
-              741965
-            ]
-          },
-          {
-            "text": "Grapple hooks can now attach to cargo ships and the reeling mechanic no longer gets stuck.",
-            "commit_ids": [
-              741991,
-              741992
-            ]
-          }
-        ]
-      },
-      {
-        "title": "NPC & AI Overhaul",
-        "items": [
-          {
-            "text": "All scientist generations count as a single faction for Bradley turrets and splash damage; Bradley can deploy and recall Scientist2 units alongside Gen1 heavies.",
-            "commit_ids": [
-              741888,
-              741889
-            ]
-          },
-          {
-            "text": "Scientist2 units follow defined patrol routes (or stay within the monument’s AI zone), serve as outpost peacekeepers that only engage hostile players, no longer throw grenades, and have health set to 300.",
-            "commit_ids": [
-              741886,
-              741890,
-              741901,
-              741905
-            ]
-          },
-          {
-            "text": "NPC weapon loadouts expanded: Oil rig Scientist2 carry MP5/LR300, heavies can use miniguns or functional flamethrowers, shotgunners carry SPAS‑12, and NPC‑held flamethrowers now burn and reload correctly.",
-            "commit_ids": [
-              741897,
-              741898
-            ]
-          },
-          {
-            "text": "Players can no longer sit on NPC seats (e.g., RHIB and PT boat crews are now NPC Scientist2), preventing seat‑hijacking.",
-            "commit_ids": [
-              741899
-            ]
-          },
-          {
-            "text": "Patrol boat gunners now keep their feet planted and step with turret rotation; Gen2 NPCs die one frame later, flankers retain movement speed when flanking, oil rig scientists drop dressed corpses, and NPC outfits are selected at spawn.",
-            "commit_ids": [
-              741904,
-              741906
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Map & Navigation",
-        "items": [
-          {
-            "text": "Vent size increased for office building floors and vent door collider fixed, allowing larger vent placements and smoother entry/exit.",
-            "commit_ids": [
-              741912,
-              741999,
-              742019
-            ]
-          },
-          {
-            "text": "Map updates: corrected markers, restored missing icebergs, improved grid readability with dusk/dawn lighting and clearer zoom‑fading labels.",
-            "commit_ids": [
-              742080,
-              742081
-            ]
-          },
-          {
-            "text": "New compass strip added to the HUD for better navigation.",
-            "commit_ids": [
-              742082
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Quality of Life & UI",
-        "items": [
-          {
-            "text": "Crafting menu enhancements: clicking an ingredient jumps to its blueprint, search ends on selection, Enter focuses search, selected blueprint tiles highlighted in green; repair bench loot panel migrated to the new UI system.",
-            "commit_ids": [
-              742079,
-              742095
-            ]
-          },
-          {
-            "text": "Tattoo gun now emits an audible buzz for nearby players.",
-            "commit_ids": [
-              742074
+              741951
             ]
           }
         ]
@@ -456,60 +53,184 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Players are no longer destroyed while parented to objects, preventing accidental death during vehicle or structure interactions.",
+            "text": "Scientists now retain a heard target for as long as a seen target, no longer dropping it after 5 seconds.",
+            "commit_ids": [
+              742283
+            ]
+          },
+          {
+            "text": "Scientists will retreat when shooting at close range but continue firing while moving to cover.",
+            "commit_ids": [
+              742279
+            ]
+          },
+          {
+            "text": "Scientist groups now graze players with partial hits instead of stacking full damage, and can graze fleeing or unseen players.",
+            "commit_ids": [
+              742278
+            ]
+          },
+          {
+            "text": "Inventory tab no longer reopens automatically when using the mixing table, preventing accidental inventory pop‑ups.",
+            "commit_ids": [
+              742256
+            ]
+          },
+          {
+            "text": "Tattoo gun now emits an audible buzz for nearby players, providing an audio cue of its use.",
+            "commit_ids": [
+              742074
+            ]
+          },
+          {
+            "text": "Grapple hook no longer gets stuck while reeling, ensuring smoother traversal.",
+            "commit_ids": [
+              741992
+            ]
+          },
+          {
+            "text": "Players will no longer be destroyed while attached/parented to objects (e.g., vehicles), fixing a rare death bug.",
             "commit_ids": [
               741932
             ]
           },
           {
-            "text": "Ice sculptures keep their chosen light colour after being moved, preserving player customization.",
+            "text": "Dead Gen2 NPCs collapse immediately the next frame, improving combat feedback.",
             "commit_ids": [
-              741937
+              741906
+            ]
+          },
+          {
+            "text": "All oil‑rig scientists count as a single faction for Bradley weapons, NPC turrets and splash damage, affecting friendly‑fire and AI targeting.",
+            "commit_ids": [
+              741888
             ]
           }
         ]
       },
       {
-        "title": "NPC & AI Changes",
+        "title": "Navigation & Map",
         "items": [
           {
-            "text": "Jungle outbreak loadouts now apply to Scientist2 NPCs, changing the equipment they carry.",
+            "text": "Added a new compass strip for clearer directional reference.",
+            "commit_ids": [
+              742082
+            ]
+          },
+          {
+            "text": "Updated map with grid labels, zoom fade effects, improved marker placement, clearer grid readability, and added dusk/dawn lighting.",
+            "commit_ids": [
+              742081,
+              742080
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Crafting UI",
+        "items": [
+          {
+            "text": "Clicking a craftable ingredient now jumps to its blueprint; ending a search selects the highlighted blueprint; Enter focuses search; selected blueprint tile highlighted in green.",
+            "commit_ids": [
+              742079
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vent & Building Interactions",
+        "items": [
+          {
+            "text": "Fixed missing box collider on vent doors, preventing unintended clipping.",
+            "commit_ids": [
+              742019
+            ]
+          },
+          {
+            "text": "Resized office floor 3 vent and door, corrected animation overlap, and added vent upscaling for additional office floors.",
+            "commit_ids": [
+              741999,
+              741912
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grapple Gun",
+        "items": [
+          {
+            "text": "Grapple hooks can now attach to cargo ships, expanding traversal options.",
+            "commit_ids": [
+              741991
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Outpost & NPC Combat",
+        "items": [
+          {
+            "text": "Outpost peacekeepers no longer throw grenades and have 300 health, matching legacy behavior.",
+            "commit_ids": [
+              741905
+            ]
+          },
+          {
+            "text": "Outpost peacekeepers are now Scientist2 units that patrol routes and only engage hostile players.",
+            "commit_ids": [
+              741901
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vehicle Crew NPCs",
+        "items": [
+          {
+            "text": "PT boat crews, RHIB crews, and CH47 pilots/gunners are now Scientist2 NPCs, seated on appropriate mounts, and players cannot occupy their seats.",
+            "commit_ids": [
+              741900,
+              741899,
+              741895
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Scientist NPC Loadouts & Loot",
+        "items": [
+          {
+            "text": "Jungle outbreak Scientist2 now receive the same loadouts as Gen1.",
             "commit_ids": [
               741903
             ]
           },
           {
-            "text": "Modding spawner and dev oil rig AI prefab now spawn Scientist2, increasing their world presence.",
-            "commit_ids": [
-              741902
-            ]
-          },
-          {
-            "text": "PT boat crews are now Scientist2, with turret gunners owned by the turret, altering boat combat dynamics.",
-            "commit_ids": [
-              741900
-            ]
-          },
-          {
-            "text": "CH47 pilots and gunners are now Scientist2 seated on NPC mount anchors, affecting helicopter crew behavior.",
-            "commit_ids": [
-              741895
-            ]
-          },
-          {
-            "text": "Monument scientists are now Scientist2 variants that copy Gen1 loadouts and loot, modifying monument loot.",
+            "text": "Oil rig Scientist2 spawn with Gen1 loadouts and loot, mirroring original scientists.",
             "commit_ids": [
               741891
             ]
           },
           {
-            "text": "Scientist2 wears its loadout’s clothes and weapon and drops a dressed corpse, providing corresponding loot.",
+            "text": "Scientist2 NPCs can now carry and use weapons such as MP5, LR300, minigun, flamethrower, and SPAS‑12, and flamethrower can be used and reloaded by NPC holders.",
             "commit_ids": [
-              741887
+              741898,
+              741897
             ]
           },
           {
-            "text": "AI bench scientists mode now refills and times Gen1 scientists alongside Gen2, impacting spawn timing.",
+            "text": "Scientist2 wear their loadout's clothing and weapons and drop dressed corpses upon death.",
+            "commit_ids": [
+              741887
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI Bench Mechanics",
+        "items": [
+          {
+            "text": "AI bench scientists mode now refills and synchronizes spawn timing between Gen1 and Gen2 scientists.",
             "commit_ids": [
               741884
             ]
@@ -517,10 +238,10 @@
         ]
       }
     ],
-    "status": "partial",
-    "notice": "This summary covers an earlier commit set; 71 relevant commit(s) are not yet included.",
-    "pending_relevant_count": 71,
-    "summary": "### Melee & Combat\n- Melee weapons now bounce back to the attacker after hitting any target, with visual swing paths and synced timing for a more responsive feel.\n- Heavy melee attacks (mace, longsword) use dedicated overhead animations, and the name of each moveset attack briefly appears on a grey panel for clearer feedback.\n- Melee arena spawns low‑health dummy groups that respawn after 8 seconds; swings can continue through downed players, hit multiple targets, and bounce back to the point where the server stopped the swing, improving flow.\n- Grapple hooks can now attach to cargo ships and the reeling mechanic no longer gets stuck.\n\n### NPC & AI Overhaul\n- All scientist generations count as a single faction for Bradley turrets and splash damage; Bradley can deploy and recall Scientist2 units alongside Gen1 heavies.\n- Scientist2 units follow defined patrol routes (or stay within the monument’s AI zone), serve as outpost peacekeepers that only engage hostile players, no longer throw grenades, and have health set to 300.\n- NPC weapon loadouts expanded: Oil rig Scientist2 carry MP5/LR300, heavies can use miniguns or functional flamethrowers, shotgunners carry SPAS‑12, and NPC‑held flamethrowers now burn and reload correctly.\n- Players can no longer sit on NPC seats (e.g., RHIB and PT boat crews are now NPC Scientist2), preventing seat‑hijacking.\n- Patrol boat gunners now keep their feet planted and step with turret rotation; Gen2 NPCs die one frame later, flankers retain movement speed when flanking, oil rig scientists drop dressed corpses, and NPC outfits are selected at spawn.\n\n### Map & Navigation\n- Vent size increased for office building floors and vent door collider fixed, allowing larger vent placements and smoother entry/exit.\n- Map updates: corrected markers, restored missing icebergs, improved grid readability with dusk/dawn lighting and clearer zoom‑fading labels.\n- New compass strip added to the HUD for better navigation.\n\n### Quality of Life & UI\n- Crafting menu enhancements: clicking an ingredient jumps to its blueprint, search ends on selection, Enter focuses search, selected blueprint tiles highlighted in green; repair bench loot panel migrated to the new UI system.\n- Tattoo gun now emits an audible buzz for nearby players.\n\n### Gameplay & Balance\n- Players are no longer destroyed while parented to objects, preventing accidental death during vehicle or structure interactions.\n- Ice sculptures keep their chosen light colour after being moved, preserving player customization.\n\n### NPC & AI Changes\n- Jungle outbreak loadouts now apply to Scientist2 NPCs, changing the equipment they carry.\n- Modding spawner and dev oil rig AI prefab now spawn Scientist2, increasing their world presence.\n- PT boat crews are now Scientist2, with turret gunners owned by the turret, altering boat combat dynamics.\n- CH47 pilots and gunners are now Scientist2 seated on NPC mount anchors, affecting helicopter crew behavior.\n- Monument scientists are now Scientist2 variants that copy Gen1 loadouts and loot, modifying monument loot.\n- Scientist2 wears its loadout’s clothes and weapon and drops a dressed corpse, providing corresponding loot.\n- AI bench scientists mode now refills and times Gen1 scientists alongside Gen2, impacting spawn timing.",
+    "status": "ok",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "### Melee Combat Enhancements\n- Weapons now bounce back after hitting a target, even at point‑blank range, improving melee feel.\n- Swing paths and impact points are briefly visualized for nearby players, and swing prediction is synced to the viewmodel animation with attack‑speed blending, refining timing.\n- Melee arena now features low‑health dummy groups, multi‑target swings that continue through downed players, automatic dummy revival after 8 s, and fixes to dummy respawn bugs.\n\n### Gameplay & Balance\n- Scientists now retain a heard target for as long as a seen target, no longer dropping it after 5 seconds.\n- Scientists will retreat when shooting at close range but continue firing while moving to cover.\n- Scientist groups now graze players with partial hits instead of stacking full damage, and can graze fleeing or unseen players.\n- Inventory tab no longer reopens automatically when using the mixing table, preventing accidental inventory pop‑ups.\n- Tattoo gun now emits an audible buzz for nearby players, providing an audio cue of its use.\n- Grapple hook no longer gets stuck while reeling, ensuring smoother traversal.\n- Players will no longer be destroyed while attached/parented to objects (e.g., vehicles), fixing a rare death bug.\n- Dead Gen2 NPCs collapse immediately the next frame, improving combat feedback.\n- All oil‑rig scientists count as a single faction for Bradley weapons, NPC turrets and splash damage, affecting friendly‑fire and AI targeting.\n\n### Navigation & Map\n- Added a new compass strip for clearer directional reference.\n- Updated map with grid labels, zoom fade effects, improved marker placement, clearer grid readability, and added dusk/dawn lighting.\n\n### Crafting UI\n- Clicking a craftable ingredient now jumps to its blueprint; ending a search selects the highlighted blueprint; Enter focuses search; selected blueprint tile highlighted in green.\n\n### Vent & Building Interactions\n- Fixed missing box collider on vent doors, preventing unintended clipping.\n- Resized office floor 3 vent and door, corrected animation overlap, and added vent upscaling for additional office floors.\n\n### Grapple Gun\n- Grapple hooks can now attach to cargo ships, expanding traversal options.\n\n### Outpost & NPC Combat\n- Outpost peacekeepers no longer throw grenades and have 300 health, matching legacy behavior.\n- Outpost peacekeepers are now Scientist2 units that patrol routes and only engage hostile players.\n\n### Vehicle Crew NPCs\n- PT boat crews, RHIB crews, and CH47 pilots/gunners are now Scientist2 NPCs, seated on appropriate mounts, and players cannot occupy their seats.\n\n### Scientist NPC Loadouts & Loot\n- Jungle outbreak Scientist2 now receive the same loadouts as Gen1.\n- Oil rig Scientist2 spawn with Gen1 loadouts and loot, mirroring original scientists.\n- Scientist2 NPCs can now carry and use weapons such as MP5, LR300, minigun, flamethrower, and SPAS‑12, and flamethrower can be used and reloaded by NPC holders.\n- Scientist2 wear their loadout's clothing and weapons and drop dressed corpses upon death.\n\n### AI Bench Mechanics\n- AI bench scientists mode now refills and synchronizes spawn timing between Gen1 and Gen2 scientists.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
