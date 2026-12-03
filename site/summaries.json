@@ -1,18 +1,96 @@
 {
   "2026-12-03": {
-    "commit_count": 67,
-    "relevant_commit_count": 23,
-    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546",
+    "commit_count": 89,
+    "relevant_commit_count": 32,
+    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582,743585,743589,743600,743627,743628,743629,743630",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Combat",
+        "title": "Combat Feedback",
         "items": [
           {
-            "text": "Fixed a bug where starting a new melee swing while the previous swing was still animating caused the swing to freeze and not register hits.",
+            "text": "Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.",
+            "commit_ids": [
+              743446,
+              743447,
+              743448,
+              743531
+            ]
+          },
+          {
+            "text": "Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.",
+            "commit_ids": [
+              743569
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combat Mechanics",
+        "items": [
+          {
+            "text": "Fixed a swing freeze bug that occurred when initiating a new swing before the previous animation finished, ensuring attacks register reliably.",
             "commit_ids": [
               743465
+            ]
+          },
+          {
+            "text": "Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.",
+            "commit_ids": [
+              743540
+            ]
+          },
+          {
+            "text": "Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.",
+            "commit_ids": [
+              743627
+            ]
+          },
+          {
+            "text": "Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.",
+            "commit_ids": [
+              743628,
+              743630
+            ]
+          }
+        ]
+      },
+      {
+        "title": "NPC Interaction",
+        "items": [
+          {
+            "text": "NPC conversations have been moved to a panel UI, making dialogue easier to read and interact with.",
+            "commit_ids": [
+              743500
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Environment",
+        "items": [
+          {
+            "text": "Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.",
+            "commit_ids": [
+              743589
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combat & Mechanics",
+        "items": [
+          {
+            "text": "Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).",
+            "commit_ids": [
+              743629
+            ]
+          },
+          {
+            "text": "Weapons can resume attacking immediately after hit recovery once the blade contacts a surface (debug toggle enabled, WIP).",
+            "commit_ids": [
+              743449
             ]
           }
         ]
@@ -21,15 +99,9 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Fixed the restore brush so it correctly restores colors from the previous save point, improving building restoration consistency.",
+            "text": "The restore brush now correctly restores colors from the previous save point.",
             "commit_ids": [
               743546
-            ]
-          },
-          {
-            "text": "WIP: Adjusted melee hit recovery to allow a weapon to attack again after its hit recovery once the blade stops on an object, with an on‑screen debug toggle.",
-            "commit_ids": [
-              743449
             ]
           }
         ]
@@ -38,18 +110,71 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Combat\n- Fixed a bug where starting a new melee swing while the previous swing was still animating caused the swing to freeze and not register hits.\n\n### Gameplay & Balance\n- Fixed the restore brush so it correctly restores colors from the previous save point, improving building restoration consistency.\n- WIP: Adjusted melee hit recovery to allow a weapon to attack again after its hit recovery once the blade stops on an object, with an on‑screen debug toggle.",
+    "summary": "### Combat Feedback\n- Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.\n- Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.\n\n### Combat Mechanics\n- Fixed a swing freeze bug that occurred when initiating a new swing before the previous animation finished, ensuring attacks register reliably.\n- Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.\n- Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.\n- Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.\n\n### NPC Interaction\n- NPC conversations have been moved to a panel UI, making dialogue easier to read and interact with.\n\n### Environment\n- Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.\n\n### Combat & Mechanics\n- Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).\n- Weapons can resume attacking immediately after hit recovery once the blade contacts a surface (debug toggle enabled, WIP).\n\n### Gameplay & Balance\n- The restore brush now correctly restores colors from the previous save point.",
     "new_items": [
       {
-        "text": "Fixed the restore brush so it correctly restores colors from the previous save point, improving building restoration consistency.",
+        "text": "Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.",
+        "commit_ids": [
+          743446,
+          743447,
+          743448,
+          743531
+        ],
+        "section": "Combat Feedback"
+      },
+      {
+        "text": "Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.",
+        "commit_ids": [
+          743569
+        ],
+        "section": "Combat Feedback"
+      },
+      {
+        "text": "Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.",
+        "commit_ids": [
+          743540
+        ],
+        "section": "Combat Mechanics"
+      },
+      {
+        "text": "Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.",
+        "commit_ids": [
+          743627
+        ],
+        "section": "Combat Mechanics"
+      },
+      {
+        "text": "Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.",
+        "commit_ids": [
+          743628,
+          743630
+        ],
+        "section": "Combat Mechanics"
+      },
+      {
+        "text": "Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.",
+        "commit_ids": [
+          743589
+        ],
+        "section": "Environment"
+      },
+      {
+        "text": "Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).",
+        "commit_ids": [
+          743629
+        ],
+        "section": "Combat & Mechanics"
+      },
+      {
+        "text": "The restore brush now correctly restores colors from the previous save point.",
         "commit_ids": [
           743546
         ],
         "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 1,
-    "new_summary": "- Fixed the restore brush so it correctly restores colors from the previous save point, improving building restoration consistency."
+    "new_relevant_count": 12,
+    "new_summary": "- Improved combat text UI now shows blocks, parries, and attack names with upward stacking, fading, and a springy animation with flash, making damage information clearer.\n- Parried attacks now emit a higher‑pitched shield impact sound for audible distinction.\n- Melee dummy models now broadcast shield state changes, so their shields visibly raise when they block or parry.\n- Swings that hit the player's body where the shield is positioned now correctly register as shield hits, even with the shield raised.\n- Staggered weapons drop their viewmodel out of sight until they can attack again, providing a clear visual cue of the stagger state.\n- Fixed a collision gap in Level 3 Vent (small oil rig) by restoring missing faces on the vent door frame, preventing players from falling through or getting stuck.\n- Shields can now catch incoming moveset hits (currently behind a debug toggle, WIP).\n- The restore brush now correctly restores colors from the previous save point."
   },
   "2026-12-02": {
     "commit_count": 226,
