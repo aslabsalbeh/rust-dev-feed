@@ -6,60 +6,65 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 00:17:48 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 02:17:50 -0500</lastBuildDate>
+    <item>
+      <title>Today's Rust Updates — Dec 04</title>
+      <description>&lt;div class="rust-dev-summary"&gt;
+&lt;p&gt;&lt;strong&gt;6 development commits&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;No notable player-facing changes were identified in the latest development commits.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <guid isPermaLink="false">rust-dev-2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 02:17:50 -0500</pubDate>
+    </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 03</title>
       <description>&lt;div class="rust-dev-summary"&gt;
 &lt;p&gt;&lt;strong&gt;190 development commits&lt;/strong&gt;&lt;/p&gt;
-&lt;p class="rust-summary-notice"&gt;&lt;em&gt;This summary covers an earlier commit set; 20 relevant commit(s) are not yet included.&lt;/em&gt;&lt;/p&gt;
 
-&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
+
+&lt;h3&gt;Melee Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743449"&gt;Moveset weapons can now attack again after hit recovery once the blade stops on something (experimental change).&lt;/li&gt;
-&lt;li data-rust-commits="743465"&gt;Fixed a bug where starting a new swing while the previous swing was still animating caused the swing to freeze and the server hit to still land.&lt;/li&gt;
-&lt;li data-rust-commits="743585"&gt;Duel dummy AI now only parries about half of incoming swings, making duels less predictable, while block and parry dummies still defend every swing.&lt;/li&gt;
-&lt;li data-rust-commits="743627"&gt;Shield hit detection improved: swings that intersect a player&amp;#x27;s body collider where the shield is positioned will correctly register as shield hits, regardless of shield raise state.&lt;/li&gt;
+&lt;li data-rust-commits="743446,743447,743448,743531"&gt;Combat log now displays blocks, parries, and attack names in a clear left‑right timeline, with new entries popping with a springy animation.&lt;/li&gt;
+&lt;li data-rust-commits="743569"&gt;Parried attacks emit a distinct higher‑pitched shield impact sound, making parries audible.&lt;/li&gt;
+&lt;li data-rust-commits="743465"&gt;Swings cannot be initiated while the previous swing animation is still playing, eliminating freezes where hits still register on the server.&lt;/li&gt;
+&lt;li data-rust-commits="743449,743466"&gt;Weapons can attack again sooner after hit recovery once the blade stops, effectively shortening the cooldown after a hit.&lt;/li&gt;
+&lt;li data-rust-commits="743532,743540"&gt;Immortal melee dummies in heavy plate now broadcast their shield‑up animation, allowing players to see blocks and parries on them.&lt;/li&gt;
+&lt;li data-rust-commits="743627"&gt;Shields now block melee swings that hit the body collider where the shield is, even if the shield isn’t raised.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Grenade Trajectory&lt;/h3&gt;
+&lt;h3&gt;Grenade Physics&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743798"&gt;Grenade throws now correctly inherit the player&amp;#x27;s walk velocity in world axes on ships and other vehicles, fixing odd trajectories.&lt;/li&gt;
-&lt;li data-rust-commits="743799"&gt;Grenade trajectory on turning vehicles fixed; parent velocity is applied correctly, and items dropped from turning vehicles now receive the deck&amp;#x27;s velocity.&lt;/li&gt;
-&lt;li data-rust-commits="743867"&gt;Right‑click grenade drops now inherit the player&amp;#x27;s velocity when on moving ships or mounted vehicles, preventing drops from landing behind the player.&lt;/li&gt;
+&lt;li data-rust-commits="743798"&gt;Grenade throws now inherit the player’s walk velocity, fixing trajectories on moving ships and other vehicles.&lt;/li&gt;
+&lt;li data-rust-commits="743799"&gt;Grenade trajectory correctly accounts for turning parent vehicles, with proper parent velocity applied to dropped items.&lt;/li&gt;
+&lt;li data-rust-commits="743867"&gt;Right‑click grenade drops inherit player velocity on moving platforms, preventing drops from lagging behind the player.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Environment &amp;amp; Audio&lt;/h3&gt;
+&lt;h3&gt;Audio Improvements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743589"&gt;Level 3 vent collision corrected on the small oil rig; missing faces on the vent door frame were restored, eliminating the visible gap and preventing players from getting stuck.&lt;/li&gt;
-&lt;li data-rust-commits="743863"&gt;Gun reload sounds are now forced to load and given higher priority, preventing them from cutting out during rainy fights on oil rigs.&lt;/li&gt;
+&lt;li data-rust-commits="743863"&gt;Gun reload sounds are now pre‑decompressed and given higher priority, preventing them from cutting out during intense fights such as rainy oil rig battles.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Social&lt;/h3&gt;
+&lt;h3&gt;Environment &amp;amp; Collision&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743883"&gt;Friend picker UI converted to panels and added quick authorize buttons for teams and clans, streamlining friend and group management.&lt;/li&gt;
-&lt;li data-rust-commits="743884"&gt;Added a horse loot panel to display items obtained from horses.&lt;/li&gt;
+&lt;li data-rust-commits="743589"&gt;Fixed a missing collision face on the Level 3 vent door frame of the small oil rig, closing a gap that could let players slip through.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Audio &amp;amp; Environment&lt;/h3&gt;
+&lt;h3&gt;Weather &amp;amp; Visuals&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743854"&gt;Rain ambience now changes based on cover: indoor rain sounds are muted and metal roofs produce distinct water‑on‑metal effects.&lt;/li&gt;
+&lt;li data-rust-commits="743720,743923"&gt;General weather system fixes improve consistency and visual fidelity, and maps no longer start wet after a reload or restart, eliminating unintended rain effects.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Companion App Features&lt;/h3&gt;
+&lt;h3&gt;Audio &amp;amp; Ambience&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743719"&gt;A web button has been added to the Rust+ companion popup, allowing quick access to the official website.&lt;/li&gt;
-&lt;li data-rust-commits="742422,742421,742420,742419,742418,742417,742416,742415,742414"&gt;Rust+ companion app visual bugs have been fixed: gun lean is shown correctly, entity lighting and shadows match the game, camera motions (SAM sites, CCTV, kayaks, etc.) are synchronized, turret head sweeps animate, shorn sheep display proper blend shapes, and entity animations (mounts, siege weapons, alarms) now play accurately.&lt;/li&gt;
+&lt;li data-rust-commits="743854"&gt;Rain sounds now adapt to cover: under a roof you hear dedicated rooftop ambience, while outdoors the original ambience plays, and temporary rain clips were removed.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Combat &amp;amp; Feedback&lt;/h3&gt;
+&lt;h3&gt;UI Improvements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743630"&gt;Staggered weapons are knocked out of view and remain hidden until they can attack again, providing a clear visual cue of weapon cooldown.&lt;/li&gt;
-&lt;li data-rust-commits="743628"&gt;Parried attacks cause the weapon viewmodel to drop out of view and return only when the next swing is possible, reinforcing parry timing.&lt;/li&gt;
-&lt;li data-rust-commits="743569"&gt;Parried swings now emit a higher‑pitched shield impact sound, distinguishing them from regular blocks.&lt;/li&gt;
-&lt;li data-rust-commits="743540"&gt;Melee dummy models now broadcast shield states, so players see dummies raise shields when blocking or parrying.&lt;/li&gt;
-&lt;li data-rust-commits="743531,743447,743446"&gt;Combat text is now stacked as a chat‑style timeline with separate left/right columns, showing attack names, blocks and parries, and newest entries on top.&lt;/li&gt;
+&lt;li data-rust-commits="743884"&gt;Added a dedicated panel for viewing horse loot.&lt;/li&gt;
+&lt;li data-rust-commits="743883"&gt;Converted the friend picker to a panel and introduced quick authorize for team and clan members.&lt;/li&gt;
+&lt;li data-rust-commits="743719"&gt;Enabled a web button in the companion popup for Rust+ integration.&lt;/li&gt;
+&lt;li data-rust-commits="743500"&gt;Converted NPC conversations to panel format for clearer interaction.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Tattoo System&lt;/h3&gt;
+&lt;h3&gt;Combat Training&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743724,743546"&gt;Tattoo restore brush now correctly restores saved colors, fixing previous loss of custom colors.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;UI Enhancements&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="743500"&gt;NPC conversations are presented in panel UI instead of chat, improving readability.&lt;/li&gt;
+&lt;li data-rust-commits="743585"&gt;Duel training dummies now parry roughly half of incoming swings, making practice more realistic.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-03</guid>
@@ -130,55 +135,6 @@
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-02</guid>
       <pubDate>Wed, 02 Dec 2026 12:00:00 -0500</pubDate>
-    </item>
-    <item>
-      <title>Rust Development Updates — Dec 01</title>
-      <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;210 development commits&lt;/strong&gt;&lt;/p&gt;
-
-
-&lt;h3&gt;Combat &amp;amp; Weapons&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741572,741574,741575,741576"&gt;Melee combat overhauled with server‑authoritative movesets, swept arcs, stances, view‑based hit detection, shield block and parry mechanics, plus training dummies for practice.&lt;/li&gt;
-&lt;li data-rust-commits="741608,741638"&gt;Hatchet and pickaxe now have dedicated melee movesets, enabling attacks on walls, trees, ore and body armour; secondary attacks moved to middle mouse, right mouse throws or blocks, and stances switch on reload/right‑click.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Vehicles &amp;amp; Boats&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741349,741350,741351,741352"&gt;Added a sheet‑metal upgrade tier for boat blocks and changed repair pricing to use each damaged block’s cost, preserving metal mass on small boats and preventing grade changes; boat repair now fully consumes material cost and ignores zero‑quantity items.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Building &amp;amp; Structures&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741361"&gt;Walls and raised foundations now correctly block placement when too close, fixing proximity detection.&lt;/li&gt;
-&lt;li data-rust-commits="741519"&gt;Fixed floor collider issues for twig, space station, and scrap king structures, improving building placement and interaction.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741292,741301"&gt;Loot panels retain the selected item when slots change, preventing mis‑selection during looting.&lt;/li&gt;
-&lt;li data-rust-commits="741606"&gt;Server browser tabs now remember their filter settings, so selected filters are not lost.&lt;/li&gt;
-&lt;li data-rust-commits="741524,741564"&gt;Various tattoo system fixes improve reliability: autosave works on exit, handcuffs function while seated, stools block item pickup, underwear defaults correctly, hand pose shaking resolved, and a keyboard shortcut UI issue fixed.&lt;/li&gt;
-&lt;li data-rust-commits="741363"&gt;Server kick messages no longer expose raw authentication tokens.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;AI &amp;amp; World&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741417"&gt;Certain critters (e.g., crabs) no longer get stuck in endless flee loops, improving AI behavior.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741716"&gt;Climbing speed over platforms increased, eliminating previous slowdown.&lt;/li&gt;
-&lt;li data-rust-commits="741609"&gt;Melee arena now includes a tools rack with hatchet and pickaxe plus nearby tree and ore nodes for resource gathering.&lt;/li&gt;
-&lt;li data-rust-commits="741243"&gt;Large vents on oil rigs are 20% bigger, boosting oil output from those structures.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Quality of Life&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741298"&gt;Loot panels now display the name of the entity you looted, making it clearer what was harvested.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Content Updates&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741482"&gt;Female characters can now equip the full range of clothing items, with dedicated skin sets.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;</description>
-      <guid isPermaLink="false">rust-dev-2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0500</pubDate>
     </item>
   </channel>
 </rss>
