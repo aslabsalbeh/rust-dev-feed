@@ -6,54 +6,71 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 18:18:01 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 20:18:13 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 03</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;140 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;167 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743729"&gt;Verified servers list now scrolls for long translations, letting players read full server details.&lt;/li&gt;
-&lt;li data-rust-commits="743724,743546"&gt;Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.&lt;/li&gt;
-&lt;li data-rust-commits="743719"&gt;Companion app popup includes a web button for quick access to the Rust website.&lt;/li&gt;
-&lt;li data-rust-commits="743717"&gt;Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out.&lt;/li&gt;
+&lt;li data-rust-commits="743798,743799"&gt;Grenade trajectories on ships and vehicles now correctly incorporate the player&amp;#x27;s world‑space velocity and handle turning vehicles, ensuring accurate throws and dropped item motion.&lt;/li&gt;
+&lt;li data-rust-commits="743863"&gt;Gun reload sounds are now decompressed on load and given higher priority, preventing them from cutting out during rainy fights.&lt;/li&gt;
+&lt;li data-rust-commits="743854"&gt;Rain and rooftop ambience audio have been fixed and optimized, removing temporary clips and eliminating stutter from new audio filters.&lt;/li&gt;
+&lt;li data-rust-commits="743772"&gt;Fixed premium click handling, restoring expected functionality for paid interactions.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Combat Enhancements&lt;/h3&gt;
+&lt;h3&gt;Melee Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743446,743447,743448,743531"&gt;Combat text UI now shows attack names, blocks and parries in separate columns with a stacked timeline, fading older entries and a springy pop‑in for new rows.&lt;/li&gt;
-&lt;li data-rust-commits="743449,743465,743466"&gt;Swing freeze resolved when queuing a new swing before the previous animation finishes.&lt;/li&gt;
-&lt;li data-rust-commits="743449,743465,743466"&gt;Weapons can attack again after hit‑recovery once the blade stops on a surface, and a toggle label now indicates when the hit‑recovery cooldown is active.&lt;/li&gt;
-&lt;li data-rust-commits="743569"&gt;Parried swings play a higher‑pitched shield impact sound, differentiating them from regular blocks.&lt;/li&gt;
-&lt;li data-rust-commits="743585"&gt;Duel dummy parry behavior adjusted to block roughly half of incoming swings, while block and parry dummies still defend every swing.&lt;/li&gt;
-&lt;li data-rust-commits="743627"&gt;Shield hit detection improved: any swing intersecting the player’s body where the shield is positioned now registers as a shield hit, regardless of shield height.&lt;/li&gt;
-&lt;li data-rust-commits="743628,743630"&gt;Staggered weapons become invisible when they cannot attack and reappear when ready, providing clear visual cues for parry timing.&lt;/li&gt;
+&lt;li data-rust-commits="743446,743447,743531"&gt;Combat text now shows attack names, blocks and parries in separate columns, fading over time.&lt;/li&gt;
+&lt;li data-rust-commits="743449"&gt;Weapons can attack again after hit‑recovery once the blade stops on something (experimental toggle).&lt;/li&gt;
+&lt;li data-rust-commits="743532"&gt;Immortal melee dummies in heavy plate can be spawned for practice without taking damage.&lt;/li&gt;
+&lt;li data-rust-commits="743465"&gt;Fixed swing freeze bug when starting a new swing before the previous animation finished.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Environment&lt;/h3&gt;
+&lt;h3&gt;NPC Interaction&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743589"&gt;Collision issue fixed in Level 3 Vent (small oil rig); vent door frame faces restored, eliminating visible gaps.&lt;/li&gt;
+&lt;li data-rust-commits="743500"&gt;NPC dialogue now appears in panels instead of chat bubbles, improving readability.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;Environment &amp;amp; Levels&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743729"&gt;Verified servers list now scrolls for long translations, letting players read full server details.&lt;/li&gt;
-&lt;li data-rust-commits="743724,743546"&gt;Tattoo restore brush correctly restores colors from the previous save point, fixing lost tattoo colors.&lt;/li&gt;
-&lt;li data-rust-commits="743719"&gt;Companion app popup includes a web button for quick access to the Rust website.&lt;/li&gt;
-&lt;li data-rust-commits="743717"&gt;Tattoo brush enforces a minimum size based on screen resolution, preventing an invisible cursor when zoomed out.&lt;/li&gt;
-&lt;li data-rust-commits="743629"&gt;Shields now reliably block melee hits according to shield settings, adding a debug toggle for testing.&lt;/li&gt;
+&lt;li data-rust-commits="743589"&gt;Fixed collision gap in Level 3 Vent on the small oil rig, preventing players from falling through the vent door frame.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Combat &amp;amp; Defense&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="743627"&gt;Shield hit detection refined: swings that hit the body where the shield is positioned now correctly register as shield hits.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Grenade Mechanics&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="743798,743799"&gt;Grenade trajectories on ships and vehicles now correctly incorporate the player&amp;#x27;s world‑space velocity and handle turning vehicles, ensuring accurate throws and dropped item motion.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Audio &amp;amp; Sound&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="743863"&gt;Gun reload sounds are now decompressed on load and given higher priority, preventing them from cutting out during rainy fights.&lt;/li&gt;
+&lt;li data-rust-commits="743854"&gt;Rain and rooftop ambience audio have been fixed and optimized, removing temporary clips and eliminating stutter from new audio filters.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743540"&gt;Melee dummies now display their shields raising when they block or parry, giving players clear visual feedback during combat practice.&lt;/li&gt;
+&lt;li data-rust-commits="743629"&gt;Shields now block melee hits that land on them, adding defensive utility to shield use.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Interaction&lt;/h3&gt;
+&lt;h3&gt;Quality of Life &amp;amp; UI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="743500"&gt;NPC conversations have been switched to panel-style windows, making dialogue easier to read and interact with.&lt;/li&gt;
+&lt;li data-rust-commits="743772"&gt;Fixed premium click handling, restoring expected functionality for paid interactions.&lt;/li&gt;
+&lt;li data-rust-commits="743729"&gt;Verified servers list now scrolls correctly when translations are long, improving server browsing.&lt;/li&gt;
+&lt;li data-rust-commits="743719"&gt;Added a web button to the companion popup, enabling quick access to the Rust+ website.&lt;/li&gt;
+&lt;li data-rust-commits="743717"&gt;Tattoo editor now enforces a minimum brush size based on screen resolution, preventing invisible brushes when zoomed out.&lt;/li&gt;
+&lt;li data-rust-commits="743724,743546"&gt;Tattoo restore brush now correctly restores colors from the previous save point.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Combat Feedback&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="743630"&gt;Staggered weapons now disappear and sink out of view until they can be used again, giving a clear visual cue of attack cooldown.&lt;/li&gt;
+&lt;li data-rust-commits="743628"&gt;Parried weapons drop the viewmodel out of sight and reappear exactly when you can swing, visually indicating why you can&amp;#x27;t attack.&lt;/li&gt;
+&lt;li data-rust-commits="743569"&gt;Parry impacts now emit a higher‑pitched shield sound distinct from block sounds, improving audio feedback.&lt;/li&gt;
+&lt;li data-rust-commits="743540"&gt;Melee dummy shields now visibly raise when they block or parry, so players can see opponent defensive actions in real time.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-03</guid>
-      <pubDate>Thu, 03 Dec 2026 18:18:01 -0500</pubDate>
+      <pubDate>Thu, 03 Dec 2026 20:18:13 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 02</title>
