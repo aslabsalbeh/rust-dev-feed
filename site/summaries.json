@@ -1,10 +1,220 @@
 {
   "2026-12-03": {
-    "commit_count": 183,
-    "relevant_commit_count": 51,
+    "commit_count": 190,
+    "relevant_commit_count": 52,
     "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582,743585,743589,743600,743627,743628,743629,743630,743688,743715,743717,743719,743720,743721,743723,743724,743729,743731,743735,743772,743798,743799,743854,743863,743867,743883,743884",
     "prompt_version": "structured-read-state-v8-stable-chunks",
-    "chunk_cache": {},
+    "chunk_cache": {
+      "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582": [
+        {
+          "title": "Melee Combat UI & Feedback",
+          "items": [
+            {
+              "text": "Combat text now shows blocks, parries and attack names, arranged in a left‑right timeline with labels, and new entries pop with a springy scale and flash while older rows slide up, newest entries appear on top",
+              "commit_ids": [
+                743446,
+                743447,
+                743448,
+                743531
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Melee Combat Audio",
+          "items": [
+            {
+              "text": "Parried attacks now play a higher‑pitched shield impact sound, distinguishing parries from blocks",
+              "commit_ids": [
+                743569
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Melee Mechanics Fixes",
+          "items": [
+            {
+              "text": "Swings can no longer be started while the previous swing animation is still playing, fixing freezes where hits still landed on the server",
+              "commit_ids": [
+                743465
+              ]
+            },
+            {
+              "text": "Experimental change allowing a weapon to attack again after its hit recovery once the blade stops, with a toggle labeled as a shorter cooldown after a hit",
+              "commit_ids": [
+                743449,
+                743466
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Melee Dummy Enhancements",
+          "items": [
+            {
+              "text": "Added immortal melee dummies in heavy plate that can take hits without damage, and they now broadcast their shield‑up animation state so players see blocks and parries on them",
+              "commit_ids": [
+                743532,
+                743540
+              ]
+            }
+          ]
+        }
+      ],
+      "743585,743589,743600,743627,743628,743629,743630,743688,743715,743717,743719,743720,743721,743723,743724,743729,743731,743735,743772,743798,743799,743854,743863,743867,743883": [
+        {
+          "title": "Environment & Collision",
+          "items": [
+            {
+              "text": "Fixed collision gap in Level 3 Vent on the small oil rig by adding missing faces to the vent door frame.",
+              "commit_ids": [
+                743589
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Melee System",
+          "items": [
+            {
+              "text": "Shields now block melee swings that hit the player's body collider where the shield is, even if the shield is not raised.",
+              "commit_ids": [
+                743627
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Grenade Mechanics",
+          "items": [
+            {
+              "text": "Grenade throws now correctly inherit the player's walk velocity in world axes, fixing trajectory on cargoships and other vehicles.",
+              "commit_ids": [
+                743798
+              ]
+            },
+            {
+              "text": "Grenade trajectory is fixed when parented vehicles are turning; GetParentVelocity now applies correctly and dropped items inherit the deck's velocity.",
+              "commit_ids": [
+                743799
+              ]
+            },
+            {
+              "text": "Right‑click grenade drops now inherit the player's velocity when on moving ships or vehicles, preventing drops from landing behind the player.",
+              "commit_ids": [
+                743867
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UI & Quality of Life",
+          "items": [
+            {
+              "text": "Skin viewer no longer shows the cloth sash on your character.",
+              "commit_ids": [
+                743715
+              ]
+            },
+            {
+              "text": "Tattoo editor now enforces a minimum brush size based on screen size, preventing sub‑pixel brushes and invisible cursors when zoomed out.",
+              "commit_ids": [
+                743717
+              ]
+            },
+            {
+              "text": "Web button added to the Rust+ companion popup.",
+              "commit_ids": [
+                743719
+              ]
+            },
+            {
+              "text": "Fixed blotchy tattoo artifacts at the UV seam on the forehead.",
+              "commit_ids": [
+                743721
+              ]
+            },
+            {
+              "text": "Tattoo restore brush now correctly restores colors from the previous save point.",
+              "commit_ids": [
+                743724
+              ]
+            },
+            {
+              "text": "Verified servers modal now scrolls correctly with long translations.",
+              "commit_ids": [
+                743729
+              ]
+            },
+            {
+              "text": "Verified server tag renamed to \"Verified\" for clarity.",
+              "commit_ids": [
+                743731
+              ]
+            },
+            {
+              "text": "Premium click handling fixed to prevent missed clicks on premium UI elements.",
+              "commit_ids": [
+                743772
+              ]
+            },
+            {
+              "text": "Friend picker converted to panels and added quick authorize for team and clan members.",
+              "commit_ids": [
+                743883
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Audio",
+          "items": [
+            {
+              "text": "Gun reload sounds are now marked for decompression on load and given higher priority, preventing them from cutting out during rainy oil rig fights.",
+              "commit_ids": [
+                743863
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Weather",
+          "items": [
+            {
+              "text": "General weather fixes applied to improve consistency and visual fidelity.",
+              "commit_ids": [
+                743720
+              ]
+            }
+          ]
+        }
+      ],
+      "743884,743923": [
+        {
+          "title": "UI & Panels",
+          "items": [
+            {
+              "text": "Added a horse loot panel to view items obtained from horses.",
+              "commit_ids": [
+                743884
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Environment & Weather",
+          "items": [
+            {
+              "text": "Fixed issue where maps could start wet after reload or restart, preventing unintended rain effects.",
+              "commit_ids": [
+                743923
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "sections": [
       {
         "title": "Combat & Melee",
@@ -189,42 +399,13 @@
         ]
       }
     ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
+    "status": "partial",
+    "notice": "This summary covers an earlier commit set; 20 relevant commit(s) are not yet included.",
+    "pending_relevant_count": 20,
     "summary": "### Combat & Melee\n- Moveset weapons can now attack again after hit recovery once the blade stops on something (experimental change).\n- Fixed a bug where starting a new swing while the previous swing was still animating caused the swing to freeze and the server hit to still land.\n- Duel dummy AI now only parries about half of incoming swings, making duels less predictable, while block and parry dummies still defend every swing.\n- Shield hit detection improved: swings that intersect a player's body collider where the shield is positioned will correctly register as shield hits, regardless of shield raise state.\n\n### Grenade Trajectory\n- Grenade throws now correctly inherit the player's walk velocity in world axes on ships and other vehicles, fixing odd trajectories.\n- Grenade trajectory on turning vehicles fixed; parent velocity is applied correctly, and items dropped from turning vehicles now receive the deck's velocity.\n- Right‑click grenade drops now inherit the player's velocity when on moving ships or mounted vehicles, preventing drops from landing behind the player.\n\n### Environment & Audio\n- Level 3 vent collision corrected on the small oil rig; missing faces on the vent door frame were restored, eliminating the visible gap and preventing players from getting stuck.\n- Gun reload sounds are now forced to load and given higher priority, preventing them from cutting out during rainy fights on oil rigs.\n\n### UI & Social\n- Friend picker UI converted to panels and added quick authorize buttons for teams and clans, streamlining friend and group management.\n- Added a horse loot panel to display items obtained from horses.\n\n### Audio & Environment\n- Rain ambience now changes based on cover: indoor rain sounds are muted and metal roofs produce distinct water‑on‑metal effects.\n\n### Companion App Features\n- A web button has been added to the Rust+ companion popup, allowing quick access to the official website.\n- Rust+ companion app visual bugs have been fixed: gun lean is shown correctly, entity lighting and shadows match the game, camera motions (SAM sites, CCTV, kayaks, etc.) are synchronized, turret head sweeps animate, shorn sheep display proper blend shapes, and entity animations (mounts, siege weapons, alarms) now play accurately.\n\n### Combat & Feedback\n- Staggered weapons are knocked out of view and remain hidden until they can attack again, providing a clear visual cue of weapon cooldown.\n- Parried attacks cause the weapon viewmodel to drop out of view and return only when the next swing is possible, reinforcing parry timing.\n- Parried swings now emit a higher‑pitched shield impact sound, distinguishing them from regular blocks.\n- Melee dummy models now broadcast shield states, so players see dummies raise shields when blocking or parrying.\n- Combat text is now stacked as a chat‑style timeline with separate left/right columns, showing attack names, blocks and parries, and newest entries on top.\n\n### Tattoo System\n- Tattoo restore brush now correctly restores saved colors, fixing previous loss of custom colors.\n\n### UI Enhancements\n- NPC conversations are presented in panel UI instead of chat, improving readability.",
-    "new_items": [
-      {
-        "text": "Right‑click grenade drops now inherit the player's velocity when on moving ships or mounted vehicles, preventing drops from landing behind the player.",
-        "commit_ids": [
-          743867
-        ],
-        "section": "Grenade Trajectory"
-      },
-      {
-        "text": "Gun reload sounds are now forced to load and given higher priority, preventing them from cutting out during rainy fights on oil rigs.",
-        "commit_ids": [
-          743863
-        ],
-        "section": "Environment & Audio"
-      },
-      {
-        "text": "Friend picker UI converted to panels and added quick authorize buttons for teams and clans, streamlining friend and group management.",
-        "commit_ids": [
-          743883
-        ],
-        "section": "UI & Social"
-      },
-      {
-        "text": "Added a horse loot panel to display items obtained from horses.",
-        "commit_ids": [
-          743884
-        ],
-        "section": "UI & Social"
-      }
-    ],
-    "new_relevant_count": 4,
-    "new_summary": "- Right‑click grenade drops now inherit the player's velocity when on moving ships or mounted vehicles, preventing drops from landing behind the player.\n- Gun reload sounds are now forced to load and given higher priority, preventing them from cutting out during rainy fights on oil rigs.\n- Friend picker UI converted to panels and added quick authorize buttons for teams and clans, streamlining friend and group management.\n- Added a horse loot panel to display items obtained from horses."
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-12-02": {
     "commit_count": 226,
