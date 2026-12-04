@@ -6,59 +6,66 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 14:18:27 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 16:18:15 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 04</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;122 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;139 development commits&lt;/strong&gt;&lt;/p&gt;
 
-&lt;div class="rust-new-updates"&gt;
-&lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
+
+&lt;h3&gt;Combat &amp;amp; Weapons&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744288"&gt;A new train wagon loot panel lets you view and manage loot from train wagons.&lt;/li&gt;
+&lt;li data-rust-commits="744008,744009,744010,744013"&gt;Moveset melee weapons now lose condition on hit, only apply stagger/slow effects when damage is dealt, display attacks more reliably to other players, and have tighter shield block/parry behavior.&lt;/li&gt;
+&lt;li data-rust-commits="744142"&gt;Scientist2 now uses proper weapon data, fixing flamethrower flickering and allowing miniguns to spin up correctly.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/div&gt;
-&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
+&lt;h3&gt;Harvesting&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744008,744009,744010"&gt;Moveset melee weapons now lose condition on hit, on‑hit effects like stagger and slows only trigger when damage is dealt, and attacks are displayed to other players more reliably.&lt;/li&gt;
-&lt;li data-rust-commits="744013"&gt;Shields block and parry moveset melee attacks more tightly.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Wildlife &amp;amp; Harvest&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="744005,744213"&gt;Snakes are harvestable again after the recent layer change.&lt;/li&gt;
+&lt;li data-rust-commits="744005,744213"&gt;Snakes are harvestable again after the snake layer change.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744133,744134,744139,744142,744222"&gt;Various NPCs (train tunnel, underwater‑lab dwellers, bandit guards, heavy scientists, and oil‑rig scientists) have been ported to gen2 with corrected kill stats, proper mounting, weapon‑data usage, and improved aiming accuracy.&lt;/li&gt;
+&lt;li data-rust-commits="744133,744134,744139"&gt;Ported train tunnel, underwater lab dwellers, bandit guards, and heavy scientists to the new gen2 system, ensuring they spawn and mount correctly.&lt;/li&gt;
+&lt;li data-rust-commits="744222"&gt;Fixed oil rig scientists&amp;#x27; shooting accuracy.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Map &amp;amp; UI&lt;/h3&gt;
+&lt;h3&gt;Audio &amp;amp; Ambience&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744196,744197,744198,744199,744200,744201"&gt;Extensive map markers now show world objects (vending machines, vehicles, locked crates, events, cargo paths) and mission items (sleeping bags, tool cupboards, shelters, mission givers, objectives); the map also appears on the death screen and now zooms correctly while sprinting.&lt;/li&gt;
-&lt;li data-rust-commits="744063,744126,744175,744178,744221,744214"&gt;Attack heli gunner UI no longer shows incorrect block text, inventory player models stay responsive when turned off, previously invisible newsstand props are visible, Scrap King now uses metal physics for realistic collisions, and maps no longer start wet after reloads, fixing unintended rain.&lt;/li&gt;
+&lt;li data-rust-commits="744154"&gt;Fixed ambience emitters that could get stuck, preventing overly loud indoor sounds and ensuring proper rain muffling.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Audio&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; Inventory&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744109,744154"&gt;Tattooing audio glitches and stuck ambience emitters have been fixed, restoring proper indoor/outdoor sound behavior.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Store &amp;amp; Items&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="744192,744237"&gt;Industrial barrels now appear correctly in the store instead of as Exhibit Decor Pack items.&lt;/li&gt;
-&lt;li data-rust-commits="744288"&gt;A new train wagon loot panel lets you view and manage loot from train wagons.&lt;/li&gt;
+&lt;li data-rust-commits="744126"&gt;Fixed inventory player model freezing when the model is turned off.&lt;/li&gt;
+&lt;li data-rust-commits="744192,744237"&gt;Fixed industrial barrels showing as Exhibit Decor Pack in the store.&lt;/li&gt;
+&lt;li data-rust-commits="744288"&gt;Added a new loot panel for train wagons, allowing players to view and interact with wagon loot more clearly.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744251"&gt;Health numbers are now clearly visible, fixing the faint display that made them harder to read compared to water and food indicators.&lt;/li&gt;
-&lt;li data-rust-commits="744224"&gt;Attack helicopter gunner UI text displays correctly, resolving the blocky characters issue introduced with the Unity 6 upgrade.&lt;/li&gt;
-&lt;li data-rust-commits="744202"&gt;Chat emoji suggestion system fixed, improving autocomplete and selection of emojis for smoother communication.&lt;/li&gt;
+&lt;li data-rust-commits="744251"&gt;Health numbers now display clearly alongside water and food values.&lt;/li&gt;
+&lt;li data-rust-commits="744202"&gt;Chat emoji suggestions work correctly, showing appropriate icons.&lt;/li&gt;
+&lt;li data-rust-commits="744201"&gt;Map zoom now functions while sprinting, restoring expected view control.&lt;/li&gt;
+&lt;li data-rust-commits="744063,744224"&gt;Attack helicopter gunner UI no longer shows garbled block characters, improving readability.&lt;/li&gt;
+&lt;li data-rust-commits="744178,744175"&gt;Previously invisible newsstands outside rentable shops are now visible, fixing navigation cues.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;h3&gt;Audio &amp;amp; Sound&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744225"&gt;Fixed ambience emitters that could become stuck after being toggled off and on, restoring proper environmental sounds.&lt;/li&gt;
-&lt;li data-rust-commits="744065"&gt;Corrected the attack helicopter UI, ensuring health and status indicators display correctly during engagements.&lt;/li&gt;
+&lt;li data-rust-commits="744109,744228"&gt;Tattoo gun audio plays correctly during tattooing, fixing silent or distorted sounds.&lt;/li&gt;
+&lt;li data-rust-commits="744225"&gt;Ambient sound emitters reliably restart after being toggled, preventing silent zones.&lt;/li&gt;
+&lt;li data-rust-commits="744214,744212"&gt;Maps no longer start with unintended rain after reloads or restarts, ensuring expected weather conditions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744221"&gt;Scrap King now uses metal physics material, affecting its interactions and collisions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Map &amp;amp; UI Enhancements&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744200"&gt;Map now appears on the death screen, letting players view their surroundings after dying.&lt;/li&gt;
+&lt;li data-rust-commits="744199"&gt;World markers added to the map for vending machines, vehicles, locked crates, events, and cargo paths.&lt;/li&gt;
+&lt;li data-rust-commits="744198"&gt;Mission givers and active mission objectives are now marked on the map.&lt;/li&gt;
+&lt;li data-rust-commits="744197"&gt;Sleeping bags, tool cupboards, and shelters are displayed as markers on the map.&lt;/li&gt;
+&lt;li data-rust-commits="744196"&gt;Train tunnels, labs, and dungeon layers are now viewable on the map.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-04</guid>
-      <pubDate>Fri, 04 Dec 2026 14:18:27 -0500</pubDate>
+      <pubDate>Fri, 04 Dec 2026 16:18:15 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 03</title>

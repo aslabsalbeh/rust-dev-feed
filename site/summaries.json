@@ -1,35 +1,36 @@
 {
   "2026-12-04": {
-    "commit_count": 122,
-    "relevant_commit_count": 56,
-    "relevant_signature": "744005,744008,744009,744010,744013,744063,744065,744068,744109,744124,744125,744126,744133,744134,744135,744136,744137,744138,744139,744141,744142,744154,744155,744175,744178,744192,744193,744196,744197,744198,744199,744200,744201,744202,744212,744213,744214,744215,744216,744217,744218,744220,744221,744222,744224,744225,744226,744227,744228,744237,744238,744251,744264,744265,744288,744296",
+    "commit_count": 139,
+    "relevant_commit_count": 65,
+    "relevant_signature": "744005,744008,744009,744010,744013,744063,744065,744068,744109,744124,744125,744126,744133,744134,744135,744136,744137,744138,744139,744141,744142,744154,744155,744175,744178,744192,744193,744196,744197,744198,744199,744200,744201,744202,744212,744213,744214,744215,744216,744217,744218,744220,744221,744222,744224,744225,744226,744227,744228,744237,744238,744251,744264,744265,744288,744296,744338,744346,744347,744355,744358,744364,744365,744373,744374",
     "prompt_version": "structured-read-state-v8-stable-chunks",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Combat & Melee",
+        "title": "Combat & Weapons",
         "items": [
           {
-            "text": "Moveset melee weapons now lose condition on hit, on‑hit effects like stagger and slows only trigger when damage is dealt, and attacks are displayed to other players more reliably.",
+            "text": "Moveset melee weapons now lose condition on hit, only apply stagger/slow effects when damage is dealt, display attacks more reliably to other players, and have tighter shield block/parry behavior.",
             "commit_ids": [
               744008,
               744009,
-              744010
+              744010,
+              744013
             ]
           },
           {
-            "text": "Shields block and parry moveset melee attacks more tightly.",
+            "text": "Scientist2 now uses proper weapon data, fixing flamethrower flickering and allowing miniguns to spin up correctly.",
             "commit_ids": [
-              744013
+              744142
             ]
           }
         ]
       },
       {
-        "title": "Wildlife & Harvest",
+        "title": "Harvesting",
         "items": [
           {
-            "text": "Snakes are harvestable again after the recent layer change.",
+            "text": "Snakes are harvestable again after the snake layer change.",
             "commit_ids": [
               744005,
               744213
@@ -41,68 +42,50 @@
         "title": "NPC & AI",
         "items": [
           {
-            "text": "Various NPCs (train tunnel, underwater‑lab dwellers, bandit guards, heavy scientists, and oil‑rig scientists) have been ported to gen2 with corrected kill stats, proper mounting, weapon‑data usage, and improved aiming accuracy.",
+            "text": "Ported train tunnel, underwater lab dwellers, bandit guards, and heavy scientists to the new gen2 system, ensuring they spawn and mount correctly.",
             "commit_ids": [
               744133,
               744134,
-              744139,
-              744142,
+              744139
+            ]
+          },
+          {
+            "text": "Fixed oil rig scientists' shooting accuracy.",
+            "commit_ids": [
               744222
             ]
           }
         ]
       },
       {
-        "title": "Map & UI",
+        "title": "Audio & Ambience",
         "items": [
           {
-            "text": "Extensive map markers now show world objects (vending machines, vehicles, locked crates, events, cargo paths) and mission items (sleeping bags, tool cupboards, shelters, mission givers, objectives); the map also appears on the death screen and now zooms correctly while sprinting.",
+            "text": "Fixed ambience emitters that could get stuck, preventing overly loud indoor sounds and ensuring proper rain muffling.",
             "commit_ids": [
-              744196,
-              744197,
-              744198,
-              744199,
-              744200,
-              744201
-            ]
-          },
-          {
-            "text": "Attack heli gunner UI no longer shows incorrect block text, inventory player models stay responsive when turned off, previously invisible newsstand props are visible, Scrap King now uses metal physics for realistic collisions, and maps no longer start wet after reloads, fixing unintended rain.",
-            "commit_ids": [
-              744063,
-              744126,
-              744175,
-              744178,
-              744221,
-              744214
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Audio",
-        "items": [
-          {
-            "text": "Tattooing audio glitches and stuck ambience emitters have been fixed, restoring proper indoor/outdoor sound behavior.",
-            "commit_ids": [
-              744109,
               744154
             ]
           }
         ]
       },
       {
-        "title": "Store & Items",
+        "title": "UI & Inventory",
         "items": [
           {
-            "text": "Industrial barrels now appear correctly in the store instead of as Exhibit Decor Pack items.",
+            "text": "Fixed inventory player model freezing when the model is turned off.",
+            "commit_ids": [
+              744126
+            ]
+          },
+          {
+            "text": "Fixed industrial barrels showing as Exhibit Decor Pack in the store.",
             "commit_ids": [
               744192,
               744237
             ]
           },
           {
-            "text": "A new train wagon loot panel lets you view and manage loot from train wagons.",
+            "text": "Added a new loot panel for train wagons, allowing players to view and interact with wagon loot more clearly.",
             "commit_ids": [
               744288
             ]
@@ -113,38 +96,106 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Health numbers are now clearly visible, fixing the faint display that made them harder to read compared to water and food indicators.",
+            "text": "Health numbers now display clearly alongside water and food values.",
             "commit_ids": [
               744251
             ]
           },
           {
-            "text": "Attack helicopter gunner UI text displays correctly, resolving the blocky characters issue introduced with the Unity 6 upgrade.",
+            "text": "Chat emoji suggestions work correctly, showing appropriate icons.",
             "commit_ids": [
+              744202
+            ]
+          },
+          {
+            "text": "Map zoom now functions while sprinting, restoring expected view control.",
+            "commit_ids": [
+              744201
+            ]
+          },
+          {
+            "text": "Attack helicopter gunner UI no longer shows garbled block characters, improving readability.",
+            "commit_ids": [
+              744063,
               744224
             ]
           },
           {
-            "text": "Chat emoji suggestion system fixed, improving autocomplete and selection of emojis for smoother communication.",
+            "text": "Previously invisible newsstands outside rentable shops are now visible, fixing navigation cues.",
             "commit_ids": [
-              744202
+              744178,
+              744175
             ]
           }
         ]
       },
       {
-        "title": "Bug Fixes",
+        "title": "Audio & Sound",
         "items": [
           {
-            "text": "Fixed ambience emitters that could become stuck after being toggled off and on, restoring proper environmental sounds.",
+            "text": "Tattoo gun audio plays correctly during tattooing, fixing silent or distorted sounds.",
+            "commit_ids": [
+              744109,
+              744228
+            ]
+          },
+          {
+            "text": "Ambient sound emitters reliably restart after being toggled, preventing silent zones.",
             "commit_ids": [
               744225
             ]
           },
           {
-            "text": "Corrected the attack helicopter UI, ensuring health and status indicators display correctly during engagements.",
+            "text": "Maps no longer start with unintended rain after reloads or restarts, ensuring expected weather conditions.",
             "commit_ids": [
-              744065
+              744214,
+              744212
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Scrap King now uses metal physics material, affecting its interactions and collisions.",
+            "commit_ids": [
+              744221
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Map & UI Enhancements",
+        "items": [
+          {
+            "text": "Map now appears on the death screen, letting players view their surroundings after dying.",
+            "commit_ids": [
+              744200
+            ]
+          },
+          {
+            "text": "World markers added to the map for vending machines, vehicles, locked crates, events, and cargo paths.",
+            "commit_ids": [
+              744199
+            ]
+          },
+          {
+            "text": "Mission givers and active mission objectives are now marked on the map.",
+            "commit_ids": [
+              744198
+            ]
+          },
+          {
+            "text": "Sleeping bags, tool cupboards, and shelters are displayed as markers on the map.",
+            "commit_ids": [
+              744197
+            ]
+          },
+          {
+            "text": "Train tunnels, labs, and dungeon layers are now viewable on the map.",
+            "commit_ids": [
+              744196
             ]
           }
         ]
@@ -153,18 +204,10 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Combat & Melee\n- Moveset melee weapons now lose condition on hit, on‑hit effects like stagger and slows only trigger when damage is dealt, and attacks are displayed to other players more reliably.\n- Shields block and parry moveset melee attacks more tightly.\n\n### Wildlife & Harvest\n- Snakes are harvestable again after the recent layer change.\n\n### NPC & AI\n- Various NPCs (train tunnel, underwater‑lab dwellers, bandit guards, heavy scientists, and oil‑rig scientists) have been ported to gen2 with corrected kill stats, proper mounting, weapon‑data usage, and improved aiming accuracy.\n\n### Map & UI\n- Extensive map markers now show world objects (vending machines, vehicles, locked crates, events, cargo paths) and mission items (sleeping bags, tool cupboards, shelters, mission givers, objectives); the map also appears on the death screen and now zooms correctly while sprinting.\n- Attack heli gunner UI no longer shows incorrect block text, inventory player models stay responsive when turned off, previously invisible newsstand props are visible, Scrap King now uses metal physics for realistic collisions, and maps no longer start wet after reloads, fixing unintended rain.\n\n### Audio\n- Tattooing audio glitches and stuck ambience emitters have been fixed, restoring proper indoor/outdoor sound behavior.\n\n### Store & Items\n- Industrial barrels now appear correctly in the store instead of as Exhibit Decor Pack items.\n- A new train wagon loot panel lets you view and manage loot from train wagons.\n\n### UI & Quality of Life\n- Health numbers are now clearly visible, fixing the faint display that made them harder to read compared to water and food indicators.\n- Attack helicopter gunner UI text displays correctly, resolving the blocky characters issue introduced with the Unity 6 upgrade.\n- Chat emoji suggestion system fixed, improving autocomplete and selection of emojis for smoother communication.\n\n### Bug Fixes\n- Fixed ambience emitters that could become stuck after being toggled off and on, restoring proper environmental sounds.\n- Corrected the attack helicopter UI, ensuring health and status indicators display correctly during engagements.",
-    "new_items": [
-      {
-        "text": "A new train wagon loot panel lets you view and manage loot from train wagons.",
-        "commit_ids": [
-          744288
-        ],
-        "section": "Store & Items"
-      }
-    ],
-    "new_relevant_count": 1,
-    "new_summary": "- A new train wagon loot panel lets you view and manage loot from train wagons."
+    "summary": "### Combat & Weapons\n- Moveset melee weapons now lose condition on hit, only apply stagger/slow effects when damage is dealt, display attacks more reliably to other players, and have tighter shield block/parry behavior.\n- Scientist2 now uses proper weapon data, fixing flamethrower flickering and allowing miniguns to spin up correctly.\n\n### Harvesting\n- Snakes are harvestable again after the snake layer change.\n\n### NPC & AI\n- Ported train tunnel, underwater lab dwellers, bandit guards, and heavy scientists to the new gen2 system, ensuring they spawn and mount correctly.\n- Fixed oil rig scientists' shooting accuracy.\n\n### Audio & Ambience\n- Fixed ambience emitters that could get stuck, preventing overly loud indoor sounds and ensuring proper rain muffling.\n\n### UI & Inventory\n- Fixed inventory player model freezing when the model is turned off.\n- Fixed industrial barrels showing as Exhibit Decor Pack in the store.\n- Added a new loot panel for train wagons, allowing players to view and interact with wagon loot more clearly.\n\n### UI & Quality of Life\n- Health numbers now display clearly alongside water and food values.\n- Chat emoji suggestions work correctly, showing appropriate icons.\n- Map zoom now functions while sprinting, restoring expected view control.\n- Attack helicopter gunner UI no longer shows garbled block characters, improving readability.\n- Previously invisible newsstands outside rentable shops are now visible, fixing navigation cues.\n\n### Audio & Sound\n- Tattoo gun audio plays correctly during tattooing, fixing silent or distorted sounds.\n- Ambient sound emitters reliably restart after being toggled, preventing silent zones.\n- Maps no longer start with unintended rain after reloads or restarts, ensuring expected weather conditions.\n\n### Gameplay & Balance\n- Scrap King now uses metal physics material, affecting its interactions and collisions.\n\n### Map & UI Enhancements\n- Map now appears on the death screen, letting players view their surroundings after dying.\n- World markers added to the map for vending machines, vehicles, locked crates, events, and cargo paths.\n- Mission givers and active mission objectives are now marked on the map.\n- Sleeping bags, tool cupboards, and shelters are displayed as markers on the map.\n- Train tunnels, labs, and dungeon layers are now viewable on the map.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-12-03": {
     "commit_count": 190,
