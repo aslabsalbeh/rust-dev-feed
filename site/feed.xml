@@ -6,7 +6,18 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Sat, 05 Dec 2026 06:17:16 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:17:25 -0500</lastBuildDate>
+    <item>
+      <title>Today's Rust Updates — Dec 05</title>
+      <description>&lt;div class="rust-dev-summary"&gt;
+&lt;p&gt;&lt;strong&gt;9 development commits&lt;/strong&gt;&lt;/p&gt;
+
+
+&lt;p&gt;No notable player-facing changes were identified in the latest development commits.&lt;/p&gt;
+&lt;/div&gt;</description>
+      <guid isPermaLink="false">rust-dev-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 08:17:25 -0500</pubDate>
+    </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 04</title>
       <description>&lt;div class="rust-dev-summary"&gt;
@@ -113,102 +124,6 @@
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-03</guid>
       <pubDate>Thu, 03 Dec 2026 12:00:00 -0500</pubDate>
-    </item>
-    <item>
-      <title>Rust Development Updates — Dec 02</title>
-      <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;193 development commits&lt;/strong&gt;&lt;/p&gt;
-
-
-&lt;h3&gt;Melee Combat&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741880"&gt;Melee weapons now bounce back from targets by rewinding the attack animation at the moment of contact, fixing point‑blank hit issues.&lt;/li&gt;
-&lt;li data-rust-commits="741882"&gt;Swing prediction is now synced to the viewmodel animation and attack timings are baked per state speed, improving swing feel and consistency.&lt;/li&gt;
-&lt;li data-rust-commits="741881"&gt;Swing paths and impact markers are displayed for a few seconds for nearby players (server) and for the local client (prediction), enabled by default.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741886,741887,741888,741889"&gt;Gen2 Scientist NPCs (Scientist2) now follow patrol routes, wear their loadout’s clothing and weapons, drop dressed corpses on death, and count as a single faction for Bradley, NPC turrets and splash damage. Bradley can also deploy and recall Scientist2 alongside Gen1 heavies.&lt;/li&gt;
-&lt;li data-rust-commits="741884,741891"&gt;Bench scientists mode now refills and times Gen1 scientists alongside Gen2, and Monument scientists are Scientist2 variants that copy Gen1 loadouts and loot.&lt;/li&gt;
-&lt;li data-rust-commits="741901,741905"&gt;Outpost peacekeeper Scientist2 NPCs now have 300 health, never throw grenades, and only engage hostile players.&lt;/li&gt;
-&lt;li data-rust-commits="741897,741898,741899,741900,741902,741903"&gt;Oil rig, RHIB, PT boat and other vehicle crews now use Scientist2 NPCs equipped with appropriate weapons (MP5/LR300 for standard crews, minigun or flamethrower for heavies, SPAS‑12 for shotgunners). Flamethrower‑carrying NPCs can burn targets and reload while held.&lt;/li&gt;
-&lt;li data-rust-commits="741906"&gt;Dead Gen2 NPCs now die one frame later, flankers retain their movement speed, and NPCs drop dressed corpses; spawn outfits are chosen at spawn and a missing sky texture is treated as daytime.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Map &amp;amp; Environment&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741912"&gt;Vent size increased for office buildings on floors 3, 4, and 0b.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Player Safety&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741932"&gt;Fixed a bug where players could be destroyed while parented to another object.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Melee System Overhaul&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741944,741947"&gt;Heavy swing animations for mace and longsword replaced with overhead attacks.&lt;/li&gt;
-&lt;li data-rust-commits="741946,741965"&gt;Brief on‑screen panel now shows the name of each moveset attack when used (panel cleared after play mode).&lt;/li&gt;
-&lt;li data-rust-commits="741948,741951,741967"&gt;Added low‑health fodder dummies in the melee arena (spawned in groups of three), allowing the mace slash to hit three targets and fixing dummy respawn behavior.&lt;/li&gt;
-&lt;li data-rust-commits="741949,741950"&gt;Swings now continue through a player they down, can hit multiple targets in a sweep, and bounce back to the point where the server stopped the swing.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Grapple Gun Improvements&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741991"&gt;Grapple hooks can now attach to cargo ships.&lt;/li&gt;
-&lt;li data-rust-commits="741992"&gt;Fixed an issue where hooks could get stuck while reeling.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Structures&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="741999"&gt;Resized office B floor 3 vent and vent door; fixed animation overlap to prevent clipping.&lt;/li&gt;
-&lt;li data-rust-commits="742019"&gt;Fixed missing box collider on the static vent door, correcting collision issues.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Audio&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742074"&gt;Tattoo gun now emits an audible buzz for nearby players.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Crafting &amp;amp; UI Improvements&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742079"&gt;Crafting menu enhancements: clicking a craftable ingredient jumps to its blueprint, ending a search selects the highlighted blueprint, Enter focuses the search bar, and selected blueprint tiles are highlighted in green.&lt;/li&gt;
-&lt;li data-rust-commits="742095"&gt;Repair bench loot panel converted to the new panel system.&lt;/li&gt;
-&lt;li data-rust-commits="742120"&gt;Damage direction now displayed via the new panel UI.&lt;/li&gt;
-&lt;li data-rust-commits="742255"&gt;Mannequin loot panel converted to the new panel system.&lt;/li&gt;
-&lt;li data-rust-commits="742256"&gt;Fixed a bug where pressing Tab reopened the inventory at the mixing table instead of the previous location.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742080"&gt;Map polish: restored marker style, fixed missing icebergs, improved grid readability, and added dusk/dawn lighting.&lt;/li&gt;
-&lt;li data-rust-commits="742081"&gt;Added clearer map grid labels and smoother zoom fade transitions.&lt;/li&gt;
-&lt;li data-rust-commits="742148"&gt;Adjusted map grid label positioning for better clarity.&lt;/li&gt;
-&lt;li data-rust-commits="742082"&gt;Introduced a new compass strip UI element.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Oil Rig Scientists AI &amp;amp; Behavior&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742278,742279,742288"&gt;Scientists now use more realistic combat interactions: they graze players instead of stacking full hits, back off at close range while shooting, and will fight back or take cover when hit while peeking, flanking, chasing, or searching.&lt;/li&gt;
-&lt;li data-rust-commits="742281,742282,742287,742298"&gt;Awareness and aiming improvements: scientists watch expected player positions from cover, aim properly after turning, quickly notice players they expect, and regain full awareness when spotting a partially exposed player within 10 m.&lt;/li&gt;
-&lt;li data-rust-commits="742283"&gt;Target memory refined: NPCs retain a heard target as long as a seen target, instead of dropping it after 5 seconds.&lt;/li&gt;
-&lt;li data-rust-commits="742285,742291"&gt;Cover selection and movement coordination: scientists avoid taking cover spots occupied or targeted by another, and when two push together the closer one waits for the partner.&lt;/li&gt;
-&lt;li data-rust-commits="742289"&gt;Vision adjustment: crouched scientists see from eye level in crouch pose, allowing heads over cover to be seen.&lt;/li&gt;
-&lt;li data-rust-commits="742290,742296"&gt;Grenade usage tightened: grenades are only thrown when they land on the floor next to the player, and the nearest scientist in cover will throw at a camping player even if still visible.&lt;/li&gt;
-&lt;li data-rust-commits="742292"&gt;Camping detection added: scientists now judge camping based on time spent within 8 m (15‑20 s) and will respond with grenades.&lt;/li&gt;
-&lt;li data-rust-commits="742294,742295,742297"&gt;Laser and flashlight equipment: scientists carry a laser sight by day and a flashlight by night, swapping at dusk/dawn; lasers are only active while holding an angle, providing a stronger beam in daylight.&lt;/li&gt;
-&lt;li data-rust-commits="742276"&gt;Audio fix: naval scientists now play radio chatter when relaxed.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Scientists AI&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742299"&gt;Scientists now adjust their stance by stepping sideways while shooting, improving aim and making them less like static poles.&lt;/li&gt;
-&lt;li data-rust-commits="742300"&gt;Grenade throws by scientists are now reliable; previous cache-related failures have been fixed.&lt;/li&gt;
-&lt;li data-rust-commits="742301"&gt;When a smoke grenade is deployed on a camping player, scientists will spread around it (7-10 m apart) and engage the player as they emerge or the smoke clears.&lt;/li&gt;
-&lt;li data-rust-commits="742302"&gt;Scientists now actively peek, flank, and search across zone edges on the same level instead of merely holding positions.&lt;/li&gt;
-&lt;li data-rust-commits="742303"&gt;In close-quarters fights, scientists will strafe along rails or zone edges when they cannot retreat, rather than staying stationary.&lt;/li&gt;
-&lt;li data-rust-commits="742304"&gt;Multiple scientists will split up to cover separate search spots instead of crowding the same area.&lt;/li&gt;
-&lt;li data-rust-commits="742305"&gt;Only the scientist directly covering a camper will throw at them, preventing higher-floor scientists from unintentionally blocking throws.&lt;/li&gt;
-&lt;li data-rust-commits="742306"&gt;Scientists holding cover now consistently maintain a firing angle and keep their laser sight active, even when no path to the player exists.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="742277,742275"&gt;Oil rig scientist accuracy has been fixed, resulting in more reliable aiming and damage for these NPCs.&lt;/li&gt;
-&lt;li data-rust-commits="741895"&gt;CH47 pilots and gunners are now treated as Scientist2 entities while seated on NPC mount anchors, affecting their class-specific interactions.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;</description>
-      <guid isPermaLink="false">rust-dev-2026-12-02</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 -0500</pubDate>
     </item>
   </channel>
 </rss>
