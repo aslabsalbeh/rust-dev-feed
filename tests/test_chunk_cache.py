@@ -210,8 +210,9 @@ def test_next_run_reuses_cached_chunk(monkeypatch):
 
 def test_final_merge_failure_preserves_all_chunks(monkeypatch):
     """
-    If every chunk succeeds but the final merge fails, all completed
-    chunks must remain cached so the next run only retries the merge.
+    If every chunk succeeds but the final merge fails on a small day,
+    all completed chunks must remain cached so the next run only retries
+    the merge.
     """
 
     monkeypatch.setattr(
@@ -225,7 +226,6 @@ def test_final_merge_failure_preserves_all_chunks(monkeypatch):
         make_commit(2),
         make_commit(3),
         make_commit(4),
-        make_commit(5),
     ]
 
     def fake_request_sections(
@@ -265,15 +265,48 @@ def test_final_merge_failure_preserves_all_chunks(monkeypatch):
         summarize.commit_signature(
             commits[2:4]
         ),
-        summarize.commit_signature(
-            commits[4:5]
-        ),
     }
 
     assert set(cache.keys()) == expected_keys
 
     for key in expected_keys:
         assert cache[key]
+
+
+def test_three_chunk_merge_failure_uses_deterministic_fallback(monkeypatch):
+    """A persistently failing 3-chunk day must not stay pending forever."""
+    monkeypatch.setattr(summarize, "CHUNK_SIZE", 2)
+    commits = [make_commit(commit_id) for commit_id in range(1, 7)]
+
+    def fake_request_sections(
+        groq_key,
+        openrouter_key,
+        prompt,
+        allowed_ids,
+        label,
+    ):
+        if "final merge" in label:
+            return None
+        return fake_sections(label, allowed_ids)
+
+    monkeypatch.setattr(
+        summarize,
+        "request_sections",
+        fake_request_sections,
+    )
+
+    result, cache = summarize.call_ai(
+        "fake-groq-key",
+        None,
+        "2026-08-25",
+        commits,
+    )
+
+    assert result is not None
+    assert cache == {}
+    assert summarize.represented_commit_ids_from_sections(result) == {
+        str(commit_id) for commit_id in range(1, 7)
+    }
 
 
 def test_successful_merge_clears_chunk_cache(monkeypatch):

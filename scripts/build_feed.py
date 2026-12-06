@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -21,8 +22,13 @@ URL = SOURCE_URLS["rust_reboot"]  # Legacy public endpoint.
 MAX_PAGES = 200
 PAGINATION_ATTEMPTS = 3
 MAX_SOURCE_AGE = timedelta(hours=36)
+MAX_COMMIT_MESSAGE_CHARS = 4000
 OUTPUT_FILE = Path("site/commits.json")
 RETENTION = timedelta(days=3)
+FETCH_RETRIES = 2
+FETCH_RETRY_BACKOFF_SECONDS = 1.0
+FETCH_RETRY_MAX_DELAY_SECONDS = 5.0
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 NOISE_PREFIXES = (
     "merge from ",
@@ -75,18 +81,90 @@ def parse_record(raw, source):
     user = raw.get("user")
     if not isinstance(user, dict):
         user = {}
+    message = str(raw.get("message", "")).strip()
+    if len(message) > MAX_COMMIT_MESSAGE_CHARS:
+        message = message[:MAX_COMMIT_MESSAGE_CHARS].rstrip() + " [truncated]"
     return ({
         "id": commit_id,
         "branch": str(raw.get("branch", "")),
         "changeset": str(raw.get("changeset", "")),
         "created": created,
-        "message": str(raw.get("message", "")).strip(),
+        "message": message,
         "user": str(user.get("name", "Unknown")),
     }, created_at)
 
 
 class SourceChanged(RuntimeError):
     """Raised when Facepunch changes the result set during one pagination pass."""
+
+
+def _retry_delay(response, attempt):
+    """Return a bounded delay for a transient Facepunch response."""
+    headers = getattr(response, "headers", {}) or {}
+    raw_value = str(headers.get("retry-after", "")).strip()
+    if raw_value:
+        try:
+            delay = float(raw_value)
+        except ValueError:
+            delay = None
+        if delay is not None and 0 <= delay <= FETCH_RETRY_MAX_DELAY_SECONDS:
+            return delay
+    return min(
+        FETCH_RETRY_BACKOFF_SECONDS * (2 ** attempt),
+        FETCH_RETRY_MAX_DELAY_SECONDS,
+    )
+
+
+def fetch_json(url, params, source):
+    """Fetch one Facepunch page, retrying bounded transient failures."""
+    last_error = None
+    for attempt in range(FETCH_RETRIES + 1):
+        try:
+            response = requests.get(url, params=params, timeout=30)
+        except requests.RequestException as error:
+            last_error = error
+            if attempt >= FETCH_RETRIES:
+                break
+            delay = _retry_delay(None, attempt)
+            print(
+                f"Facepunch {source} request failed "
+                f"({error.__class__.__name__}); retrying after {delay:g}s "
+                f"(attempt {attempt + 1}/{FETCH_RETRIES})."
+            )
+            time.sleep(delay)
+            continue
+
+        status = getattr(response, "status_code", 200)
+        if status in RETRYABLE_STATUS_CODES:
+            if attempt >= FETCH_RETRIES:
+                last_error = RuntimeError(f"HTTP {status}")
+                break
+            delay = _retry_delay(response, attempt)
+            print(
+                f"Facepunch {source} HTTP {status}; retrying after {delay:g}s "
+                f"(attempt {attempt + 1}/{FETCH_RETRIES})."
+            )
+            time.sleep(delay)
+            continue
+
+        response.raise_for_status()
+        try:
+            return response.json()
+        except ValueError as error:
+            last_error = error
+            if attempt >= FETCH_RETRIES:
+                break
+            delay = _retry_delay(response, attempt)
+            print(
+                f"Facepunch {source} returned invalid JSON; retrying after "
+                f"{delay:g}s (attempt {attempt + 1}/{FETCH_RETRIES})."
+            )
+            time.sleep(delay)
+
+    raise RuntimeError(
+        f"Facepunch {source} request failed after {FETCH_RETRIES + 1} attempts; "
+        "archive preserved, retry on a later run."
+    ) from last_error
 
 
 def fetch_source(source, cutoff):
@@ -129,9 +207,7 @@ def _fetch_source_once(source, cutoff):
     raw_fetched = 0
     source_newest = None
     for page in range(1, MAX_PAGES + 1):
-        response = requests.get(url, params={"p": page}, timeout=30)
-        response.raise_for_status()
-        payload = response.json()
+        payload = fetch_json(url, {"p": page}, source)
         if not isinstance(payload, dict):
             raise RuntimeError(f"Facepunch {source} returned a non-object page.")
         results = payload.get("results")
@@ -173,9 +249,7 @@ def _fetch_source_once(source, cutoff):
 
     # A page boundary can shift if new commits arrive during pagination.
     # Abort instead of silently missing records and retry on a later run.
-    check = requests.get(url, params={"p": 1}, timeout=30)
-    check.raise_for_status()
-    check_payload = check.json()
+    check_payload = fetch_json(url, {"p": 1}, source)
     check_results = check_payload.get("results") if isinstance(check_payload, dict) else None
     check_total = check_payload.get("total") if isinstance(check_payload, dict) else None
     if not isinstance(check_results, list) or type(check_total) is not int:

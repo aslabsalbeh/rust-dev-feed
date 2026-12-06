@@ -3,7 +3,8 @@ import re
 
 HIGH_VALUE_TERMS = (
     # Bugs / broken behaviour
-    "fix", "fixed", "bug", "glitch", "broken", "incorrect", "incorrectly",
+    "fix", "fixes", "fixing", "fixed", "bug", "bugs", "glitch", "broken",
+    "incorrect", "incorrectly",
     "not spawning", "not spawn", "not working", "couldn't", "could not",
     "unable to", "stuck", "missing", "disappear", "disappearing", "fail",
     "crash", "disconnect", "desync", "exploit",
@@ -55,7 +56,8 @@ HIGH_VALUE_TERMS = (
 
 
 BUG_TERMS = (
-    "fix", "fixed", "bug", "glitch", "broken", "incorrect", "incorrectly",
+    "fix", "fixes", "fixing", "fixed", "bug", "bugs", "glitch", "broken",
+    "incorrect", "incorrectly",
     "not spawning", "not spawn", "not working", "couldn't", "could not",
     "unable to", "stuck", "missing", "disappear", "crash", "disconnect",
     "desync", "exploit", "nre",
@@ -193,7 +195,9 @@ WORD_BOUNDARY_TERMS = {
     "team", "map", "cow", "dog", "gun", "mount", "mounts", "mounted",
     "bear", "bears",
     # Short or generic gameplay words that would otherwise match unrelated
-    # text (for example, "shop" inside "workshop").
+    # technical text (for example, "fix" inside "prefix"/"fixture",
+    # "bug" inside "debug", or "shop" inside "workshop").
+    "fix", "fixes", "fixing", "bug", "bugs", "cargo",
     "shop", "buy", "buys", "sell", "sells", "scrap",
     "raid", "raids", "deploy", "deploys", "stash", "stashes",
     "upgrade", "upgrades", "unlock", "unlocks",
@@ -230,7 +234,11 @@ def player_relevance_score(commit):
     if contains_any(text, BUG_TERMS):
         score += SCORE_WEIGHTS["bug"]
 
-    high_matches = sum(1 for term in HIGH_VALUE_TERMS if term in text)
+    high_matches = sum(
+        1
+        for term in HIGH_VALUE_TERMS
+        if contains_term(text, term)
+    )
     score += min(high_matches, 4) * SCORE_WEIGHTS["high_value_term"]
 
     if re.search(r"\b(add|added|new|introduce|introduced)\b", text):

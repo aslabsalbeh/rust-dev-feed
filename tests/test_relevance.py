@@ -202,3 +202,21 @@ def test_common_gameplay_vocabulary_is_not_suppressed():
 
 def test_low_value_visual_hackweek_commit_is_still_filtered():
     assert_not_relevant("Hackweek: cap sticker textures at 256")
+
+
+def test_substrings_of_bug_terms_do_not_create_high_impact_commits():
+    for message in [
+        "Add prefix to internal config keys",
+        "Update test fixture for render pipeline",
+        "Tidy debug mapping for asset loader",
+    ]:
+        score = player_relevance_score(commit(message))
+        assert score < RELEVANCE_THRESHOLD, (message, score)
+        assert score < 10, (message, score)
+
+
+def test_real_bug_words_still_match_at_word_boundaries():
+    assert_relevant("Fix the prefix parser rejecting valid config keys")
+    assert_relevant("Fixed a suffix bug in the asset loader")
+    assert contains_term("fix prefix handling", "fix")
+    assert not contains_term("prefix handling", "fix")
