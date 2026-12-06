@@ -6,30 +6,29 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Sun, 06 Dec 2026 16:17:15 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 18:19:12 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 06</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;26 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;27 development commits&lt;/strong&gt;&lt;/p&gt;
 
-&lt;div class="rust-new-updates"&gt;
-&lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="744841"&gt;Fixed an error that triggered when a canvas group faded out while the menu was open, eliminating UI glitches/crashes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;
+
 &lt;h3&gt;Vehicles&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744789"&gt;Fixed car fuel consumption when an engine module is at 0 health.&lt;/li&gt;
+&lt;li data-rust-commits="744789"&gt;Fixed car fuel consumption breaking when an engine module is at 0 health.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;UI &amp;amp; HUD&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744778"&gt;UI overlays no longer shrink due to the UI scale setting, correcting a regression.&lt;/li&gt;
+&lt;li data-rust-commits="744841"&gt;Resolved error that occurred when a canvas group faded out while the menu was open.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744841"&gt;Fixed an error that triggered when a canvas group faded out while the menu was open, eliminating UI glitches/crashes.&lt;/li&gt;
-&lt;li data-rust-commits="744778"&gt;Fixed UI overlays being incorrectly scaled down by the UI scale setting, restoring proper overlay size.&lt;/li&gt;
+&lt;li data-rust-commits="744779"&gt;Fixed UI overlay scaling, making interface elements readable at all resolutions.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-06</guid>
-      <pubDate>Sun, 06 Dec 2026 16:17:15 -0500</pubDate>
+      <pubDate>Sun, 06 Dec 2026 18:19:12 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 05</title>
@@ -48,50 +47,64 @@
 &lt;p&gt;&lt;strong&gt;192 development commits&lt;/strong&gt;&lt;/p&gt;
 
 
-&lt;h3&gt;Combat &amp;amp; Weapons&lt;/h3&gt;
+&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744008,744009,744010,744013"&gt;Melee weapons now lose condition on hit, on‑hit effects only trigger when damage is dealt, shields block and parry these attacks more tightly, and attacks are reliably visible to other players.&lt;/li&gt;
-&lt;li data-rust-commits="744222"&gt;Oil Rig scientists’ weapons have been rebalanced for better accuracy.&lt;/li&gt;
-&lt;li data-rust-commits="744221"&gt;Scrap King now uses a metal physics material, restoring proper physical interactions.&lt;/li&gt;
+&lt;li data-rust-commits="744008,744009,744010,744013"&gt;Melee weapons now lose condition on hit, on‑hit effects only trigger when damage is dealt, attacks are more visible to other players, and shields block/parry more tightly.&lt;/li&gt;
+&lt;li data-rust-commits="744222"&gt;Oil rig scientist aiming accuracy has been fixed.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Wildlife &amp;amp; Harvesting&lt;/h3&gt;
+&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744005,744213"&gt;Snakes are harvestable again after layer changes.&lt;/li&gt;
+&lt;li data-rust-commits="744133,744134,744139,744142"&gt;New NPCs (train tunnel dwellers, underwater lab dwellers, bandit guards, heavy scientists) upgraded to generation 2 with corrected weapon data and fixes for flamethrower flicker and minigun spin‑up.&lt;/li&gt;
+&lt;li data-rust-commits="744005,744213"&gt;Snakes are harvestable again after the snake layer update.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;NPCs, World &amp;amp; Navigation&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744133,744134,744136,744137,744139,744142"&gt;Several NPC groups (train tunnel dwellers, underwater lab dwellers, bandit guards, heavy scientists) have been ported to generation 2, spawn budgets rebalanced, weapon data corrected, and weapon‑related issues like flamethrower flickering and minigun spin‑up fixed. Encounter timers now clear ally lists between sessions.&lt;/li&gt;
-&lt;li data-rust-commits="744196,744197,744198,744199"&gt;Map now shows markers for train tunnels, labs, dungeons, sleeping bags, tool cupboards, shelters, mission givers, active objectives, vending machines, vehicles, locked crates, events, and cargo paths.&lt;/li&gt;
-&lt;li data-rust-commits="744200,744201"&gt;The map is displayed on the death screen and zoom works while sprinting.&lt;/li&gt;
-&lt;li data-rust-commits="744288"&gt;A new loot panel lets players view and interact with loot inside train wagons.&lt;/li&gt;
+&lt;li data-rust-commits="744196,744197,744198,744199"&gt;Added map layers for train tunnels, labs, and dungeons, plus markers for sleeping bags, tool cupboards, shelters, mission givers, objectives, vending machines, vehicles, locked crates, events, and cargo paths.&lt;/li&gt;
+&lt;li data-rust-commits="744200,744201"&gt;Map now appears on the death screen and zoom works while sprinting.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Quality of Life &amp;amp; Stability&lt;/h3&gt;
+&lt;h3&gt;World &amp;amp; Loot&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744126"&gt;The player model no longer freezes in the inventory when the UI is turned off.&lt;/li&gt;
-&lt;li data-rust-commits="744251"&gt;Health numbers are now brighter and easier to read compared to water and food displays.&lt;/li&gt;
-&lt;li data-rust-commits="744109,744154"&gt;Tattooing audio glitches and stuck ambience emitters have been fixed, preventing overly loud or muffled sounds.&lt;/li&gt;
-&lt;li data-rust-commits="744411"&gt;Time progression stalls on high‑FPS servers have been resolved, ensuring gameplay continues smoothly.&lt;/li&gt;
+&lt;li data-rust-commits="744288"&gt;Train wagon loot panel added for easier loot access.&lt;/li&gt;
+&lt;li data-rust-commits="744221"&gt;Scrap King now uses a metal physics material for proper interactions.&lt;/li&gt;
+&lt;li data-rust-commits="744126"&gt;Inventory UI freeze resolved when turning off the inventory.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Content&lt;/h3&gt;
+&lt;h3&gt;Server &amp;amp; Time&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744355"&gt;Security rooms in the underground train network now have proper collision, functional lighting, and full visual detail.&lt;/li&gt;
-&lt;li data-rust-commits="744178,744175"&gt;Newsstands outside rentable shops are visible again, fixing missing prop issue.&lt;/li&gt;
+&lt;li data-rust-commits="744411"&gt;Server time no longer stops on high‑FPS servers, restoring day/night cycles and timers.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744460"&gt;Shipping containers no longer flash random colors while loading.&lt;/li&gt;
-&lt;li data-rust-commits="744214,744212"&gt;Maps no longer start with unintended rain when reloaded or restarted, fixing wet-start issues.&lt;/li&gt;
-&lt;li data-rust-commits="744228"&gt;Fixes a bug with the tattoo gun in three‑player mode, restoring its intended functionality.&lt;/li&gt;
+&lt;li data-rust-commits="744251"&gt;Health numbers now display clearly, no longer appearing fainter than water or food icons.&lt;/li&gt;
+&lt;li data-rust-commits="744224"&gt;Attack helicopter gunner UI text renders correctly, fixing blocky characters after Unity 6 upgrade.&lt;/li&gt;
+&lt;li data-rust-commits="744202"&gt;Chat emoji suggestion panel bugs fixed, improving suggestion functionality.&lt;/li&gt;
+&lt;li data-rust-commits="744178"&gt;Invisible newsstands outside rentable shops are now visible, restoring proper shop navigation.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Economy &amp;amp; Store&lt;/h3&gt;
+&lt;h3&gt;Audio &amp;amp; Ambience&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744237,744192"&gt;Industrial barrels appear correctly in the store instead of being mislabeled as Exhibit Decor Pack items.&lt;/li&gt;
+&lt;li data-rust-commits="744228"&gt;Tattoo gun audio corrected, restoring proper sound cues during tattooing.&lt;/li&gt;
+&lt;li data-rust-commits="744225"&gt;Ambience emitters no longer get stuck, fixing overly loud indoor sounds and ensuring correct rain muffling.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Audio &amp;amp; UI&lt;/h3&gt;
+&lt;h3&gt;Store &amp;amp; Economy&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="744225"&gt;Ambient sound emitters now reliably restart after being toggled, restoring environmental audio.&lt;/li&gt;
-&lt;li data-rust-commits="744224,744063"&gt;Attack helicopter gunner UI text displays correctly without block artifacts.&lt;/li&gt;
-&lt;li data-rust-commits="744202"&gt;Chat now suggests emojis correctly, improving communication.&lt;/li&gt;
+&lt;li data-rust-commits="744237"&gt;Industrial barrels now appear correctly in the store instead of as Exhibit Decor Pack items.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Environment&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744214"&gt;Maps no longer start wet after reload or restart, fixing unintended rain at spawn.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;World Objects&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744175"&gt;Invisible newsstands outside rentable shops are now visible and interactable.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Audio&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744154"&gt;Ambient sound emitters no longer get stuck, fixing inconsistent indoor volume and rain muffling.&lt;/li&gt;
+&lt;li data-rust-commits="744109"&gt;Tattooing sound effects have been corrected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;UI&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="744063"&gt;Attack helicopter gunner UI text now displays correctly.&lt;/li&gt;
+&lt;li data-rust-commits="744192"&gt;Industrial barrels in the store now show the correct item category.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-04</guid>
