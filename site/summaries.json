@@ -1,4 +1,19 @@
 {
+  "2026-12-06": {
+    "commit_count": 6,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v8-stable-chunks",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-05": {
     "commit_count": 40,
     "relevant_commit_count": 4,
@@ -210,176 +225,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Combat & Weapons\n- Melee weapons now lose condition on hit, on‑hit effects only trigger when damage is dealt, shields block and parry these attacks more tightly, and attacks are reliably visible to other players.\n- Oil Rig scientists’ weapons have been rebalanced for better accuracy.\n- Scrap King now uses a metal physics material, restoring proper physical interactions.\n\n### Wildlife & Harvesting\n- Snakes are harvestable again after layer changes.\n\n### NPCs, World & Navigation\n- Several NPC groups (train tunnel dwellers, underwater lab dwellers, bandit guards, heavy scientists) have been ported to generation 2, spawn budgets rebalanced, weapon data corrected, and weapon‑related issues like flamethrower flickering and minigun spin‑up fixed. Encounter timers now clear ally lists between sessions.\n- Map now shows markers for train tunnels, labs, dungeons, sleeping bags, tool cupboards, shelters, mission givers, active objectives, vending machines, vehicles, locked crates, events, and cargo paths.\n- The map is displayed on the death screen and zoom works while sprinting.\n- A new loot panel lets players view and interact with loot inside train wagons.\n\n### Quality of Life & Stability\n- The player model no longer freezes in the inventory when the UI is turned off.\n- Health numbers are now brighter and easier to read compared to water and food displays.\n- Tattooing audio glitches and stuck ambience emitters have been fixed, preventing overly loud or muffled sounds.\n- Time progression stalls on high‑FPS servers have been resolved, ensuring gameplay continues smoothly.\n\n### World & Content\n- Security rooms in the underground train network now have proper collision, functional lighting, and full visual detail.\n- Newsstands outside rentable shops are visible again, fixing missing prop issue.\n\n### Gameplay & Balance\n- Shipping containers no longer flash random colors while loading.\n- Maps no longer start with unintended rain when reloaded or restarted, fixing wet-start issues.\n- Fixes a bug with the tattoo gun in three‑player mode, restoring its intended functionality.\n\n### Economy & Store\n- Industrial barrels appear correctly in the store instead of being mislabeled as Exhibit Decor Pack items.\n\n### Audio & UI\n- Ambient sound emitters now reliably restart after being toggled, restoring environmental audio.\n- Attack helicopter gunner UI text displays correctly without block artifacts.\n- Chat now suggests emojis correctly, improving communication.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-03": {
-    "commit_count": 185,
-    "relevant_commit_count": 52,
-    "relevant_signature": "742365,742414,742415,742416,742417,742418,742419,742420,742421,742422,743446,743447,743448,743449,743465,743466,743500,743512,743524,743531,743532,743540,743546,743569,743582,743585,743589,743600,743627,743628,743629,743630,743688,743715,743717,743719,743720,743721,743723,743724,743729,743731,743735,743772,743798,743799,743854,743863,743867,743883,743884,743923",
-    "prompt_version": "structured-read-state-v8-stable-chunks",
-    "chunk_cache": {},
-    "sections": [
-      {
-        "title": "Melee Combat",
-        "items": [
-          {
-            "text": "Combat log now displays blocks, parries, and attack names in a clear left‑right timeline, with new entries popping with a springy animation.",
-            "commit_ids": [
-              743446,
-              743447,
-              743448,
-              743531
-            ]
-          },
-          {
-            "text": "Parried attacks emit a distinct higher‑pitched shield impact sound, making parries audible.",
-            "commit_ids": [
-              743569
-            ]
-          },
-          {
-            "text": "Swings cannot be initiated while the previous swing animation is still playing, eliminating freezes where hits still register on the server.",
-            "commit_ids": [
-              743465
-            ]
-          },
-          {
-            "text": "Weapons can attack again sooner after hit recovery once the blade stops, effectively shortening the cooldown after a hit.",
-            "commit_ids": [
-              743449,
-              743466
-            ]
-          },
-          {
-            "text": "Immortal melee dummies in heavy plate now broadcast their shield‑up animation, allowing players to see blocks and parries on them.",
-            "commit_ids": [
-              743532,
-              743540
-            ]
-          },
-          {
-            "text": "Shields now block melee swings that hit the body collider where the shield is, even if the shield isn’t raised.",
-            "commit_ids": [
-              743627
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Grenade Physics",
-        "items": [
-          {
-            "text": "Grenade throws now inherit the player’s walk velocity, fixing trajectories on moving ships and other vehicles.",
-            "commit_ids": [
-              743798
-            ]
-          },
-          {
-            "text": "Grenade trajectory correctly accounts for turning parent vehicles, with proper parent velocity applied to dropped items.",
-            "commit_ids": [
-              743799
-            ]
-          },
-          {
-            "text": "Right‑click grenade drops inherit player velocity on moving platforms, preventing drops from lagging behind the player.",
-            "commit_ids": [
-              743867
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Audio Improvements",
-        "items": [
-          {
-            "text": "Gun reload sounds are now pre‑decompressed and given higher priority, preventing them from cutting out during intense fights such as rainy oil rig battles.",
-            "commit_ids": [
-              743863
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Environment & Collision",
-        "items": [
-          {
-            "text": "Fixed a missing collision face on the Level 3 vent door frame of the small oil rig, closing a gap that could let players slip through.",
-            "commit_ids": [
-              743589
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Weather & Visuals",
-        "items": [
-          {
-            "text": "General weather system fixes improve consistency and visual fidelity, and maps no longer start wet after a reload or restart, eliminating unintended rain effects.",
-            "commit_ids": [
-              743720,
-              743923
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Audio & Ambience",
-        "items": [
-          {
-            "text": "Rain sounds now adapt to cover: under a roof you hear dedicated rooftop ambience, while outdoors the original ambience plays, and temporary rain clips were removed.",
-            "commit_ids": [
-              743854
-            ]
-          }
-        ]
-      },
-      {
-        "title": "UI Improvements",
-        "items": [
-          {
-            "text": "Added a dedicated panel for viewing horse loot.",
-            "commit_ids": [
-              743884
-            ]
-          },
-          {
-            "text": "Converted the friend picker to a panel and introduced quick authorize for team and clan members.",
-            "commit_ids": [
-              743883
-            ]
-          },
-          {
-            "text": "Enabled a web button in the companion popup for Rust+ integration.",
-            "commit_ids": [
-              743719
-            ]
-          },
-          {
-            "text": "Converted NPC conversations to panel format for clearer interaction.",
-            "commit_ids": [
-              743500
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Combat Training",
-        "items": [
-          {
-            "text": "Duel training dummies now parry roughly half of incoming swings, making practice more realistic.",
-            "commit_ids": [
-              743585
-            ]
-          }
-        ]
-      }
-    ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "### Melee Combat\n- Combat log now displays blocks, parries, and attack names in a clear left‑right timeline, with new entries popping with a springy animation.\n- Parried attacks emit a distinct higher‑pitched shield impact sound, making parries audible.\n- Swings cannot be initiated while the previous swing animation is still playing, eliminating freezes where hits still register on the server.\n- Weapons can attack again sooner after hit recovery once the blade stops, effectively shortening the cooldown after a hit.\n- Immortal melee dummies in heavy plate now broadcast their shield‑up animation, allowing players to see blocks and parries on them.\n- Shields now block melee swings that hit the body collider where the shield is, even if the shield isn’t raised.\n\n### Grenade Physics\n- Grenade throws now inherit the player’s walk velocity, fixing trajectories on moving ships and other vehicles.\n- Grenade trajectory correctly accounts for turning parent vehicles, with proper parent velocity applied to dropped items.\n- Right‑click grenade drops inherit player velocity on moving platforms, preventing drops from lagging behind the player.\n\n### Audio Improvements\n- Gun reload sounds are now pre‑decompressed and given higher priority, preventing them from cutting out during intense fights such as rainy oil rig battles.\n\n### Environment & Collision\n- Fixed a missing collision face on the Level 3 vent door frame of the small oil rig, closing a gap that could let players slip through.\n\n### Weather & Visuals\n- General weather system fixes improve consistency and visual fidelity, and maps no longer start wet after a reload or restart, eliminating unintended rain effects.\n\n### Audio & Ambience\n- Rain sounds now adapt to cover: under a roof you hear dedicated rooftop ambience, while outdoors the original ambience plays, and temporary rain clips were removed.\n\n### UI Improvements\n- Added a dedicated panel for viewing horse loot.\n- Converted the friend picker to a panel and introduced quick authorize for team and clan members.\n- Enabled a web button in the companion popup for Rust+ integration.\n- Converted NPC conversations to panel format for clearer interaction.\n\n### Combat Training\n- Duel training dummies now parry roughly half of incoming swings, making practice more realistic.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
