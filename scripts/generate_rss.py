@@ -2,8 +2,10 @@ import json
 import xml.etree.ElementTree as ET
 from datetime import datetime, time
 from email.utils import format_datetime
-from html import escape
+from html import escape, unescape
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from zoneinfo import ZoneInfo
 
@@ -28,15 +30,95 @@ def load_summaries():
         return json.load(file)
 
 
+SAFE_URL_SCHEMES = {"http", "https", "mailto"}
+URL_ATTRIBUTES = {"href", "src", "srcset", "poster", "action", "formaction"}
+
+
+def is_safe_url(value):
+    """Allow relative links and a small set of harmless schemes only."""
+    text = unescape(str(value or "")).strip()
+    text = "".join(char for char in text if ord(char) >= 32)
+    if not text:
+        return True
+    scheme = urlsplit(text).scheme.lower()
+    return not scheme or scheme in SAFE_URL_SCHEMES
+
+
+def url_attribute_is_safe(name, value):
+    if name.lower() == "srcset":
+        candidates = [
+            candidate.strip().split()[0]
+            for candidate in value.split(",")
+            if candidate.strip()
+        ]
+        return all(is_safe_url(candidate) for candidate in candidates)
+    return is_safe_url(value)
+
+
+class SafeLinkHTMLParser(HTMLParser):
+    """Re-serialize Markdown HTML after removing unsafe URL attributes."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.parts = []
+
+    def start_tag(self, tag, attrs, self_closing):
+        rendered_attrs = []
+        for name, value in attrs:
+            if (
+                name.lower() in URL_ATTRIBUTES
+                and value is not None
+                and not url_attribute_is_safe(name, value)
+            ):
+                continue
+            if value is None:
+                rendered_attrs.append(name)
+            else:
+                rendered_attrs.append(
+                    f'{name}="{escape(value, quote=True)}"'
+                )
+        suffix = " /" if self_closing else ""
+        return f"<{tag}{''.join(' ' + attr for attr in rendered_attrs)}{suffix}>"
+
+    def handle_starttag(self, tag, attrs):
+        self.parts.append(self.start_tag(tag, attrs, False))
+
+    def handle_startendtag(self, tag, attrs):
+        self.parts.append(self.start_tag(tag, attrs, True))
+
+    def handle_endtag(self, tag):
+        self.parts.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def handle_entityref(self, name):
+        self.parts.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.parts.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.parts.append(f"<!--{data}-->")
+
+
+def sanitize_html_links(html):
+    parser = SafeLinkHTMLParser()
+    parser.feed(html)
+    parser.close()
+    return "".join(parser.parts)
+
+
 def markdown_to_html(text):
     safe_text = escape(str(text))
-    return markdown.markdown(
+    rendered = markdown.markdown(
         safe_text,
         extensions=[
             "extra",
             "sane_lists",
         ],
     )
+    return sanitize_html_links(rendered)
 
 
 def structured_items_to_html(items):
@@ -266,9 +348,13 @@ def main():
                 "</p>"
             )
 
+        commit_count = escape(
+            str(data.get("commit_count", 0))
+        )
+
         description_html = f"""
 <div class="rust-dev-summary">
-<p><strong>{data.get('commit_count', 0)} development commits</strong></p>
+<p><strong>{commit_count} development commits</strong></p>
 {notice_html}
 {new_html}
 {summary_html}

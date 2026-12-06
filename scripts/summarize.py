@@ -41,15 +41,17 @@ COMMITS_FILE = Path("site/commits.json")
 SUMMARY_FILE = Path("site/summaries.json")
 LOCAL_TZ = ZoneInfo("America/Toronto")
 CHUNK_SIZE = 25
-# Final merges above this many chunks are the ones that have repeatedly hit
-# provider request/response limits. Smaller days keep the retry-on-next-run
-# behavior so a transient merge failure can still be polished by the model.
-MERGE_FALLBACK_MIN_CHUNKS = 4
+# Final merges at or above this many chunks can exceed provider
+# request/response limits. Smaller days keep the retry-on-next-run behavior so
+# a transient merge failure can still be polished by the model. Three chunks is
+# included because a persistently failing 51-75 commit day would otherwise stay
+# pending until it ages out.
+MERGE_FALLBACK_MIN_CHUNKS = 3
 
-# Bump when the prompt, relevance filter, or generated summary structure
-# changes. The deterministic failure fallback does not change successful output,
-# so it does not require cache invalidation.
-PROMPT_VERSION = "structured-read-state-v8-stable-chunks"
+# Bump when the prompt, relevance filter, chunk-cache behavior, or generated
+# summary structure changes. The deterministic failure fallback does not change
+# successful output, so it does not require cache invalidation.
+PROMPT_VERSION = "structured-read-state-v9-audit-fixes"
 
 
 
@@ -950,6 +952,17 @@ def main():
             old_status == "pending"
             or bool(old_chunk_cache)
         )
+
+        # Chunk entries are only valid for the prompt version that produced
+        # them. Keep the day's pending state, but never merge stale chunks into
+        # a summary generated with newer prompt or relevance rules.
+        if old_chunk_cache and not prompt_matches:
+            print(
+                f"Discarding cached chunks for {day}: "
+                f"prompt version changed "
+                f"({old_prompt_version or 'missing'} -> {PROMPT_VERSION})."
+            )
+            old_chunk_cache = {}
 
         old_has_usable_content = bool(
             old_is_good

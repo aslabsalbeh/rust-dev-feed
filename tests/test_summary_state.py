@@ -317,7 +317,7 @@ def test_new_commits_no_longer_invalidate_every_cached_chunk():
 
 def test_call_ai_keeps_cached_chunks_when_new_commits_arrive(monkeypatch):
     monkeypatch.setattr(summarize, "CHUNK_SIZE", 2)
-    commits = [make_commit(commit_id) for commit_id in range(1, 6)]
+    commits = [make_commit(commit_id) for commit_id in range(1, 5)]
 
     def first_request(groq_key, openrouter_key, prompt, allowed_ids, label):
         if "final merge" in label:
@@ -337,9 +337,9 @@ def test_call_ai_keeps_cached_chunks_when_new_commits_arrive(monkeypatch):
     monkeypatch.setattr(summarize, "request_sections", first_request)
     result, cache = summarize.call_ai("groq", None, "2026-11-16", commits)
     assert result is None
-    assert len(cache) == 3
+    assert len(cache) == 2
 
-    newer_commits = commits + [make_commit(6), make_commit(7)]
+    newer_commits = commits + [make_commit(5), make_commit(6)]
     calls = []
 
     def second_request(groq_key, openrouter_key, prompt, allowed_ids, label):
@@ -367,11 +367,63 @@ def test_call_ai_keeps_cached_chunks_when_new_commits_arrive(monkeypatch):
 
     assert result is not None
     assert cache == {}
-    assert not any("chunk 1/4" in label for label in calls)
-    assert not any("chunk 2/4" in label for label in calls)
-    assert any("chunk 3/4" in label for label in calls)
-    assert any("chunk 4/4" in label for label in calls)
+    assert not any("chunk 1/3" in label for label in calls)
+    assert not any("chunk 2/3" in label for label in calls)
+    assert any("chunk 3/3" in label for label in calls)
     assert any("final merge" in label for label in calls)
+
+
+def test_prompt_version_change_discards_cached_chunks(monkeypatch, tmp_path):
+    monkeypatch.setattr(summarize, "CHUNK_SIZE", 2)
+    commits = [make_commit(commit_id) for commit_id in range(1, 6)]
+    old = good_entry(
+        commit_id=1,
+        signature=summarize.commit_signature(commits),
+        prompt_version="structured-read-state-old",
+        text="Old prompt summary.",
+    )
+    first_key = summarize.commit_signature(commits[:2])
+    old["chunk_cache"] = {
+        first_key: [
+            {
+                "title": "Gameplay",
+                "items": [
+                    {
+                        "text": "Stale cached chunk.",
+                        "commit_ids": [1, 2],
+                    }
+                ],
+            }
+        ]
+    }
+    day, path = setup_day(monkeypatch, tmp_path, commits, old)
+
+    calls = []
+
+    def fake_request(groq_key, openrouter_key, prompt, allowed_ids, label):
+        calls.append(label)
+        return [
+            {
+                "title": "Gameplay",
+                "items": [
+                    {
+                        "text": "Fresh summary.",
+                        "commit_ids": sorted(int(value) for value in allowed_ids),
+                    }
+                ],
+            }
+        ]
+
+    monkeypatch.setattr(summarize, "request_sections", fake_request)
+
+    summarize.main()
+
+    entry = read_entry(path, day)
+    assert entry["prompt_version"] == summarize.PROMPT_VERSION
+    assert "Stale cached chunk." not in entry["summary"]
+    assert any("chunk 1/3" in label for label in calls)
+    assert any("chunk 2/3" in label for label in calls)
+    assert any("chunk 3/3" in label for label in calls)
 
 
 def test_cached_chunk_with_foreign_commit_ids_is_rejected(monkeypatch):

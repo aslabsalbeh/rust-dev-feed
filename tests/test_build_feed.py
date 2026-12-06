@@ -47,6 +47,82 @@ def test_offset_timestamp_is_converted_not_relabelled():
     assert parsed == datetime(2026, 9, 3, 0, 0, tzinfo=timezone.utc)
 
 
+class StatusResponse(FakeResponse):
+    def __init__(self, payload, status_code=200, headers=None):
+        super().__init__(payload)
+        self.status_code = status_code
+        self.headers = headers or {}
+
+
+def test_fetch_json_retries_transient_status(monkeypatch):
+    responses = iter([
+        StatusResponse({}, status_code=503),
+        StatusResponse({"results": [], "total": 0, "skip": 0, "take": 50}),
+    ])
+    sleeps = []
+    monkeypatch.setattr(build_feed.requests, "get", lambda *args, **kwargs: next(responses))
+    monkeypatch.setattr(build_feed.time, "sleep", sleeps.append)
+
+    payload = build_feed.fetch_json("https://example.test", {"p": 1}, "Rust")
+
+    assert payload["total"] == 0
+    assert sleeps == [build_feed.FETCH_RETRY_BACKOFF_SECONDS]
+
+
+def test_fetch_json_retries_network_error_then_succeeds(monkeypatch):
+    calls = []
+
+    def get(*args, **kwargs):
+        calls.append(True)
+        if len(calls) == 1:
+            raise build_feed.requests.ConnectionError("temporary")
+        return StatusResponse({"results": [], "total": 0, "skip": 0, "take": 50})
+
+    sleeps = []
+    monkeypatch.setattr(build_feed.requests, "get", get)
+    monkeypatch.setattr(build_feed.time, "sleep", sleeps.append)
+
+    payload = build_feed.fetch_json("https://example.test", {"p": 1}, "Rust")
+
+    assert payload["total"] == 0
+    assert len(calls) == 2
+    assert len(sleeps) == 1
+
+
+def test_fetch_json_gives_up_after_bounded_retries(monkeypatch):
+    monkeypatch.setattr(
+        build_feed.requests,
+        "get",
+        lambda *args, **kwargs: StatusResponse({}, status_code=503),
+    )
+    sleeps = []
+    monkeypatch.setattr(build_feed.time, "sleep", sleeps.append)
+
+    try:
+        build_feed.fetch_json("https://example.test", {"p": 1}, "Rust")
+    except RuntimeError as error:
+        assert "after 3 attempts" in str(error)
+    else:
+        raise AssertionError("Persistent failures must not loop forever.")
+
+    assert len(sleeps) == build_feed.FETCH_RETRIES
+
+
+def test_commit_message_length_is_bounded_on_ingest():
+    commit, _ = build_feed.parse_record(
+        {
+            "id": 1,
+            "created": "2026-09-02T20:00:00",
+            "repo": "Rust",
+            "message": "x" * (build_feed.MAX_COMMIT_MESSAGE_CHARS + 100),
+        },
+        "Rust",
+    )
+
+    assert len(commit["message"]) <= build_feed.MAX_COMMIT_MESSAGE_CHARS + len(" [truncated]")
+    assert commit["message"].endswith("[truncated]")
+
+
 def _commit(commit_id, created):
     return {
         "id": commit_id,
