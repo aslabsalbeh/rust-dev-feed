@@ -1,8 +1,8 @@
 {
   "2026-12-07": {
-    "commit_count": 87,
-    "relevant_commit_count": 16,
-    "relevant_signature": "744919,744920,744959,744960,744961,744963,744965,744970,745000,745048,745050,745093,745113,745128,745140,745159",
+    "commit_count": 95,
+    "relevant_commit_count": 23,
+    "relevant_signature": "744919,744920,744959,744960,744961,744963,744965,744970,745000,745048,745050,745093,745113,745128,745140,745159,745160,745163,745166,745175,745176,745184,745185",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -10,7 +10,7 @@
         "title": "Vehicles",
         "items": [
           {
-            "text": "Skycrane vehicle added, providing new aerial transport options.",
+            "text": "Added the skycrane vehicle model and prefab.",
             "commit_ids": [
               745128
             ]
@@ -18,10 +18,10 @@
         ]
       },
       {
-        "title": "Monuments",
+        "title": "World & Monuments",
         "items": [
           {
-            "text": "Vent monuments enlarged by 20% and their blockers upsized, impacting base building near vents.",
+            "text": "Vent monument blocker size increased to match the 20% larger vent size.",
             "commit_ids": [
               745000
             ]
@@ -29,24 +29,95 @@
         ]
       },
       {
-        "title": "UI & Quality of Life",
+        "title": "Crafting & Furnaces",
         "items": [
           {
-            "text": "Bundles now correctly display the glow tag, making them easier to identify.",
+            "text": "Fixed large furnace UI slots wrapping at 6 instead of 5.",
             "commit_ids": [
-              744919
+              745184
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Combat UI",
+        "items": [
           {
-            "text": "F1 console no longer freezes when zooming, improving stability for players using console commands.",
+            "text": "Name tags no longer drift off players while aiming down sights.",
+            "commit_ids": [
+              745175
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Loot Panels",
+        "items": [
+          {
+            "text": "Attack heli turret, rockets, and liquid containers now use the updated loot panel system.",
+            "commit_ids": [
+              744960,
+              744959,
+              744961
+            ]
+          }
+        ]
+      },
+      {
+        "title": "General UI Fixes",
+        "items": [
+          {
+            "text": "Fixed F1 console freezing on each zoom step.",
             "commit_ids": [
               744965
             ]
           },
           {
-            "text": "Items tab now properly zooms between tiles, fixing navigation issues in inventory.",
+            "text": "Fixed F1 items tab not zooming between tiles.",
             "commit_ids": [
               744963
+            ]
+          },
+          {
+            "text": "Chat emoji picker now retains the hovered emoji name.",
+            "commit_ids": [
+              745050
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          {
+            "text": "Fixed missing hazmat suit meshes on scientist prefabs, restoring visual clarity for hazmat suits.",
+            "commit_ids": [
+              745163
+            ]
+          },
+          {
+            "text": "Fixed missing campfire meshes on the cursed cauldron, making the cauldron's fire visible again.",
+            "commit_ids": [
+              745159
+            ]
+          },
+          {
+            "text": "Fixed missing mesh references on various props, ensuring those objects now appear correctly.",
+            "commit_ids": [
+              745140
+            ]
+          },
+          {
+            "text": "Restored glow tag visibility on bundles, allowing players to see the glowing indicator for special bundles.",
+            "commit_ids": [
+              744919,
+              744920
+            ]
+          },
+          {
+            "text": "Fixed panels, nameplates, and advertisement UI issues, improving readability of player nameplates and in‑game ads.",
+            "commit_ids": [
+              745176
             ]
           }
         ]
@@ -55,25 +126,7 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Added a dedicated loot panel for liquid containers, showing contents and transfer options.",
-            "commit_ids": [
-              744961
-            ]
-          },
-          {
-            "text": "Implemented loot panel for attack heli rockets, allowing players to view and collect rocket loot directly.",
-            "commit_ids": [
-              744959
-            ]
-          },
-          {
-            "text": "Attack heli turret now uses the auto turret loot panel, standardizing loot UI for turrets.",
-            "commit_ids": [
-              744960
-            ]
-          },
-          {
-            "text": "Introduced loot hint styling for missed liquid transfers, improving visual cues for players.",
+            "text": "Restores proper liquid transfer functionality by adding missing files.",
             "commit_ids": [
               744970
             ]
@@ -84,18 +137,10 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Vehicles\n- Skycrane vehicle added, providing new aerial transport options.\n\n### Monuments\n- Vent monuments enlarged by 20% and their blockers upsized, impacting base building near vents.\n\n### UI & Quality of Life\n- Bundles now correctly display the glow tag, making them easier to identify.\n- F1 console no longer freezes when zooming, improving stability for players using console commands.\n- Items tab now properly zooms between tiles, fixing navigation issues in inventory.\n\n### Gameplay & Balance\n- Added a dedicated loot panel for liquid containers, showing contents and transfer options.\n- Implemented loot panel for attack heli rockets, allowing players to view and collect rocket loot directly.\n- Attack heli turret now uses the auto turret loot panel, standardizing loot UI for turrets.\n- Introduced loot hint styling for missed liquid transfers, improving visual cues for players.",
-    "new_items": [
-      {
-        "text": "Skycrane vehicle added, providing new aerial transport options.",
-        "commit_ids": [
-          745128
-        ],
-        "section": "Vehicles"
-      }
-    ],
-    "new_relevant_count": 1,
-    "new_summary": "- Skycrane vehicle added, providing new aerial transport options."
+    "summary": "### Vehicles\n- Added the skycrane vehicle model and prefab.\n\n### World & Monuments\n- Vent monument blocker size increased to match the 20% larger vent size.\n\n### Crafting & Furnaces\n- Fixed large furnace UI slots wrapping at 6 instead of 5.\n\n### Combat UI\n- Name tags no longer drift off players while aiming down sights.\n\n### Loot Panels\n- Attack heli turret, rockets, and liquid containers now use the updated loot panel system.\n\n### General UI Fixes\n- Fixed F1 console freezing on each zoom step.\n- Fixed F1 items tab not zooming between tiles.\n- Chat emoji picker now retains the hovered emoji name.\n\n### Bug Fixes\n- Fixed missing hazmat suit meshes on scientist prefabs, restoring visual clarity for hazmat suits.\n- Fixed missing campfire meshes on the cursed cauldron, making the cauldron's fire visible again.\n- Fixed missing mesh references on various props, ensuring those objects now appear correctly.\n- Restored glow tag visibility on bundles, allowing players to see the glowing indicator for special bundles.\n- Fixed panels, nameplates, and advertisement UI issues, improving readability of player nameplates and in‑game ads.\n\n### Gameplay & Balance\n- Restores proper liquid transfer functionality by adding missing files.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-12-06": {
     "commit_count": 40,
