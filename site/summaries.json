@@ -1,8 +1,8 @@
 {
   "2026-12-06": {
-    "commit_count": 27,
-    "relevant_commit_count": 5,
-    "relevant_signature": "744778,744779,744789,744841,744879",
+    "commit_count": 38,
+    "relevant_commit_count": 9,
+    "relevant_signature": "744778,744779,744789,744841,744879,744887,744891,744895,744899",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -21,15 +21,26 @@
         "title": "UI & HUD",
         "items": [
           {
-            "text": "UI overlays no longer shrink due to the UI scale setting, correcting a regression.",
+            "text": "Fixed UI overlays being incorrectly scaled down by the UI scale setting.",
             "commit_ids": [
               744778
             ]
           },
           {
-            "text": "Resolved error that occurred when a canvas group faded out while the menu was open.",
+            "text": "Fixed an error that caused UI canvas groups to fail when fading out while the menu was open.",
             "commit_ids": [
               744841
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Fixed a crash that could occur when painting structures or rotating the camera.",
+            "commit_ids": [
+              744891
             ]
           }
         ]
@@ -38,7 +49,7 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Fixed UI overlay scaling, making interface elements readable at all resolutions.",
+            "text": "Fixed UI overlay scaling issue, improving visibility and usability across resolutions.",
             "commit_ids": [
               744779
             ]
@@ -49,10 +60,18 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Vehicles\n- Fixed car fuel consumption breaking when an engine module is at 0 health.\n\n### UI & HUD\n- UI overlays no longer shrink due to the UI scale setting, correcting a regression.\n- Resolved error that occurred when a canvas group faded out while the menu was open.\n\n### UI & Quality of Life\n- Fixed UI overlay scaling, making interface elements readable at all resolutions.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
+    "summary": "### Vehicles\n- Fixed car fuel consumption breaking when an engine module is at 0 health.\n\n### UI & HUD\n- Fixed UI overlays being incorrectly scaled down by the UI scale setting.\n- Fixed an error that caused UI canvas groups to fail when fading out while the menu was open.\n\n### Gameplay & Balance\n- Fixed a crash that could occur when painting structures or rotating the camera.\n\n### UI & Quality of Life\n- Fixed UI overlay scaling issue, improving visibility and usability across resolutions.",
+    "new_items": [
+      {
+        "text": "Fixed a crash that could occur when painting structures or rotating the camera.",
+        "commit_ids": [
+          744891
+        ],
+        "section": "Gameplay & Balance"
+      }
+    ],
+    "new_relevant_count": 1,
+    "new_summary": "- Fixed a crash that could occur when painting structures or rotating the camera."
   },
   "2026-12-05": {
     "commit_count": 40,
