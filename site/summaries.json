@@ -1,8 +1,8 @@
 {
   "2026-12-08": {
-    "commit_count": 121,
-    "relevant_commit_count": 37,
-    "relevant_signature": "745341,745377,745382,745383,745386,745395,745402,745410,745411,745412,745429,745432,745439,745441,745497,745503,745510,745518,745519,745520,745521,745523,745524,745526,745527,745530,745550,745563,745566,745568,745570,745571,745598,745613,745615,745620,745621",
+    "commit_count": 127,
+    "relevant_commit_count": 38,
+    "relevant_signature": "745341,745377,745382,745383,745386,745395,745402,745410,745411,745412,745429,745432,745439,745441,745497,745503,745510,745518,745519,745520,745521,745523,745524,745526,745527,745530,745550,745563,745566,745568,745570,745571,745598,745613,745615,745620,745621,745699",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -10,7 +10,7 @@
         "title": "Inventory & Crafting",
         "items": [
           {
-            "text": "Small stocking stack size increased to 6, enabling upgrade to a super stocking.",
+            "text": "Small stocking stack size increased from 5 to 6, enabling upgrade to a super stocking.",
             "commit_ids": [
               745341
             ]
@@ -20,26 +20,100 @@
             "commit_ids": [
               745410
             ]
+          },
+          {
+            "text": "Armor insert slots are now visible in the panels inventory.",
+            "commit_ids": [
+              745527
+            ]
+          },
+          {
+            "text": "Panels now retain their own crafting favorites, allowing per-panel customization.",
+            "commit_ids": [
+              745530
+            ]
+          },
+          {
+            "text": "UI overlays now respect the UI scale setting, fixing previously reduced size after panels update.",
+            "commit_ids": [
+              745568
+            ]
+          },
+          {
+            "text": "Fixed error when fading out canvas groups while the menu is open, preventing UI crashes.",
+            "commit_ids": [
+              745570
+            ]
+          },
+          {
+            "text": "Resolved a null reference error that occurred when dragging items with no selection in the inventory panels.",
+            "commit_ids": [
+              745620
+            ]
           }
         ]
       },
       {
-        "title": "Traversal & Vehicles",
+        "title": "Zipline Mechanics",
         "items": [
           {
-            "text": "Ground zipline shots now require a loaded tether.",
+            "text": "Ground zipline shots now require a loaded tether to fire.",
             "commit_ids": [
               745383
             ]
           },
           {
-            "text": "Ziplines automatically untether when the player moves beyond a 2 m range.",
+            "text": "Players automatically untether when moving beyond a 2‑metre range from a zipline.",
             "commit_ids": [
               745386
             ]
+          }
+        ]
+      },
+      {
+        "title": "Terrain & Building",
+        "items": [
+          {
+            "text": "Terrain blend cube prefab layer set to World, making it behave like terrain when building on top.",
+            "commit_ids": [
+              745429
+            ]
           },
           {
-            "text": "Car fuel consumption fixed to work correctly even with a damaged engine module.",
+            "text": "Blend cubes now carry an AllowBarricadePlacement tag, permitting barricade placement on them.",
+            "commit_ids": [
+              745441
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combat",
+        "items": [
+          {
+            "text": "Explosion falloff corrected, fixing previous damage inconsistencies.",
+            "commit_ids": [
+              745432
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Map & Navigation",
+        "items": [
+          {
+            "text": "Map now includes a deep‑sea view mode and fog‑of‑war overlay for better navigation.",
+            "commit_ids": [
+              745520
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vehicles",
+        "items": [
+          {
+            "text": "Fixed car fuel consumption bug that occurred when an engine module had 0 health, restoring proper fuel usage.",
             "commit_ids": [
               745571
             ]
@@ -47,110 +121,53 @@
         ]
       },
       {
-        "title": "Building & Placement",
+        "title": "Gameplay & Bugs",
         "items": [
           {
-            "text": "Terrain blend cubes now use World layer, improving placement on top of them.",
+            "text": "Water bucket viewmodel clipping fixed for bulky items and arctic gloves.",
             "commit_ids": [
-              745429
+              745699
+            ]
+          },
+          {
+            "text": "Gestures (shush and cut throat) no longer show the viewmodel above the head.",
+            "commit_ids": [
+              745563
+            ]
+          },
+          {
+            "text": "Xmas dungeon entrances no longer spawn on roads, preventing unintended access.",
+            "commit_ids": [
+              745510
+            ]
+          },
+          {
+            "text": "Xmas gifts now spawn outside rocks, ensuring they can be collected.",
+            "commit_ids": [
+              745497
             ]
           }
         ]
       },
       {
-        "title": "Map & Exploration",
+        "title": "UI & Map",
         "items": [
           {
-            "text": "Deep sea view added to the map with fog of war.",
-            "commit_ids": [
-              745520
-            ]
-          },
-          {
-            "text": "Player map marker visibility and size issues fixed.",
+            "text": "Player map markers corrected.",
             "commit_ids": [
               745523
             ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Quality of Life",
-        "items": [
-          {
-            "text": "Panels retain their own crafting favourites per panel.",
-            "commit_ids": [
-              745530
-            ]
           },
           {
-            "text": "Fixed canvas group fade error that caused UI glitches when menus are open.",
-            "commit_ids": [
-              745570
-            ]
-          },
-          {
-            "text": "Resolved null reference error when dragging items with nothing selected.",
-            "commit_ids": [
-              745620
-            ]
-          },
-          {
-            "text": "UI overlays now respect the UI scale setting, fixing previous shrinkage.",
-            "commit_ids": [
-              745568
-            ]
-          },
-          {
-            "text": "Armour insert slots are visible again in the panels inventory.",
-            "commit_ids": [
-              745527
-            ]
-          },
-          {
-            "text": "Patrol helicopter map marker displays correctly and scales properly when zoomed out.",
+            "text": "Patrol helicopter map marker now displays correctly and scales properly when zoomed out.",
             "commit_ids": [
               745518
             ]
           },
           {
-            "text": "Panels search bars now focus correctly without needing to click the text field.",
+            "text": "Panels search bars now focus correctly when clicking anywhere in the bar.",
             "commit_ids": [
               745411
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Seasonal Events",
-        "items": [
-          {
-            "text": "Xmas gifts no longer spawn inside rocks.",
-            "commit_ids": [
-              745497
-            ]
-          },
-          {
-            "text": "Xmas dungeons no longer spawn on roads.",
-            "commit_ids": [
-              745510
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Barricade placement is now allowed on blend cube terrain surfaces.",
-            "commit_ids": [
-              745441
-            ]
-          },
-          {
-            "text": "Explosion damage falloff is corrected, restoring intended blast behavior.",
-            "commit_ids": [
-              745432
             ]
           }
         ]
@@ -159,18 +176,18 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Inventory & Crafting\n- Small stocking stack size increased to 6, enabling upgrade to a super stocking.\n- Item spoil and skim timers now count down correctly.\n\n### Traversal & Vehicles\n- Ground zipline shots now require a loaded tether.\n- Ziplines automatically untether when the player moves beyond a 2 m range.\n- Car fuel consumption fixed to work correctly even with a damaged engine module.\n\n### Building & Placement\n- Terrain blend cubes now use World layer, improving placement on top of them.\n\n### Map & Exploration\n- Deep sea view added to the map with fog of war.\n- Player map marker visibility and size issues fixed.\n\n### UI & Quality of Life\n- Panels retain their own crafting favourites per panel.\n- Fixed canvas group fade error that caused UI glitches when menus are open.\n- Resolved null reference error when dragging items with nothing selected.\n- UI overlays now respect the UI scale setting, fixing previous shrinkage.\n- Armour insert slots are visible again in the panels inventory.\n- Patrol helicopter map marker displays correctly and scales properly when zoomed out.\n- Panels search bars now focus correctly without needing to click the text field.\n\n### Seasonal Events\n- Xmas gifts no longer spawn inside rocks.\n- Xmas dungeons no longer spawn on roads.\n\n### Gameplay & Balance\n- Barricade placement is now allowed on blend cube terrain surfaces.\n- Explosion damage falloff is corrected, restoring intended blast behavior.",
+    "summary": "### Inventory & Crafting\n- Small stocking stack size increased from 5 to 6, enabling upgrade to a super stocking.\n- Item spoil and skim timers now count down correctly.\n- Armor insert slots are now visible in the panels inventory.\n- Panels now retain their own crafting favorites, allowing per-panel customization.\n- UI overlays now respect the UI scale setting, fixing previously reduced size after panels update.\n- Fixed error when fading out canvas groups while the menu is open, preventing UI crashes.\n- Resolved a null reference error that occurred when dragging items with no selection in the inventory panels.\n\n### Zipline Mechanics\n- Ground zipline shots now require a loaded tether to fire.\n- Players automatically untether when moving beyond a 2‑metre range from a zipline.\n\n### Terrain & Building\n- Terrain blend cube prefab layer set to World, making it behave like terrain when building on top.\n- Blend cubes now carry an AllowBarricadePlacement tag, permitting barricade placement on them.\n\n### Combat\n- Explosion falloff corrected, fixing previous damage inconsistencies.\n\n### Map & Navigation\n- Map now includes a deep‑sea view mode and fog‑of‑war overlay for better navigation.\n\n### Vehicles\n- Fixed car fuel consumption bug that occurred when an engine module had 0 health, restoring proper fuel usage.\n\n### Gameplay & Bugs\n- Water bucket viewmodel clipping fixed for bulky items and arctic gloves.\n- Gestures (shush and cut throat) no longer show the viewmodel above the head.\n- Xmas dungeon entrances no longer spawn on roads, preventing unintended access.\n- Xmas gifts now spawn outside rocks, ensuring they can be collected.\n\n### UI & Map\n- Player map markers corrected.\n- Patrol helicopter map marker now displays correctly and scales properly when zoomed out.\n- Panels search bars now focus correctly when clicking anywhere in the bar.",
     "new_items": [
       {
-        "text": "Resolved null reference error when dragging items with nothing selected.",
+        "text": "Water bucket viewmodel clipping fixed for bulky items and arctic gloves.",
         "commit_ids": [
-          745620
+          745699
         ],
-        "section": "UI & Quality of Life"
+        "section": "Gameplay & Bugs"
       }
     ],
     "new_relevant_count": 1,
-    "new_summary": "- Resolved null reference error when dragging items with nothing selected."
+    "new_summary": "- Water bucket viewmodel clipping fixed for bulky items and arctic gloves."
   },
   "2026-12-07": {
     "commit_count": 119,

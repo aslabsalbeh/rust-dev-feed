@@ -6,61 +6,66 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 08 Dec 2026 16:17:42 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 18:17:28 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 08</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;121 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;127 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745620"&gt;Resolved null reference error when dragging items with nothing selected.&lt;/li&gt;
+&lt;li data-rust-commits="745699"&gt;Water bucket viewmodel clipping fixed for bulky items and arctic gloves.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;h3&gt;Inventory &amp;amp; Crafting&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745341"&gt;Small stocking stack size increased to 6, enabling upgrade to a super stocking.&lt;/li&gt;
+&lt;li data-rust-commits="745341"&gt;Small stocking stack size increased from 5 to 6, enabling upgrade to a super stocking.&lt;/li&gt;
 &lt;li data-rust-commits="745410"&gt;Item spoil and skim timers now count down correctly.&lt;/li&gt;
+&lt;li data-rust-commits="745527"&gt;Armor insert slots are now visible in the panels inventory.&lt;/li&gt;
+&lt;li data-rust-commits="745530"&gt;Panels now retain their own crafting favorites, allowing per-panel customization.&lt;/li&gt;
+&lt;li data-rust-commits="745568"&gt;UI overlays now respect the UI scale setting, fixing previously reduced size after panels update.&lt;/li&gt;
+&lt;li data-rust-commits="745570"&gt;Fixed error when fading out canvas groups while the menu is open, preventing UI crashes.&lt;/li&gt;
+&lt;li data-rust-commits="745620"&gt;Resolved a null reference error that occurred when dragging items with no selection in the inventory panels.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Traversal &amp;amp; Vehicles&lt;/h3&gt;
+&lt;h3&gt;Zipline Mechanics&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745383"&gt;Ground zipline shots now require a loaded tether.&lt;/li&gt;
-&lt;li data-rust-commits="745386"&gt;Ziplines automatically untether when the player moves beyond a 2 m range.&lt;/li&gt;
-&lt;li data-rust-commits="745571"&gt;Car fuel consumption fixed to work correctly even with a damaged engine module.&lt;/li&gt;
+&lt;li data-rust-commits="745383"&gt;Ground zipline shots now require a loaded tether to fire.&lt;/li&gt;
+&lt;li data-rust-commits="745386"&gt;Players automatically untether when moving beyond a 2‑metre range from a zipline.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Building &amp;amp; Placement&lt;/h3&gt;
+&lt;h3&gt;Terrain &amp;amp; Building&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745429"&gt;Terrain blend cubes now use World layer, improving placement on top of them.&lt;/li&gt;
+&lt;li data-rust-commits="745429"&gt;Terrain blend cube prefab layer set to World, making it behave like terrain when building on top.&lt;/li&gt;
+&lt;li data-rust-commits="745441"&gt;Blend cubes now carry an AllowBarricadePlacement tag, permitting barricade placement on them.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Map &amp;amp; Exploration&lt;/h3&gt;
+&lt;h3&gt;Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745520"&gt;Deep sea view added to the map with fog of war.&lt;/li&gt;
-&lt;li data-rust-commits="745523"&gt;Player map marker visibility and size issues fixed.&lt;/li&gt;
+&lt;li data-rust-commits="745432"&gt;Explosion falloff corrected, fixing previous damage inconsistencies.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745530"&gt;Panels retain their own crafting favourites per panel.&lt;/li&gt;
-&lt;li data-rust-commits="745570"&gt;Fixed canvas group fade error that caused UI glitches when menus are open.&lt;/li&gt;
-&lt;li data-rust-commits="745620"&gt;Resolved null reference error when dragging items with nothing selected.&lt;/li&gt;
-&lt;li data-rust-commits="745568"&gt;UI overlays now respect the UI scale setting, fixing previous shrinkage.&lt;/li&gt;
-&lt;li data-rust-commits="745527"&gt;Armour insert slots are visible again in the panels inventory.&lt;/li&gt;
-&lt;li data-rust-commits="745518"&gt;Patrol helicopter map marker displays correctly and scales properly when zoomed out.&lt;/li&gt;
-&lt;li data-rust-commits="745411"&gt;Panels search bars now focus correctly without needing to click the text field.&lt;/li&gt;
+&lt;li data-rust-commits="745520"&gt;Map now includes a deep‑sea view mode and fog‑of‑war overlay for better navigation.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Seasonal Events&lt;/h3&gt;
+&lt;h3&gt;Vehicles&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745497"&gt;Xmas gifts no longer spawn inside rocks.&lt;/li&gt;
-&lt;li data-rust-commits="745510"&gt;Xmas dungeons no longer spawn on roads.&lt;/li&gt;
+&lt;li data-rust-commits="745571"&gt;Fixed car fuel consumption bug that occurred when an engine module had 0 health, restoring proper fuel usage.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;Gameplay &amp;amp; Bugs&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745441"&gt;Barricade placement is now allowed on blend cube terrain surfaces.&lt;/li&gt;
-&lt;li data-rust-commits="745432"&gt;Explosion damage falloff is corrected, restoring intended blast behavior.&lt;/li&gt;
+&lt;li data-rust-commits="745699"&gt;Water bucket viewmodel clipping fixed for bulky items and arctic gloves.&lt;/li&gt;
+&lt;li data-rust-commits="745563"&gt;Gestures (shush and cut throat) no longer show the viewmodel above the head.&lt;/li&gt;
+&lt;li data-rust-commits="745510"&gt;Xmas dungeon entrances no longer spawn on roads, preventing unintended access.&lt;/li&gt;
+&lt;li data-rust-commits="745497"&gt;Xmas gifts now spawn outside rocks, ensuring they can be collected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;UI &amp;amp; Map&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="745523"&gt;Player map markers corrected.&lt;/li&gt;
+&lt;li data-rust-commits="745518"&gt;Patrol helicopter map marker now displays correctly and scales properly when zoomed out.&lt;/li&gt;
+&lt;li data-rust-commits="745411"&gt;Panels search bars now focus correctly when clicking anywhere in the bar.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-08</guid>
-      <pubDate>Tue, 08 Dec 2026 16:17:42 -0500</pubDate>
+      <pubDate>Tue, 08 Dec 2026 18:17:28 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 07</title>
