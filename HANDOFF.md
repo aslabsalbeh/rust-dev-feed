@@ -51,6 +51,13 @@ pipeline with checked-in `site/commits.json`, `site/summaries.json` and
   current.
 - **Publish only validated output.** `validate_feed.py` must pass before the
   workflow commits data or deploys Pages. There are no GitHub releases or tags.
+- **Project-local Playwright MCP opt-out (2026-12-08).** The root
+  `opencode.json` replaces the global `playwright` MCP server entry for this
+  project only with `"disabled": true`, so no eager Playwright process is
+  spawned here while browser access remains available globally and in projects
+  that need it. Rust's tests and feed workflow are offline/non-browser and are
+  unaffected. Rollback is one file: delete `opencode.json` and let config
+  reload; no service restart is required.
 
 ## Dated achievements
 
@@ -61,6 +68,12 @@ pipeline with checked-in `site/commits.json`, `site/summaries.json` and
   with status `ok`; a read-only fetch of the live feed matched the checked-in
   `site/feed.xml` (`lastBuildDate` 18:18:32 -0500 / 23:18:32 UTC). This is a
   point-in-time observation, not proof of ongoing freshness.
+- 2026-12-08: added the project-local Playwright MCP opt-out described above,
+  following the RCW single-project pilot. Configuration resolution was verified
+  with the installed OpenCode 2.4.5, which resolved the project server entry as
+  `disabled: true`; the local pytest suite still passes. A fresh manual
+  OpenChamber chat in this location was not observed after merge and remains
+  pending.
 
 ## Latest owner-reported observations
 
