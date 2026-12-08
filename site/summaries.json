@@ -1,14 +1,23 @@
 {
   "2026-12-07": {
-    "commit_count": 107,
-    "relevant_commit_count": 27,
-    "relevant_signature": "744919,744920,744959,744960,744961,744963,744965,744970,745000,745048,745050,745093,745113,745128,745140,745159,745160,745163,745166,745175,745176,745184,745185,745255,745257,745272,745277",
+    "commit_count": 119,
+    "relevant_commit_count": 29,
+    "relevant_signature": "744919,744920,744959,744960,744961,744963,744965,744970,745000,745048,745050,745093,745113,745128,745140,745159,745160,745163,745166,745175,745176,745184,745185,745255,745257,745272,745277,745317,745318",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "UI Improvements",
+        "title": "User Interface",
         "items": [
+          {
+            "text": "Added dedicated loot panels for attack heli rockets, turret, liquid containers, and industrial crafter.",
+            "commit_ids": [
+              744959,
+              744960,
+              744961,
+              745048
+            ]
+          },
           {
             "text": "Fixed bundles not showing the glow tag.",
             "commit_ids": [
@@ -16,39 +25,14 @@
             ]
           },
           {
-            "text": "Added loot panels for attack heli rockets, attack heli turret, and liquid containers.",
+            "text": "Fixed F1 items tab zooming and prevented console freezing on each zoom step.",
             "commit_ids": [
-              744959,
-              744960,
-              744961
-            ]
-          },
-          {
-            "text": "Fixed F1 items tab zooming incorrectly between tiles.",
-            "commit_ids": [
-              744963
-            ]
-          },
-          {
-            "text": "Fixed F1 console freezing on every zoom step.",
-            "commit_ids": [
+              744963,
               744965
             ]
           },
           {
-            "text": "Fixed chat emoji picker losing the hovered emoji name.",
-            "commit_ids": [
-              745050
-            ]
-          },
-          {
-            "text": "Fixed name tags drifting off players while aiming down sights.",
-            "commit_ids": [
-              745175
-            ]
-          },
-          {
-            "text": "Fixed large furnace slots wrapping at 6 instead of 5.",
+            "text": "Fixed large furnace slot layout to wrap at five slots instead of six.",
             "commit_ids": [
               745184
             ]
@@ -56,64 +40,58 @@
         ]
       },
       {
-        "title": "Gameplay Changes",
+        "title": "World & Gameplay",
         "items": [
           {
-            "text": "Upsized vent monument blocker to match the 20% size increase in vents.",
+            "text": "Increased vent monument blocker size to match the 20% vent size increase.",
             "commit_ids": [
               745000
             ]
           },
           {
-            "text": "Added the skycrane vehicle (model, materials, textures, and prefab).",
+            "text": "Corrected name tags drifting off players while aiming down sights.",
+            "commit_ids": [
+              745175
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vehicles",
+        "items": [
+          {
+            "text": "Introduced the skycrane vehicle with full model, materials, textures, and prefab.",
             "commit_ids": [
               745128
             ]
-          },
-          {
-            "text": "Fixed car fuel bug that could cause non‑finite fuel values.",
-            "commit_ids": [
-              745255
-            ]
           }
         ]
       },
       {
-        "title": "Audio & Movement",
+        "title": "Audio & Gestures",
         "items": [
           {
-            "text": "Crouch‑sprinting now produces audible footstep sounds, fixing the silent footsteps bug.",
+            "text": "Crouch‑sprint footsteps now produce sound again, fixing silent footsteps when sprinting while crouched.",
             "commit_ids": [
               745272
             ]
+          },
+          {
+            "text": "Shush and cut‑throat gestures no longer display the viewmodel above the head, correcting a visual glitch.",
+            "commit_ids": [
+              745277
+            ]
           }
         ]
       },
       {
-        "title": "Visual & World Fixes",
+        "title": "Seasonal Event",
         "items": [
           {
-            "text": "Shush and cut throat gestures no longer display the viewmodel above the head.",
+            "text": "Christmas 2026 event enabled with holiday dungeon portals, Santa‑sleigh airdrop, festive trees, ice walls, advent calendar blueprints, xmas‑themed burlap sack, gingerbread building skin, and holiday decorations at Compound and Bandit Camp. Updated network protocol to 2638.",
             "commit_ids": [
-              745277
-            ]
-          },
-          {
-            "text": "Scientist prefabs now correctly show hazmat suit meshes.",
-            "commit_ids": [
-              745163
-            ]
-          },
-          {
-            "text": "Cursed cauldron now displays its campfire meshes correctly.",
-            "commit_ids": [
-              745159
-            ]
-          },
-          {
-            "text": "Missing mesh references on various props have been restored, eliminating invisible objects.",
-            "commit_ids": [
-              745140
+              745317,
+              745318
             ]
           }
         ]
@@ -122,21 +100,9 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Restores liquid transfer between containers after missing files were added.",
+            "text": "Fixed car fuel calculations to prevent infinite or NaN values, ensuring vehicles consume fuel normally.",
             "commit_ids": [
-              744970
-            ]
-          },
-          {
-            "text": "Fixes nameplate and ad overlay issues on panels, improving UI readability.",
-            "commit_ids": [
-              745176
-            ]
-          },
-          {
-            "text": "Corrects glow tag display on bundled items, ensuring they are properly highlighted.",
-            "commit_ids": [
-              744920
+              745255
             ]
           }
         ]
@@ -145,18 +111,10 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### UI Improvements\n- Fixed bundles not showing the glow tag.\n- Added loot panels for attack heli rockets, attack heli turret, and liquid containers.\n- Fixed F1 items tab zooming incorrectly between tiles.\n- Fixed F1 console freezing on every zoom step.\n- Fixed chat emoji picker losing the hovered emoji name.\n- Fixed name tags drifting off players while aiming down sights.\n- Fixed large furnace slots wrapping at 6 instead of 5.\n\n### Gameplay Changes\n- Upsized vent monument blocker to match the 20% size increase in vents.\n- Added the skycrane vehicle (model, materials, textures, and prefab).\n- Fixed car fuel bug that could cause non‑finite fuel values.\n\n### Audio & Movement\n- Crouch‑sprinting now produces audible footstep sounds, fixing the silent footsteps bug.\n\n### Visual & World Fixes\n- Shush and cut throat gestures no longer display the viewmodel above the head.\n- Scientist prefabs now correctly show hazmat suit meshes.\n- Cursed cauldron now displays its campfire meshes correctly.\n- Missing mesh references on various props have been restored, eliminating invisible objects.\n\n### Gameplay & Balance\n- Restores liquid transfer between containers after missing files were added.\n- Fixes nameplate and ad overlay issues on panels, improving UI readability.\n- Corrects glow tag display on bundled items, ensuring they are properly highlighted.",
-    "new_items": [
-      {
-        "text": "Shush and cut throat gestures no longer display the viewmodel above the head.",
-        "commit_ids": [
-          745277
-        ],
-        "section": "Visual & World Fixes"
-      }
-    ],
-    "new_relevant_count": 1,
-    "new_summary": "- Shush and cut throat gestures no longer display the viewmodel above the head."
+    "summary": "### User Interface\n- Added dedicated loot panels for attack heli rockets, turret, liquid containers, and industrial crafter.\n- Fixed bundles not showing the glow tag.\n- Fixed F1 items tab zooming and prevented console freezing on each zoom step.\n- Fixed large furnace slot layout to wrap at five slots instead of six.\n\n### World & Gameplay\n- Increased vent monument blocker size to match the 20% vent size increase.\n- Corrected name tags drifting off players while aiming down sights.\n\n### Vehicles\n- Introduced the skycrane vehicle with full model, materials, textures, and prefab.\n\n### Audio & Gestures\n- Crouch‑sprint footsteps now produce sound again, fixing silent footsteps when sprinting while crouched.\n- Shush and cut‑throat gestures no longer display the viewmodel above the head, correcting a visual glitch.\n\n### Seasonal Event\n- Christmas 2026 event enabled with holiday dungeon portals, Santa‑sleigh airdrop, festive trees, ice walls, advent calendar blueprints, xmas‑themed burlap sack, gingerbread building skin, and holiday decorations at Compound and Bandit Camp. Updated network protocol to 2638.\n\n### Gameplay & Balance\n- Fixed car fuel calculations to prevent infinite or NaN values, ensuring vehicles consume fuel normally.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
   },
   "2026-12-06": {
     "commit_count": 40,
