@@ -6,83 +6,71 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 12:18:17 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 14:18:00 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 09</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;109 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;129 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745905,745918"&gt;Christmas stockings now stack up to six, enabling the upgrade to a super stocking.&lt;/li&gt;
-&lt;li data-rust-commits="745907,745920"&gt;Christmas dungeons no longer spawn on roads, fixing placement issues.&lt;/li&gt;
-&lt;li data-rust-commits="745909"&gt;Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.&lt;/li&gt;
-&lt;li data-rust-commits="745968"&gt;Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.&lt;/li&gt;
-&lt;li data-rust-commits="745969"&gt;The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.&lt;/li&gt;
-&lt;li data-rust-commits="745970"&gt;Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.&lt;/li&gt;
-&lt;li data-rust-commits="745971"&gt;Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.&lt;/li&gt;
-&lt;li data-rust-commits="746005"&gt;Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.&lt;/li&gt;
-&lt;li data-rust-commits="746006"&gt;Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.&lt;/li&gt;
-&lt;li data-rust-commits="746007"&gt;Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.&lt;/li&gt;
-&lt;li data-rust-commits="746021"&gt;Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.&lt;/li&gt;
-&lt;li data-rust-commits="745979"&gt;RF configuration dialog now defaults to the correct value instead of zero.&lt;/li&gt;
-&lt;li data-rust-commits="745981"&gt;Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.&lt;/li&gt;
-&lt;li data-rust-commits="745935"&gt;Battering ram doors no longer remain active physics bodies after their hinges break&lt;/li&gt;
-&lt;li data-rust-commits="745934"&gt;Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes&lt;/li&gt;
-&lt;li data-rust-commits="745980"&gt;Death screen long names and times no longer overlap, improving readability&lt;/li&gt;
+&lt;li data-rust-commits="746005,746006,746007,746021"&gt;Melee swings reworked: early recovery only on hit, narrower shield coverage, brief shield lowering for parries, swing turn speed limited to a sweep, and hit detection adjusted to blade reach.&lt;/li&gt;
+&lt;li data-rust-commits="746095"&gt;Fixed a null reference error that could occur with car lifts after a crash on the code lock screen.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Map &amp;amp; World Updates&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745766,745767,745805"&gt;Deep sea islands and floating cities now appear correctly on the map with proper names.&lt;/li&gt;
+&lt;li data-rust-commits="745766,745767,745805,745806"&gt;Deep sea islands and floating cities now appear on the map with proper names and stylized icons.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Seasonal Content&lt;/h3&gt;
+&lt;h3&gt;Loot &amp;amp; Inventory&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745905,745918"&gt;Christmas stockings now stack up to six, enabling the upgrade to a super stocking.&lt;/li&gt;
-&lt;li data-rust-commits="745907,745920"&gt;Christmas dungeons no longer spawn on roads, fixing placement issues.&lt;/li&gt;
-&lt;li data-rust-commits="745909"&gt;Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.&lt;/li&gt;
+&lt;li data-rust-commits="745859"&gt;Static BBQ at outposts can now be looted by only one player at a time, fixing a multi‑loot exploit.&lt;/li&gt;
+&lt;li data-rust-commits="745871"&gt;Fixed a crash when joining caused by a null reference in the oven loot panel.&lt;/li&gt;
+&lt;li data-rust-commits="745905,745918"&gt;Small Christmas stockings stack size increased from 5 to 6, enabling upgrades to super stockings.&lt;/li&gt;
+&lt;li data-rust-commits="745909"&gt;Advent calendar rewards can no longer be reclaimed after a server restart.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Boat Scientist NPCs&lt;/h3&gt;
+&lt;h3&gt;Seasonal Events&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745968"&gt;Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.&lt;/li&gt;
-&lt;li data-rust-commits="745969"&gt;The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.&lt;/li&gt;
-&lt;li data-rust-commits="745970"&gt;Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.&lt;/li&gt;
-&lt;li data-rust-commits="745971"&gt;Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.&lt;/li&gt;
+&lt;li data-rust-commits="745907,745920"&gt;Gingerbread dungeons no longer spawn on roads.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Melee Combat Rework&lt;/h3&gt;
+&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746005"&gt;Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.&lt;/li&gt;
-&lt;li data-rust-commits="746006"&gt;Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.&lt;/li&gt;
-&lt;li data-rust-commits="746007"&gt;Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.&lt;/li&gt;
-&lt;li data-rust-commits="746021"&gt;Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.&lt;/li&gt;
+&lt;li data-rust-commits="745968,745969,745970,745971"&gt;Boat scientists now have normal health, a longer driver‑takeover delay, limited underwater vision, and attacks on mounted scientists count toward damaging the boat.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Configuration&lt;/h3&gt;
+&lt;h3&gt;Combat &amp;amp; Melee&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745979"&gt;RF configuration dialog now defaults to the correct value instead of zero.&lt;/li&gt;
-&lt;li data-rust-commits="745981"&gt;Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.&lt;/li&gt;
+&lt;li data-rust-commits="746005,746006,746007,746021"&gt;Melee swings reworked: early recovery only on hit, narrower shield coverage, brief shield lowering for parries, swing turn speed limited to a sweep, and hit detection adjusted to blade reach.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Vehicles &amp;amp; Code Locks&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="746095"&gt;Fixed a null reference error that could occur with car lifts after a crash on the code lock screen.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745935"&gt;Battering ram doors no longer remain active physics bodies after their hinges break&lt;/li&gt;
-&lt;li data-rust-commits="745934"&gt;Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes&lt;/li&gt;
-&lt;li data-rust-commits="745859"&gt;Static BBQs at outposts are limited to a single looter, preventing multiple players from looting simultaneously&lt;/li&gt;
-&lt;li data-rust-commits="745765"&gt;Added map overlay showing raid window status for players to see active raid windows.&lt;/li&gt;
+&lt;li data-rust-commits="745935"&gt;Battering ram doors now properly remove their physics body after the hinge breaks, preventing lingering obstacles.&lt;/li&gt;
+&lt;li data-rust-commits="745934"&gt;Water junkpiles stay in place instead of being displaced 1000 m down when covered by a water visibility volume.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; HUD&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745980"&gt;Death screen long names and times no longer overlap, improving readability&lt;/li&gt;
-&lt;li data-rust-commits="745871"&gt;Oven loot panel no longer crashes when joining&lt;/li&gt;
-&lt;li data-rust-commits="745870"&gt;World screens are removed after their entity is killed, stopping lingering UI elements&lt;/li&gt;
-&lt;li data-rust-commits="745868"&gt;Hit markers, overlays and fade previews now render correctly&lt;/li&gt;
-&lt;li data-rust-commits="745866"&gt;Upkeep titles no longer run under their values, fixing text layout&lt;/li&gt;
-&lt;li data-rust-commits="745865"&gt;Loot panel previews display actual items instead of empty slots&lt;/li&gt;
-&lt;li data-rust-commits="745864"&gt;Empty loot slots no longer show a wrench icon erroneously&lt;/li&gt;
-&lt;li data-rust-commits="745770"&gt;Panel name tags are no longer visible through walls and terrain&lt;/li&gt;
+&lt;li data-rust-commits="745868"&gt;Hit markers, overlays, and fade previews now render correctly, restoring combat feedback.&lt;/li&gt;
+&lt;li data-rust-commits="745981"&gt;Power plant fuse box slots no longer wrap incorrectly at slot six, fixing inventory placement.&lt;/li&gt;
+&lt;li data-rust-commits="745979"&gt;Radio frequency config dialog now retains its previous value instead of defaulting to zero.&lt;/li&gt;
+&lt;li data-rust-commits="745976"&gt;Drone marketplace terminal screen upgraded to panel UI, improving interaction clarity.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;UI Improvements&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="745980"&gt;Death screen now displays long player names and survival times without overlap.&lt;/li&gt;
+&lt;li data-rust-commits="745870"&gt;World screens are cleared when their associated entity is killed, preventing lingering UI.&lt;/li&gt;
+&lt;li data-rust-commits="745866"&gt;Upkeep panel titles no longer run under their values, improving readability.&lt;/li&gt;
+&lt;li data-rust-commits="745865"&gt;Loot panel previews now correctly hide empty slots, avoiding confusion.&lt;/li&gt;
+&lt;li data-rust-commits="745864"&gt;Empty loot slots no longer display a wrench icon erroneously.&lt;/li&gt;
+&lt;li data-rust-commits="745770"&gt;Panel name tags are now hidden behind walls and terrain, preventing unintended visibility.&lt;/li&gt;
+&lt;li data-rust-commits="745765"&gt;Map now shows raid window status, giving players a quick overview of raid timing.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-09</guid>
-      <pubDate>Wed, 09 Dec 2026 12:18:17 -0500</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:18:00 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 08</title>
