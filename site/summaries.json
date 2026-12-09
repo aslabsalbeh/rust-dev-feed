@@ -1,8 +1,8 @@
 {
   "2026-12-09": {
-    "commit_count": 136,
-    "relevant_commit_count": 47,
-    "relevant_signature": "745746,745765,745766,745767,745770,745805,745806,745835,745859,745864,745865,745866,745868,745870,745871,745878,745905,745907,745908,745909,745917,745918,745920,745925,745934,745935,745936,745939,745941,745968,745969,745970,745971,745974,745975,745976,745979,745980,745981,746005,746006,746007,746021,746031,746095,746097,746144",
+    "commit_count": 161,
+    "relevant_commit_count": 51,
+    "relevant_signature": "745746,745765,745766,745767,745770,745805,745806,745835,745859,745864,745865,745866,745868,745870,745871,745878,745905,745907,745908,745909,745917,745918,745920,745925,745934,745935,745936,745939,745941,745968,745969,745970,745971,745974,745975,745976,745979,745980,745981,746005,746006,746007,746021,746031,746095,746097,746144,746178,746179,746180,746183",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -10,32 +10,96 @@
         "title": "Map & Navigation",
         "items": [
           {
-            "text": "Deep sea islands and floating cities now appear on the map with proper icons and names.",
+            "text": "Added deep sea islands and floating cities with proper labels; fixed them not appearing on the map when on the main island; raid window status now displayed on the map UI.",
             "commit_ids": [
               745766,
               745767,
-              745805
-            ]
-          },
-          {
-            "text": "Map raid window status is now displayed.",
-            "commit_ids": [
+              745805,
               745765
-            ]
-          },
-          {
-            "text": "Name tags on panels no longer show through walls or terrain.",
-            "commit_ids": [
-              745770
             ]
           }
         ]
       },
       {
-        "title": "Combat & NPC Behavior",
+        "title": "Loot & Inventory",
         "items": [
           {
-            "text": "Boat scientist health normalized, damage reduction limited, driver takeover delay increased, and targeting restricted underwater and on high structures; attacking a mounted scientist no longer damages the boat.",
+            "text": "Fixed static BBQ at outposts to be lootable by only one player at a time, closing an exploit.",
+            "commit_ids": [
+              745859
+            ]
+          },
+          {
+            "text": "Resolved a null‑reference crash in the oven loot panel when players join the server.",
+            "commit_ids": [
+              745871
+            ]
+          },
+          {
+            "text": "Increased the small Christmas stocking stack size from 5 to 6, allowing it to be upgraded into a super stocking.",
+            "commit_ids": [
+              745905
+            ]
+          },
+          {
+            "text": "Prevented Advent Calendar rewards from being reclaimed after a server restart, fixing an exploit.",
+            "commit_ids": [
+              745909
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Christmas Event",
+        "items": [
+          {
+            "text": "Fixed Christmas dungeons spawning on roads so they now appear in proper locations.",
+            "commit_ids": [
+              745907
+            ]
+          },
+          {
+            "text": "Disabled rain visual effects inside dungeons to improve visibility.",
+            "commit_ids": [
+              745908
+            ]
+          },
+          {
+            "text": "Corrected loot box destruction to stop spawning unintended metal crate debris.",
+            "commit_ids": [
+              745925
+            ]
+          }
+        ]
+      },
+      {
+        "title": "World & Structures",
+        "items": [
+          {
+            "text": "Fixed water junkpiles positioning error when covered by a water visibility volume.",
+            "commit_ids": [
+              745934
+            ]
+          },
+          {
+            "text": "Fixed battering ram doors remaining as live physics bodies after hinges break, preventing lingering physics glitches.",
+            "commit_ids": [
+              745935
+            ]
+          },
+          {
+            "text": "Fixed a null‑reference error that could lock the car lift after a crash on the code‑lock screen.",
+            "commit_ids": [
+              746095
+            ]
+          }
+        ]
+      },
+      {
+        "title": "NPC & AI & Combat",
+        "items": [
+          {
+            "text": "Adjusted boat scientist AI: restored normal health, increased driver‑kill delay, limited underwater targeting depth and prevented engagement of players high on structures unless attacked.",
             "commit_ids": [
               745968,
               745969,
@@ -44,7 +108,7 @@
             ]
           },
           {
-            "text": "Melee moveset reworked: swings recover only on hit, shield coverage narrowed, parries require block time and a brief shield‑lower, swing turn speed limited to a sweep, and hit detection now distinguishes head vs body based on blade reach.",
+            "text": "Reworked melee combat moveset: swing recovery now only on hit, shield coverage narrowed, parries require brief shield lower time, swing turn speed limited to sweep, and hit detection based on blade reach.",
             "commit_ids": [
               746005,
               746006,
@@ -55,90 +119,28 @@
         ]
       },
       {
-        "title": "Loot, Inventory & Events",
-        "items": [
-          {
-            "text": "Static BBQ at outposts is limited to a single looter at a time.",
-            "commit_ids": [
-              745859
-            ]
-          },
-          {
-            "text": "Small Christmas stockings can now stack up to six, enabling upgrades to a super stocking.",
-            "commit_ids": [
-              745905
-            ]
-          },
-          {
-            "text": "Advent calendar rewards no longer persist after a server restart, fixing duplication exploits.",
-            "commit_ids": [
-              745909
-            ]
-          },
-          {
-            "text": "Christmas event improvements: gingerbread dungeons no longer spawn on roads, rain effects are disabled inside dungeons, loot boxes no longer spawn debris when destroyed, and snow‑machine audio loops correctly.",
-            "commit_ids": [
-              745878,
-              745917,
-              745907,
-              745920,
-              745908,
-              745925
-            ]
-          }
-        ]
-      },
-      {
-        "title": "World & Structure Stability",
-        "items": [
-          {
-            "text": "Water junkpiles placement fixed when covered by water visibility volumes.",
-            "commit_ids": [
-              745934
-            ]
-          },
-          {
-            "text": "Battering‑ram doors no longer remain as live physics bodies after their hinges break.",
-            "commit_ids": [
-              745935
-            ]
-          },
-          {
-            "text": "Car lifts remain functional after crashes on the code‑lock screen.",
-            "commit_ids": [
-              746095
-            ]
-          },
-          {
-            "text": "Various UI stability fixes: loot panel crashes resolved, empty slots no longer show a wrench, upkeep titles no longer overlap values, hit‑marker previews render correctly, and dead‑entity screens are removed.",
-            "commit_ids": [
-              745864,
-              745865,
-              745866,
-              745868,
-              745870,
-              745871
-            ]
-          }
-        ]
-      },
-      {
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Power plant fuse box slots no longer wrap at six, allowing proper configuration.",
+            "text": "Power plant fuse box slots no longer wrap at six, ensuring proper slot selection.",
             "commit_ids": [
               745981
             ]
           },
           {
-            "text": "Radio frequency config dialog now defaults to appropriate values instead of zero, preventing accidental misconfiguration.",
+            "text": "Radio frequency config dialog now defaults to the previously selected value instead of 0, preventing accidental misconfiguration.",
             "commit_ids": [
               745979
             ]
           },
           {
-            "text": "Small stocking stack size increased from 5 to 6, enabling upgrade to a super stocking.",
+            "text": "Christmas dungeons will no longer spawn on roads, reducing unexpected encounters and preserving road navigation.",
+            "commit_ids": [
+              745920
+            ]
+          },
+          {
+            "text": "Small stocking stack size increased from 5 to 6, allowing upgrades into a super stocking.",
             "commit_ids": [
               745918
             ]
@@ -149,15 +151,47 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Death screen no longer shows overlapping player names and timestamps, improving readability.",
+            "text": "Death screen text no longer overlaps, making names and times readable.",
             "commit_ids": [
               745980
             ]
           },
           {
-            "text": "Drone marketplace now uses panel UI, streamlining navigation and item selection.",
+            "text": "Drone marketplace terminal now uses panel UI, improving layout and interaction.",
             "commit_ids": [
               745976
+            ]
+          },
+          {
+            "text": "Snow machine loop sound fixed, restoring proper audio during the Christmas event.",
+            "commit_ids": [
+              745917,
+              745878
+            ]
+          },
+          {
+            "text": "World screens are removed when their entity dies, preventing lingering UI elements.",
+            "commit_ids": [
+              745870
+            ]
+          },
+          {
+            "text": "Upkeep panel titles no longer run under their values, clarifying cost information.",
+            "commit_ids": [
+              745866
+            ]
+          },
+          {
+            "text": "Loot panel previews now show actual items and no longer display a wrench on empty slots.",
+            "commit_ids": [
+              745865,
+              745864
+            ]
+          },
+          {
+            "text": "Name tags on panels no longer appear through walls or terrain, improving visibility accuracy.",
+            "commit_ids": [
+              745770
             ]
           }
         ]
@@ -166,7 +200,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Map & Navigation\n- Deep sea islands and floating cities now appear on the map with proper icons and names.\n- Map raid window status is now displayed.\n- Name tags on panels no longer show through walls or terrain.\n\n### Combat & NPC Behavior\n- Boat scientist health normalized, damage reduction limited, driver takeover delay increased, and targeting restricted underwater and on high structures; attacking a mounted scientist no longer damages the boat.\n- Melee moveset reworked: swings recover only on hit, shield coverage narrowed, parries require block time and a brief shield‑lower, swing turn speed limited to a sweep, and hit detection now distinguishes head vs body based on blade reach.\n\n### Loot, Inventory & Events\n- Static BBQ at outposts is limited to a single looter at a time.\n- Small Christmas stockings can now stack up to six, enabling upgrades to a super stocking.\n- Advent calendar rewards no longer persist after a server restart, fixing duplication exploits.\n- Christmas event improvements: gingerbread dungeons no longer spawn on roads, rain effects are disabled inside dungeons, loot boxes no longer spawn debris when destroyed, and snow‑machine audio loops correctly.\n\n### World & Structure Stability\n- Water junkpiles placement fixed when covered by water visibility volumes.\n- Battering‑ram doors no longer remain as live physics bodies after their hinges break.\n- Car lifts remain functional after crashes on the code‑lock screen.\n- Various UI stability fixes: loot panel crashes resolved, empty slots no longer show a wrench, upkeep titles no longer overlap values, hit‑marker previews render correctly, and dead‑entity screens are removed.\n\n### Gameplay & Balance\n- Power plant fuse box slots no longer wrap at six, allowing proper configuration.\n- Radio frequency config dialog now defaults to appropriate values instead of zero, preventing accidental misconfiguration.\n- Small stocking stack size increased from 5 to 6, enabling upgrade to a super stocking.\n\n### UI & Quality of Life\n- Death screen no longer shows overlapping player names and timestamps, improving readability.\n- Drone marketplace now uses panel UI, streamlining navigation and item selection.",
+    "summary": "### Map & Navigation\n- Added deep sea islands and floating cities with proper labels; fixed them not appearing on the map when on the main island; raid window status now displayed on the map UI.\n\n### Loot & Inventory\n- Fixed static BBQ at outposts to be lootable by only one player at a time, closing an exploit.\n- Resolved a null‑reference crash in the oven loot panel when players join the server.\n- Increased the small Christmas stocking stack size from 5 to 6, allowing it to be upgraded into a super stocking.\n- Prevented Advent Calendar rewards from being reclaimed after a server restart, fixing an exploit.\n\n### Christmas Event\n- Fixed Christmas dungeons spawning on roads so they now appear in proper locations.\n- Disabled rain visual effects inside dungeons to improve visibility.\n- Corrected loot box destruction to stop spawning unintended metal crate debris.\n\n### World & Structures\n- Fixed water junkpiles positioning error when covered by a water visibility volume.\n- Fixed battering ram doors remaining as live physics bodies after hinges break, preventing lingering physics glitches.\n- Fixed a null‑reference error that could lock the car lift after a crash on the code‑lock screen.\n\n### NPC & AI & Combat\n- Adjusted boat scientist AI: restored normal health, increased driver‑kill delay, limited underwater targeting depth and prevented engagement of players high on structures unless attacked.\n- Reworked melee combat moveset: swing recovery now only on hit, shield coverage narrowed, parries require brief shield lower time, swing turn speed limited to sweep, and hit detection based on blade reach.\n\n### Gameplay & Balance\n- Power plant fuse box slots no longer wrap at six, ensuring proper slot selection.\n- Radio frequency config dialog now defaults to the previously selected value instead of 0, preventing accidental misconfiguration.\n- Christmas dungeons will no longer spawn on roads, reducing unexpected encounters and preserving road navigation.\n- Small stocking stack size increased from 5 to 6, allowing upgrades into a super stocking.\n\n### UI & Quality of Life\n- Death screen text no longer overlaps, making names and times readable.\n- Drone marketplace terminal now uses panel UI, improving layout and interaction.\n- Snow machine loop sound fixed, restoring proper audio during the Christmas event.\n- World screens are removed when their entity dies, preventing lingering UI elements.\n- Upkeep panel titles no longer run under their values, clarifying cost information.\n- Loot panel previews now show actual items and no longer display a wrench on empty slots.\n- Name tags on panels no longer appear through walls or terrain, improving visibility accuracy.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
