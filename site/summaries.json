@@ -1,55 +1,147 @@
 {
   "2026-12-09": {
-    "commit_count": 70,
-    "relevant_commit_count": 24,
-    "relevant_signature": "745746,745765,745766,745767,745770,745805,745806,745835,745859,745864,745865,745866,745868,745870,745871,745878,745905,745907,745908,745909,745917,745918,745920,745925",
+    "commit_count": 109,
+    "relevant_commit_count": 44,
+    "relevant_signature": "745746,745765,745766,745767,745770,745805,745806,745835,745859,745864,745865,745866,745868,745870,745871,745878,745905,745907,745908,745909,745917,745918,745920,745925,745934,745935,745936,745939,745941,745968,745969,745970,745971,745974,745975,745976,745979,745980,745981,746005,746006,746007,746021,746031",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Seasonal Events",
+        "title": "Map & World Updates",
         "items": [
           {
-            "text": "Fixed Xmas dungeons spawning on roads, improving dungeon placement reliability.",
+            "text": "Deep sea islands and floating cities now appear correctly on the map with proper names.",
             "commit_ids": [
-              745920,
-              745907
-            ]
-          },
-          {
-            "text": "Increased small stocking stack size from 5 to 6, allowing upgrade to a super stocking.",
-            "commit_ids": [
-              745918,
-              745905
+              745766,
+              745767,
+              745805
             ]
           }
         ]
       },
       {
-        "title": "Monuments & World",
+        "title": "Seasonal Content",
         "items": [
           {
-            "text": "Fixed Advent calendar reward exploit: rewards can no longer be reclaimed after a server restart.",
+            "text": "Christmas stockings now stack up to six, enabling the upgrade to a super stocking.",
             "commit_ids": [
-              745909
+              745905,
+              745918
             ]
           },
           {
-            "text": "Static BBQ at outpost now limited to a single player looting at a time.",
+            "text": "Christmas dungeons no longer spawn on roads, fixing placement issues.",
+            "commit_ids": [
+              745907,
+              745920
+            ]
+          },
+          {
+            "text": "Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.",
+            "commit_ids": [
+              745909
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Boat Scientist NPCs",
+        "items": [
+          {
+            "text": "Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.",
+            "commit_ids": [
+              745968
+            ]
+          },
+          {
+            "text": "The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.",
+            "commit_ids": [
+              745969
+            ]
+          },
+          {
+            "text": "Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.",
+            "commit_ids": [
+              745970
+            ]
+          },
+          {
+            "text": "Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.",
+            "commit_ids": [
+              745971
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Melee Combat Rework",
+        "items": [
+          {
+            "text": "Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.",
+            "commit_ids": [
+              746005
+            ]
+          },
+          {
+            "text": "Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.",
+            "commit_ids": [
+              746006
+            ]
+          },
+          {
+            "text": "Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.",
+            "commit_ids": [
+              746007
+            ]
+          },
+          {
+            "text": "Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.",
+            "commit_ids": [
+              746021
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Configuration",
+        "items": [
+          {
+            "text": "RF configuration dialog now defaults to the correct value instead of zero.",
+            "commit_ids": [
+              745979
+            ]
+          },
+          {
+            "text": "Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.",
+            "commit_ids": [
+              745981
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Battering ram doors no longer remain active physics bodies after their hinges break",
+            "commit_ids": [
+              745935
+            ]
+          },
+          {
+            "text": "Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes",
+            "commit_ids": [
+              745934
+            ]
+          },
+          {
+            "text": "Static BBQs at outposts are limited to a single looter, preventing multiple players from looting simultaneously",
             "commit_ids": [
               745859
             ]
           },
           {
-            "text": "Map now correctly displays deep sea islands and floating cities, including their names.",
-            "commit_ids": [
-              745766,
-              745805,
-              745767
-            ]
-          },
-          {
-            "text": "Raid window status is now shown on the map, helping plan attacks.",
+            "text": "Added map overlay showing raid window status for players to see active raid windows.",
             "commit_ids": [
               745765
             ]
@@ -57,42 +149,54 @@
         ]
       },
       {
-        "title": "UI & Panels",
+        "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Fixed oven loot panel crash (null reference) when joining a server.",
+            "text": "Death screen long names and times no longer overlap, improving readability",
+            "commit_ids": [
+              745980
+            ]
+          },
+          {
+            "text": "Oven loot panel no longer crashes when joining",
             "commit_ids": [
               745871
             ]
           },
           {
-            "text": "Loot panel previews fixed: empty slots no longer show a wrench and previews display correctly.",
-            "commit_ids": [
-              745865,
-              745864
-            ]
-          },
-          {
-            "text": "Panel name tags no longer appear through walls or terrain.",
-            "commit_ids": [
-              745770
-            ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Bug Fixes",
-        "items": [
-          {
-            "text": "World screens now disappear correctly when their entity is destroyed, preventing lingering UI elements.",
+            "text": "World screens are removed after their entity is killed, stopping lingering UI elements",
             "commit_ids": [
               745870
             ]
           },
           {
-            "text": "Hit markers, overlays, and fade previews now display correctly, restoring visual combat feedback.",
+            "text": "Hit markers, overlays and fade previews now render correctly",
             "commit_ids": [
               745868
+            ]
+          },
+          {
+            "text": "Upkeep titles no longer run under their values, fixing text layout",
+            "commit_ids": [
+              745866
+            ]
+          },
+          {
+            "text": "Loot panel previews display actual items instead of empty slots",
+            "commit_ids": [
+              745865
+            ]
+          },
+          {
+            "text": "Empty loot slots no longer show a wrench icon erroneously",
+            "commit_ids": [
+              745864
+            ]
+          },
+          {
+            "text": "Panel name tags are no longer visible through walls and terrain",
+            "commit_ids": [
+              745770
             ]
           }
         ]
@@ -101,70 +205,125 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Seasonal Events\n- Fixed Xmas dungeons spawning on roads, improving dungeon placement reliability.\n- Increased small stocking stack size from 5 to 6, allowing upgrade to a super stocking.\n\n### Monuments & World\n- Fixed Advent calendar reward exploit: rewards can no longer be reclaimed after a server restart.\n- Static BBQ at outpost now limited to a single player looting at a time.\n- Map now correctly displays deep sea islands and floating cities, including their names.\n- Raid window status is now shown on the map, helping plan attacks.\n\n### UI & Panels\n- Fixed oven loot panel crash (null reference) when joining a server.\n- Loot panel previews fixed: empty slots no longer show a wrench and previews display correctly.\n- Panel name tags no longer appear through walls or terrain.\n\n### UI & Bug Fixes\n- World screens now disappear correctly when their entity is destroyed, preventing lingering UI elements.\n- Hit markers, overlays, and fade previews now display correctly, restoring visual combat feedback.",
+    "summary": "### Map & World Updates\n- Deep sea islands and floating cities now appear correctly on the map with proper names.\n\n### Seasonal Content\n- Christmas stockings now stack up to six, enabling the upgrade to a super stocking.\n- Christmas dungeons no longer spawn on roads, fixing placement issues.\n- Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.\n\n### Boat Scientist NPCs\n- Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.\n- The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.\n- Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.\n- Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.\n\n### Melee Combat Rework\n- Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.\n- Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.\n- Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.\n- Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.\n\n### UI & Configuration\n- RF configuration dialog now defaults to the correct value instead of zero.\n- Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.\n\n### Gameplay & Balance\n- Battering ram doors no longer remain active physics bodies after their hinges break\n- Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes\n- Static BBQs at outposts are limited to a single looter, preventing multiple players from looting simultaneously\n- Added map overlay showing raid window status for players to see active raid windows.\n\n### UI & Quality of Life\n- Death screen long names and times no longer overlap, improving readability\n- Oven loot panel no longer crashes when joining\n- World screens are removed after their entity is killed, stopping lingering UI elements\n- Hit markers, overlays and fade previews now render correctly\n- Upkeep titles no longer run under their values, fixing text layout\n- Loot panel previews display actual items instead of empty slots\n- Empty loot slots no longer show a wrench icon erroneously\n- Panel name tags are no longer visible through walls and terrain",
     "new_items": [
       {
-        "text": "Fixed Xmas dungeons spawning on roads, improving dungeon placement reliability.",
+        "text": "Christmas stockings now stack up to six, enabling the upgrade to a super stocking.",
         "commit_ids": [
-          745920,
-          745907
+          745905,
+          745918
         ],
-        "section": "Seasonal Events"
+        "section": "Seasonal Content"
       },
       {
-        "text": "Increased small stocking stack size from 5 to 6, allowing upgrade to a super stocking.",
+        "text": "Christmas dungeons no longer spawn on roads, fixing placement issues.",
         "commit_ids": [
-          745918,
-          745905
+          745907,
+          745920
         ],
-        "section": "Seasonal Events"
+        "section": "Seasonal Content"
       },
       {
-        "text": "Fixed Advent calendar reward exploit: rewards can no longer be reclaimed after a server restart.",
+        "text": "Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.",
         "commit_ids": [
           745909
         ],
-        "section": "Monuments & World"
+        "section": "Seasonal Content"
       },
       {
-        "text": "Static BBQ at outpost now limited to a single player looting at a time.",
+        "text": "Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.",
         "commit_ids": [
-          745859
+          745968
         ],
-        "section": "Monuments & World"
+        "section": "Boat Scientist NPCs"
       },
       {
-        "text": "Fixed oven loot panel crash (null reference) when joining a server.",
+        "text": "The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.",
         "commit_ids": [
-          745871
+          745969
         ],
-        "section": "UI & Panels"
+        "section": "Boat Scientist NPCs"
       },
       {
-        "text": "Loot panel previews fixed: empty slots no longer show a wrench and previews display correctly.",
+        "text": "Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.",
         "commit_ids": [
-          745865,
-          745864
+          745970
         ],
-        "section": "UI & Panels"
+        "section": "Boat Scientist NPCs"
       },
       {
-        "text": "World screens now disappear correctly when their entity is destroyed, preventing lingering UI elements.",
+        "text": "Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.",
         "commit_ids": [
-          745870
+          745971
         ],
-        "section": "UI & Bug Fixes"
+        "section": "Boat Scientist NPCs"
       },
       {
-        "text": "Hit markers, overlays, and fade previews now display correctly, restoring visual combat feedback.",
+        "text": "Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.",
         "commit_ids": [
-          745868
+          746005
         ],
-        "section": "UI & Bug Fixes"
+        "section": "Melee Combat Rework"
+      },
+      {
+        "text": "Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.",
+        "commit_ids": [
+          746006
+        ],
+        "section": "Melee Combat Rework"
+      },
+      {
+        "text": "Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.",
+        "commit_ids": [
+          746007
+        ],
+        "section": "Melee Combat Rework"
+      },
+      {
+        "text": "Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.",
+        "commit_ids": [
+          746021
+        ],
+        "section": "Melee Combat Rework"
+      },
+      {
+        "text": "RF configuration dialog now defaults to the correct value instead of zero.",
+        "commit_ids": [
+          745979
+        ],
+        "section": "UI & Configuration"
+      },
+      {
+        "text": "Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.",
+        "commit_ids": [
+          745981
+        ],
+        "section": "UI & Configuration"
+      },
+      {
+        "text": "Battering ram doors no longer remain active physics bodies after their hinges break",
+        "commit_ids": [
+          745935
+        ],
+        "section": "Gameplay & Balance"
+      },
+      {
+        "text": "Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes",
+        "commit_ids": [
+          745934
+        ],
+        "section": "Gameplay & Balance"
+      },
+      {
+        "text": "Death screen long names and times no longer overlap, improving readability",
+        "commit_ids": [
+          745980
+        ],
+        "section": "UI & Quality of Life"
       }
     ],
-    "new_relevant_count": 11,
-    "new_summary": "- Fixed Xmas dungeons spawning on roads, improving dungeon placement reliability.\n- Increased small stocking stack size from 5 to 6, allowing upgrade to a super stocking.\n- Fixed Advent calendar reward exploit: rewards can no longer be reclaimed after a server restart.\n- Static BBQ at outpost now limited to a single player looting at a time.\n- Fixed oven loot panel crash (null reference) when joining a server.\n- Loot panel previews fixed: empty slots no longer show a wrench and previews display correctly.\n- World screens now disappear correctly when their entity is destroyed, preventing lingering UI elements.\n- Hit markers, overlays, and fade previews now display correctly, restoring visual combat feedback."
+    "new_relevant_count": 18,
+    "new_summary": "- Christmas stockings now stack up to six, enabling the upgrade to a super stocking.\n- Christmas dungeons no longer spawn on roads, fixing placement issues.\n- Advent calendar rewards cannot be reclaimed after a server restart, preventing duplication.\n- Boat scientists now have normal health values and the special damage reduction applies only to CH‑47 heavies, slightly reducing their survivability.\n- The delay before a new scientist takes the wheel after the driver is killed has been increased to six seconds, making driver kills more rewarding.\n- Scientists can no longer see or chase players more than 1 m below the surface and stop pursuing below 5 m depth.\n- Scientists no longer actively engage players high on structures; they only fire back if attacked, and attacking a mounted scientist no longer counts as attacking the boat.\n- Swings now only recover early when the blade makes contact with a player, NPC, animal, or shield.\n- Shield coverage has been narrowed and parries now require block time and a brief shield‑lower before executing.\n- Swing turn speed is limited to a smooth sweep toward the attacker’s aim instead of snapping instantly.\n- Head vs. body hit determination is now based on blade reach rather than collider height, improving hit accuracy.\n- RF configuration dialog now defaults to the correct value instead of zero.\n- Power plant fuse box slot count no longer wraps at six, ensuring correct slot handling.\n- Battering ram doors no longer remain active physics bodies after their hinges break\n- Water junkpiles stay in place instead of being displaced 1000 m down when covered by water visibility volumes\n- Death screen long names and times no longer overlap, improving readability"
   },
   "2026-12-08": {
     "commit_count": 144,
