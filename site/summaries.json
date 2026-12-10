@@ -1,29 +1,24 @@
 {
   "2026-12-10": {
-    "commit_count": 49,
-    "relevant_commit_count": 22,
-    "relevant_signature": "746282,746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428",
+    "commit_count": 62,
+    "relevant_commit_count": 25,
+    "relevant_signature": "746282,746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428,746449,746470,746493",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Tools & Weapons",
+        "title": "Vehicles & Tools",
         "items": [
           {
-            "text": "Grapple gun hook now reaches its maximum range, allowing longer zipline distances.",
+            "text": "Grapple gun hooks now reach maximum range for both whip and zipline attachments.",
             "commit_ids": [
               746428,
               746425,
               746424
             ]
-          }
-        ]
-      },
-      {
-        "title": "Vehicles",
-        "items": [
+          },
           {
-            "text": "Trains can now spawn with an AI driver that patrols a line, starts the engine, and can be killed, after which the train coasts to a stop.",
+            "text": "Added an AI train driver that patrols a line, seats a scientist, and operates trains automatically.",
             "commit_ids": [
               746410
             ]
@@ -34,31 +29,7 @@
         "title": "NPC & AI",
         "items": [
           {
-            "text": "Dog NPCs now use clicker training and treats, improving their behavior and interaction.",
-            "commit_ids": [
-              746389
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Animals",
-        "items": [
-          {
-            "text": "Various dog bugs fixed: head look smoothing, docking behavior near walls, client disconnects when a retriever dies, and ragdoll folding issues.",
-            "commit_ids": [
-              746388,
-              746387,
-              746384
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Combat",
-        "items": [
-          {
-            "text": "Crew hits no longer trigger ram‑chance rerolls; only direct hits on the boat affect ram chance.",
+            "text": "Fixed scientist boat combat: only hits on the boat itself can trigger a ram‑chance reroll; crew hits no longer affect it.",
             "commit_ids": [
               746282
             ]
@@ -66,12 +37,22 @@
         ]
       },
       {
-        "title": "Gameplay & Items",
+        "title": "Pets & Animals",
         "items": [
           {
-            "text": "Sculptable rocks are now sculpted and set to default via item actions, and the custom inventory panel for them has been removed.",
+            "text": "Dogs now have drinking and eating animations and a new clicker‑training system with treats.",
             "commit_ids": [
-              746290
+              746470,
+              746389
+            ]
+          },
+          {
+            "text": "Multiple dog bugs fixed: head‑look glitch, docking behavior near walls, client disconnects when killing retrievers, ragdoll folding, and removal of neglect behavior.",
+            "commit_ids": [
+              746388,
+              746387,
+              746385,
+              746384
             ]
           }
         ]
@@ -80,10 +61,26 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Sculptable rocks can now be placed without server grid‑asset checks, removing previous placement restrictions.",
+            "text": "Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.",
             "commit_ids": [
-              746291,
-              746292
+              746449
+            ]
+          },
+          {
+            "text": "Sculptable rocks can now be sculpted and set as default directly via item actions, and the custom inventory panel for this feature has been removed.",
+            "commit_ids": [
+              746290
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Building",
+        "items": [
+          {
+            "text": "Server no longer validates the grid asset for sculptable rocks, enabling placement without that asset.",
+            "commit_ids": [
+              746291
             ]
           }
         ]
@@ -92,43 +89,26 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Tools & Weapons\n- Grapple gun hook now reaches its maximum range, allowing longer zipline distances.\n\n### Vehicles\n- Trains can now spawn with an AI driver that patrols a line, starts the engine, and can be killed, after which the train coasts to a stop.\n\n### NPC & AI\n- Dog NPCs now use clicker training and treats, improving their behavior and interaction.\n\n### Animals\n- Various dog bugs fixed: head look smoothing, docking behavior near walls, client disconnects when a retriever dies, and ragdoll folding issues.\n\n### Combat\n- Crew hits no longer trigger ram‑chance rerolls; only direct hits on the boat affect ram chance.\n\n### Gameplay & Items\n- Sculptable rocks are now sculpted and set to default via item actions, and the custom inventory panel for them has been removed.\n\n### Gameplay & Balance\n- Sculptable rocks can now be placed without server grid‑asset checks, removing previous placement restrictions.",
+    "summary": "### Vehicles & Tools\n- Grapple gun hooks now reach maximum range for both whip and zipline attachments.\n- Added an AI train driver that patrols a line, seats a scientist, and operates trains automatically.\n\n### NPC & AI\n- Fixed scientist boat combat: only hits on the boat itself can trigger a ram‑chance reroll; crew hits no longer affect it.\n\n### Pets & Animals\n- Dogs now have drinking and eating animations and a new clicker‑training system with treats.\n- Multiple dog bugs fixed: head‑look glitch, docking behavior near walls, client disconnects when killing retrievers, ragdoll folding, and removal of neglect behavior.\n\n### Gameplay & Balance\n- Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.\n- Sculptable rocks can now be sculpted and set as default directly via item actions, and the custom inventory panel for this feature has been removed.\n\n### Gameplay & Building\n- Server no longer validates the grid asset for sculptable rocks, enabling placement without that asset.",
     "new_items": [
       {
-        "text": "Grapple gun hook now reaches its maximum range, allowing longer zipline distances.",
+        "text": "Dogs now have drinking and eating animations and a new clicker‑training system with treats.",
         "commit_ids": [
-          746428,
-          746425,
-          746424
-        ],
-        "section": "Tools & Weapons"
-      },
-      {
-        "text": "Trains can now spawn with an AI driver that patrols a line, starts the engine, and can be killed, after which the train coasts to a stop.",
-        "commit_ids": [
-          746410
-        ],
-        "section": "Vehicles"
-      },
-      {
-        "text": "Dog NPCs now use clicker training and treats, improving their behavior and interaction.",
-        "commit_ids": [
+          746470,
           746389
         ],
-        "section": "NPC & AI"
+        "section": "Pets & Animals"
       },
       {
-        "text": "Various dog bugs fixed: head look smoothing, docking behavior near walls, client disconnects when a retriever dies, and ragdoll folding issues.",
+        "text": "Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.",
         "commit_ids": [
-          746388,
-          746387,
-          746384
+          746449
         ],
-        "section": "Animals"
+        "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 8,
-    "new_summary": "- Grapple gun hook now reaches its maximum range, allowing longer zipline distances.\n- Trains can now spawn with an AI driver that patrols a line, starts the engine, and can be killed, after which the train coasts to a stop.\n- Dog NPCs now use clicker training and treats, improving their behavior and interaction.\n- Various dog bugs fixed: head look smoothing, docking behavior near walls, client disconnects when a retriever dies, and ragdoll folding issues."
+    "new_relevant_count": 3,
+    "new_summary": "- Dogs now have drinking and eating animations and a new clicker‑training system with treats.\n- Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects."
   },
   "2026-12-09": {
     "commit_count": 184,
