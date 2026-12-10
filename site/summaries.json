@@ -1,35 +1,16 @@
 {
   "2026-12-10": {
-    "commit_count": 62,
-    "relevant_commit_count": 25,
-    "relevant_signature": "746282,746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428,746449,746470,746493",
+    "commit_count": 78,
+    "relevant_commit_count": 34,
+    "relevant_signature": "746282,746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428,746449,746470,746493,746537,746538,746539,746540,746541,746542,746543,746544,746545",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Vehicles & Tools",
+        "title": "Boats & Ramming",
         "items": [
           {
-            "text": "Grapple gun hooks now reach maximum range for both whip and zipline attachments.",
-            "commit_ids": [
-              746428,
-              746425,
-              746424
-            ]
-          },
-          {
-            "text": "Added an AI train driver that patrols a line, seats a scientist, and operates trains automatically.",
-            "commit_ids": [
-              746410
-            ]
-          }
-        ]
-      },
-      {
-        "title": "NPC & AI",
-        "items": [
-          {
-            "text": "Fixed scientist boat combat: only hits on the boat itself can trigger a ram‑chance reroll; crew hits no longer affect it.",
+            "text": "Ram chance now only depends on hits to the boat itself, preventing crew hits from resetting the roll.",
             "commit_ids": [
               746282
             ]
@@ -37,50 +18,76 @@
         ]
       },
       {
-        "title": "Pets & Animals",
+        "title": "Animals & Pets",
         "items": [
           {
-            "text": "Dogs now have drinking and eating animations and a new clicker‑training system with treats.",
+            "text": "Retriever kills no longer cause client disconnects.",
             "commit_ids": [
-              746470,
-              746389
+              746384
             ]
           },
           {
-            "text": "Multiple dog bugs fixed: head‑look glitch, docking behavior near walls, client disconnects when killing retrievers, ragdoll folding, and removal of neglect behavior.",
+            "text": "Animals no longer get stuck or abort when docking near points or walls.",
             "commit_ids": [
-              746388,
-              746387,
-              746385,
-              746384
+              746387
+            ]
+          },
+          {
+            "text": "Dog training switched to a clicker system; clicker and treat items added for training.",
+            "commit_ids": [
+              746389
             ]
           }
         ]
       },
       {
-        "title": "Gameplay & Balance",
+        "title": "Trains",
         "items": [
           {
-            "text": "Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.",
+            "text": "New train driver NPC follows a patrol route, starts engines, and reacts to collisions.",
+            "commit_ids": [
+              746410
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Zipline",
+        "items": [
+          {
+            "text": "Zipline hook now tethers at its maximum range and can be whipped or dropped when fully extended.",
+            "commit_ids": [
+              746425,
+              746428
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & UI",
+        "items": [
+          {
+            "text": "Crosshair panels now display correctly in custom builds, fixing aiming UI issues.",
+            "commit_ids": [
+              746540
+            ]
+          },
+          {
+            "text": "Player and horse modifiers are now pooled and source counts corrected, ensuring modifier effects apply consistently.",
             "commit_ids": [
               746449
             ]
           },
           {
-            "text": "Sculptable rocks can now be sculpted and set as default directly via item actions, and the custom inventory panel for this feature has been removed.",
+            "text": "Sculptable rocks can be sculpted via item actions and the custom inventory panel has been removed, streamlining rock interaction.",
             "commit_ids": [
               746290
             ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Building",
-        "items": [
+          },
           {
-            "text": "Server no longer validates the grid asset for sculptable rocks, enabling placement without that asset.",
+            "text": "Third‑person spray can deployment issues resolved, restoring proper use in third‑person view.",
             "commit_ids": [
-              746291
+              746380
             ]
           }
         ]
@@ -89,26 +96,18 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Vehicles & Tools\n- Grapple gun hooks now reach maximum range for both whip and zipline attachments.\n- Added an AI train driver that patrols a line, seats a scientist, and operates trains automatically.\n\n### NPC & AI\n- Fixed scientist boat combat: only hits on the boat itself can trigger a ram‑chance reroll; crew hits no longer affect it.\n\n### Pets & Animals\n- Dogs now have drinking and eating animations and a new clicker‑training system with treats.\n- Multiple dog bugs fixed: head‑look glitch, docking behavior near walls, client disconnects when killing retrievers, ragdoll folding, and removal of neglect behavior.\n\n### Gameplay & Balance\n- Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.\n- Sculptable rocks can now be sculpted and set as default directly via item actions, and the custom inventory panel for this feature has been removed.\n\n### Gameplay & Building\n- Server no longer validates the grid asset for sculptable rocks, enabling placement without that asset.",
+    "summary": "### Boats & Ramming\n- Ram chance now only depends on hits to the boat itself, preventing crew hits from resetting the roll.\n\n### Animals & Pets\n- Retriever kills no longer cause client disconnects.\n- Animals no longer get stuck or abort when docking near points or walls.\n- Dog training switched to a clicker system; clicker and treat items added for training.\n\n### Trains\n- New train driver NPC follows a patrol route, starts engines, and reacts to collisions.\n\n### Zipline\n- Zipline hook now tethers at its maximum range and can be whipped or dropped when fully extended.\n\n### Gameplay & UI\n- Crosshair panels now display correctly in custom builds, fixing aiming UI issues.\n- Player and horse modifiers are now pooled and source counts corrected, ensuring modifier effects apply consistently.\n- Sculptable rocks can be sculpted via item actions and the custom inventory panel has been removed, streamlining rock interaction.\n- Third‑person spray can deployment issues resolved, restoring proper use in third‑person view.",
     "new_items": [
       {
-        "text": "Dogs now have drinking and eating animations and a new clicker‑training system with treats.",
+        "text": "Crosshair panels now display correctly in custom builds, fixing aiming UI issues.",
         "commit_ids": [
-          746470,
-          746389
+          746540
         ],
-        "section": "Pets & Animals"
-      },
-      {
-        "text": "Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects.",
-        "commit_ids": [
-          746449
-        ],
-        "section": "Gameplay & Balance"
+        "section": "Gameplay & UI"
       }
     ],
-    "new_relevant_count": 3,
-    "new_summary": "- Dogs now have drinking and eating animations and a new clicker‑training system with treats.\n- Player and horse modifiers are now pooled, correcting modifier source counts for more consistent effects."
+    "new_relevant_count": 1,
+    "new_summary": "- Crosshair panels now display correctly in custom builds, fixing aiming UI issues."
   },
   "2026-12-09": {
     "commit_count": 184,
