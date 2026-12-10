@@ -6,61 +6,69 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 18:18:23 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 20:18:38 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 09</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;161 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;182 development commits&lt;/strong&gt;&lt;/p&gt;
 
 
-&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
+&lt;h3&gt;World &amp;amp; Map&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745766,745767,745805,745765"&gt;Added deep sea islands and floating cities with proper labels; fixed them not appearing on the map when on the main island; raid window status now displayed on the map UI.&lt;/li&gt;
+&lt;li data-rust-commits="745766,745767,745805"&gt;Added deep sea islands and floating cities with names; they now appear correctly on the main island.&lt;/li&gt;
+&lt;li data-rust-commits="745765"&gt;Raid window status is now displayed on the map UI.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Loot &amp;amp; Inventory&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745859"&gt;Fixed static BBQ at outposts to be lootable by only one player at a time, closing an exploit.&lt;/li&gt;
-&lt;li data-rust-commits="745871"&gt;Resolved a null‑reference crash in the oven loot panel when players join the server.&lt;/li&gt;
-&lt;li data-rust-commits="745905"&gt;Increased the small Christmas stocking stack size from 5 to 6, allowing it to be upgraded into a super stocking.&lt;/li&gt;
-&lt;li data-rust-commits="745909"&gt;Prevented Advent Calendar rewards from being reclaimed after a server restart, fixing an exploit.&lt;/li&gt;
+&lt;li data-rust-commits="745859"&gt;Prevented multiple players from looting the same static BBQ at outposts.&lt;/li&gt;
+&lt;li data-rust-commits="745871"&gt;Fixed oven loot panel crash when joining a server.&lt;/li&gt;
+&lt;li data-rust-commits="745864,745865,745866,745868,745870"&gt;Resolved several loot panel UI issues, including empty slots showing a wrench, preview slots, long upkeep titles, hit marker overlays, and lingering world screens after entity death.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Christmas Event&lt;/h3&gt;
+&lt;h3&gt;Events&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745907"&gt;Fixed Christmas dungeons spawning on roads so they now appear in proper locations.&lt;/li&gt;
-&lt;li data-rust-commits="745908"&gt;Disabled rain visual effects inside dungeons to improve visibility.&lt;/li&gt;
-&lt;li data-rust-commits="745925"&gt;Corrected loot box destruction to stop spawning unintended metal crate debris.&lt;/li&gt;
+&lt;li data-rust-commits="745905"&gt;Small stocking stack size increased to 6, enabling upgrades to a super stocking.&lt;/li&gt;
+&lt;li data-rust-commits="745907,745908"&gt;Fixed Christmas dungeons spawning on roads and prevented rain effects inside dungeons.&lt;/li&gt;
+&lt;li data-rust-commits="745909"&gt;Patched exploit that allowed reclamation of advent calendar rewards after server restarts.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Structures&lt;/h3&gt;
+&lt;h3&gt;NPC &amp;amp; AI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745934"&gt;Fixed water junkpiles positioning error when covered by a water visibility volume.&lt;/li&gt;
-&lt;li data-rust-commits="745935"&gt;Fixed battering ram doors remaining as live physics bodies after hinges break, preventing lingering physics glitches.&lt;/li&gt;
-&lt;li data-rust-commits="746095"&gt;Fixed a null‑reference error that could lock the car lift after a crash on the code‑lock screen.&lt;/li&gt;
+&lt;li data-rust-commits="745968"&gt;Boat scientists now have normal health and reduced damage reduction, limited to CH‑47 heavies.&lt;/li&gt;
+&lt;li data-rust-commits="745969"&gt;Driver takeover delay after death increased from 3 s to 6 s.&lt;/li&gt;
+&lt;li data-rust-commits="745970"&gt;Boat scientists no longer detect players deeper than 1 m underwater and stop chasing below 5 m depth.&lt;/li&gt;
+&lt;li data-rust-commits="745971"&gt;Boat scientists no longer engage players high on structures; they only fire back if attacked, and mounted scientist attacks no longer count as boat attacks.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;NPC &amp;amp; AI &amp;amp; Combat&lt;/h3&gt;
+&lt;h3&gt;Combat&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745968,745969,745970,745971"&gt;Adjusted boat scientist AI: restored normal health, increased driver‑kill delay, limited underwater targeting depth and prevented engagement of players high on structures unless attacked.&lt;/li&gt;
-&lt;li data-rust-commits="746005,746006,746007,746021"&gt;Reworked melee combat moveset: swing recovery now only on hit, shield coverage narrowed, parries require brief shield lower time, swing turn speed limited to sweep, and hit detection based on blade reach.&lt;/li&gt;
+&lt;li data-rust-commits="746005"&gt;Melee swings now only recover early when the blade contacts a target (player, NPC, animal, or shield).&lt;/li&gt;
+&lt;li data-rust-commits="746006"&gt;Raised shield coverage narrowed; parries now require a brief shield‑lower using block time.&lt;/li&gt;
+&lt;li data-rust-commits="746007"&gt;Swing turn speed limited to sweep toward aim rather than instant snap.&lt;/li&gt;
+&lt;li data-rust-commits="746021"&gt;Head vs. body hit determination now based on blade reach instead of collider height.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745981"&gt;Power plant fuse box slots no longer wrap at six, ensuring proper slot selection.&lt;/li&gt;
-&lt;li data-rust-commits="745979"&gt;Radio frequency config dialog now defaults to the previously selected value instead of 0, preventing accidental misconfiguration.&lt;/li&gt;
-&lt;li data-rust-commits="745920"&gt;Christmas dungeons will no longer spawn on roads, reducing unexpected encounters and preserving road navigation.&lt;/li&gt;
-&lt;li data-rust-commits="745918"&gt;Small stocking stack size increased from 5 to 6, allowing upgrades into a super stocking.&lt;/li&gt;
+&lt;li data-rust-commits="745918"&gt;Increased small stocking stacking size from 5 to 6, allowing upgrade to a super stocking.&lt;/li&gt;
+&lt;li data-rust-commits="746095"&gt;Fixed car lift crash after a code lock screen crash, preventing server errors.&lt;/li&gt;
+&lt;li data-rust-commits="745935"&gt;Battering ram doors now properly remove their physics body after the hinge breaks.&lt;/li&gt;
+&lt;li data-rust-commits="745934"&gt;Water junkpiles no longer drop 1000 m underground when covered by a water visibility volume.&lt;/li&gt;
+&lt;li data-rust-commits="745920"&gt;Xmas dungeons no longer spawn on roads, reducing unwanted encounters.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; Visual Fixes&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="745980"&gt;Death screen text no longer overlaps, making names and times readable.&lt;/li&gt;
-&lt;li data-rust-commits="745976"&gt;Drone marketplace terminal now uses panel UI, improving layout and interaction.&lt;/li&gt;
-&lt;li data-rust-commits="745917,745878"&gt;Snow machine loop sound fixed, restoring proper audio during the Christmas event.&lt;/li&gt;
-&lt;li data-rust-commits="745870"&gt;World screens are removed when their entity dies, preventing lingering UI elements.&lt;/li&gt;
-&lt;li data-rust-commits="745866"&gt;Upkeep panel titles no longer run under their values, clarifying cost information.&lt;/li&gt;
-&lt;li data-rust-commits="745865,745864"&gt;Loot panel previews now show actual items and no longer display a wrench on empty slots.&lt;/li&gt;
-&lt;li data-rust-commits="745770"&gt;Name tags on panels no longer appear through walls or terrain, improving visibility accuracy.&lt;/li&gt;
+&lt;li data-rust-commits="746183,746178"&gt;Shipping container blocks no longer flash white or random colors during upgrade animations.&lt;/li&gt;
+&lt;li data-rust-commits="745981"&gt;Power plant fuse box slots stop wrapping at six, fixing slot selection.&lt;/li&gt;
+&lt;li data-rust-commits="745980"&gt;Death screen long names and times no longer overlap, improving readability.&lt;/li&gt;
+&lt;li data-rust-commits="745979"&gt;Radio frequency config dialog now defaults to the correct value.&lt;/li&gt;
+&lt;li data-rust-commits="745976"&gt;Drone marketplace terminal now uses panel UI for clearer interaction.&lt;/li&gt;
+&lt;li data-rust-commits="745939"&gt;Xmas loot boxes no longer spawn military crate debris when destroyed.&lt;/li&gt;
+&lt;li data-rust-commits="745770"&gt;Panel name tags no longer show through walls or terrain.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Visual Effects&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="746144"&gt;Underground explosions now render correctly instead of appearing fully nuclear.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-09</guid>
-      <pubDate>Wed, 09 Dec 2026 18:18:23 -0500</pubDate>
+      <pubDate>Wed, 09 Dec 2026 20:18:38 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 08</title>
