@@ -6,49 +6,53 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Fri, 11 Dec 2026 12:17:26 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:17:51 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 11</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;69 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;79 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746871,746856,746855"&gt;Safezone turret behavior adjusted in hardcore: floating city turrets and mission providers removed, and turrets no longer fire at hostile players when safezones are off.&lt;/li&gt;
-&lt;li data-rust-commits="746867"&gt;Item info for candy vision and untie crates now appears correctly in panels.&lt;/li&gt;
-&lt;li data-rust-commits="746862"&gt;Hurt flash setting now functions, providing visual feedback when damaged.&lt;/li&gt;
-&lt;li data-rust-commits="746920"&gt;Crosshair settings moved out of the uGUI crosshair, allowing independent configuration.&lt;/li&gt;
-&lt;li data-rust-commits="746917"&gt;Crosshair visual now matches the uGUI crosshair when a gun is equipped.&lt;/li&gt;
-&lt;li data-rust-commits="746918"&gt;Crosshair behavior corrected, improving aiming accuracy.&lt;/li&gt;
+&lt;li data-rust-commits="746917,746918"&gt;Adjusted crosshair brightness and applied additional visibility fixes so the crosshair matches the uGUI version when a gun is equipped.&lt;/li&gt;
+&lt;li data-rust-commits="746932"&gt;Tattoo files that fail to read from cache are re‑downloaded, fixing missing tattoos.&lt;/li&gt;
+&lt;li data-rust-commits="746933"&gt;Fast mouse strokes no longer cause FPS drops; UI raycast is cached per frame, improving drawing performance.&lt;/li&gt;
+&lt;li data-rust-commits="746934"&gt;Brush now defaults to the first colour swatch when no saved colour exists, preventing invisible white strokes.&lt;/li&gt;
+&lt;li data-rust-commits="746935"&gt;Editor no longer forces default underwear on the model being tattooed, preserving player clothing.&lt;/li&gt;
+&lt;li data-rust-commits="746936"&gt;Restore brush now correctly restores the tattoo as it was painted, not the last saved version.&lt;/li&gt;
+&lt;li data-rust-commits="746937"&gt;Head tattoos now appear on small hunting trophies, loaded from the player’s head data on the server.&lt;/li&gt;
+&lt;li data-rust-commits="746938"&gt;Wanted poster photos now include the selected player’s head tattoo, baked into the image at capture time.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;h3&gt;Turrets &amp;amp; Hardcore&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; HUD&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746871,746856,746855"&gt;Safezone turret behavior adjusted in hardcore: floating city turrets and mission providers removed, and turrets no longer fire at hostile players when safezones are off.&lt;/li&gt;
+&lt;li data-rust-commits="746697"&gt;Fixed crash when opening the F1 items tab caused by a null reference error.&lt;/li&gt;
+&lt;li data-rust-commits="746758"&gt;Fixed null reference errors that occurred when the uGUI game UI was missing, preventing potential crashes.&lt;/li&gt;
+&lt;li data-rust-commits="746862"&gt;Restored hurt flash visual damage feedback.&lt;/li&gt;
+&lt;li data-rust-commits="746867"&gt;Fixed missing item information for candy vision and untie crates in the panels UI.&lt;/li&gt;
+&lt;li data-rust-commits="746917,746918"&gt;Adjusted crosshair brightness and applied additional visibility fixes so the crosshair matches the uGUI version when a gun is equipped.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI Panels&lt;/h3&gt;
+&lt;h3&gt;Hardcore &amp;amp; Safezone Turrets&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746867"&gt;Item info for candy vision and untie crates now appears correctly in panels.&lt;/li&gt;
-&lt;li data-rust-commits="746862"&gt;Hurt flash setting now functions, providing visual feedback when damaged.&lt;/li&gt;
-&lt;li data-rust-commits="746756"&gt;Inventory, backpack and preview panels work without the uGUI system, fixing crashes and UI errors.&lt;/li&gt;
-&lt;li data-rust-commits="746757"&gt;Interaction dot no longer conflicts with the uGUI crosshair.&lt;/li&gt;
-&lt;li data-rust-commits="746755"&gt;Map panel no longer depends on the uGUI map, preventing errors.&lt;/li&gt;
-&lt;li data-rust-commits="746697"&gt;Fixed a crash when opening the F1 items tab for the first time.&lt;/li&gt;
+&lt;li data-rust-commits="746855,746856,746871"&gt;In hardcore mode, safezone turrets no longer fire at hostile players when safezones are disabled, and floating city turrets and mission providers have been removed.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Crosshair&lt;/h3&gt;
+&lt;h3&gt;Tattoo Editor Improvements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746920"&gt;Crosshair settings moved out of the uGUI crosshair, allowing independent configuration.&lt;/li&gt;
-&lt;li data-rust-commits="746917"&gt;Crosshair visual now matches the uGUI crosshair when a gun is equipped.&lt;/li&gt;
+&lt;li data-rust-commits="746932"&gt;Tattoo files that fail to read from cache are re‑downloaded, fixing missing tattoos.&lt;/li&gt;
+&lt;li data-rust-commits="746933"&gt;Fast mouse strokes no longer cause FPS drops; UI raycast is cached per frame, improving drawing performance.&lt;/li&gt;
+&lt;li data-rust-commits="746934"&gt;Brush now defaults to the first colour swatch when no saved colour exists, preventing invisible white strokes.&lt;/li&gt;
+&lt;li data-rust-commits="746935"&gt;Editor no longer forces default underwear on the model being tattooed, preserving player clothing.&lt;/li&gt;
+&lt;li data-rust-commits="746936"&gt;Restore brush now correctly restores the tattoo as it was painted, not the last saved version.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;Tattoo Visibility on In‑Game Objects&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="746918"&gt;Crosshair behavior corrected, improving aiming accuracy.&lt;/li&gt;
-&lt;li data-rust-commits="746758"&gt;Resolved crashes caused by missing UI elements, enhancing stability when the UI is hidden.&lt;/li&gt;
+&lt;li data-rust-commits="746937"&gt;Head tattoos now appear on small hunting trophies, loaded from the player’s head data on the server.&lt;/li&gt;
+&lt;li data-rust-commits="746938"&gt;Wanted poster photos now include the selected player’s head tattoo, baked into the image at capture time.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-11</guid>
-      <pubDate>Fri, 11 Dec 2026 12:17:26 -0500</pubDate>
+      <pubDate>Fri, 11 Dec 2026 14:17:51 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 10</title>
