@@ -1,4 +1,19 @@
 {
+  "2026-12-12": {
+    "commit_count": 1,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v9-audit-fixes",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-11": {
     "commit_count": 84,
     "relevant_commit_count": 33,
@@ -224,191 +239,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Transport & Vehicles\n- Fixed bug where only hits on the boat affect ram chance, preventing unintended rerolls.\n- Adjusted zipline mechanics so the hook tethers at maximum range and can be whipped or dropped at that distance.\n- Added an AI train driver that patrols a line, starts engines, and handles stopping and turning automatically.\n\n### Animals\n- Fixed a crash that occurred when killing a retriever, preventing client disconnects.\n- Resolved animals getting stuck or aborting when docking near points or walls.\n- Replaced the dog skill system with clicker training, adding a clicker item and treats for training dogs.\n\n### User Interface\n- Improved crosshair UI: panels now work in custom builds, preview matches in‑game UI, and settings panels have better alignment and interaction.\n\n### Weapons\n- Dropped weapons now display their attached mods, letting players see attachments before looting.\n\n### Gameplay & Balance\n- Modifier pooling and corrected source counts improve consistency of player and horse buffs.\n- Sculptable rocks now use item actions for sculpting and default placement, removing the custom inventory panel.\n- Fixed spray can functionality in third-person view.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-09": {
-    "commit_count": 180,
-    "relevant_commit_count": 63,
-    "relevant_signature": "745765,745766,745767,745770,745805,745806,745835,745859,745864,745865,745866,745868,745870,745871,745878,745905,745907,745908,745909,745917,745918,745920,745925,745934,745935,745936,745939,745941,745968,745969,745970,745971,745974,745975,745976,745979,745980,745981,746005,746006,746007,746021,746031,746095,746097,746144,746178,746179,746180,746183,746196,746201,746202,746206,746207,746210,746212,746213,746215,746216,746217,746245,746246",
-    "prompt_version": "structured-read-state-v9-audit-fixes",
-    "chunk_cache": {},
-    "sections": [
-      {
-        "title": "Map & Exploration",
-        "items": [
-          {
-            "text": "Added deep sea islands and floating cities to the map, now visible from the main island.",
-            "commit_ids": [
-              745766,
-              745805
-            ]
-          },
-          {
-            "text": "Map UI now shows raid window status.",
-            "commit_ids": [
-              745765
-            ]
-          },
-          {
-            "text": "Map label colors correctly update when entering or exiting dungeons.",
-            "commit_ids": [
-              746245
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Combat & AI",
-        "items": [
-          {
-            "text": "Boat scientist health and damage reduction adjusted; driver takeover delay increased to 6 seconds; they only target players near the surface and retaliate only when attacked.",
-            "commit_ids": [
-              745968,
-              745969,
-              745970,
-              745971
-            ]
-          },
-          {
-            "text": "Melee combat reworked: swing recovery only on hit, reduced shield coverage, shield drop required for parries, limited swing turn speed for smoother aiming, and headshot detection now based on blade reach.",
-            "commit_ids": [
-              746005,
-              746006,
-              746007,
-              746021
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Events & Rewards",
-        "items": [
-          {
-            "text": "Christmas 2026: Small stocking stack size increased to 6, enabling upgrade to a super stocking.",
-            "commit_ids": [
-              745905
-            ]
-          },
-          {
-            "text": "Fixed exploit where server restarts let players reclaim Advent Calendar rewards.",
-            "commit_ids": [
-              745909
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Loot & Interaction",
-        "items": [
-          {
-            "text": "BBQ at outposts now limited to one player looting at a time.",
-            "commit_ids": [
-              745859
-            ]
-          },
-          {
-            "text": "Fixed crash when opening oven loot panels after joining a server.",
-            "commit_ids": [
-              745871
-            ]
-          },
-          {
-            "text": "Fixed car lift crash after a vehicle collision on the code-lock screen, restoring lift functionality.",
-            "commit_ids": [
-              746095
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Power plant fuse box slots no longer wrap at 6, ensuring correct slot selection.",
-            "commit_ids": [
-              745981
-            ]
-          },
-          {
-            "text": "Battering ram doors now properly detach and stop being live physics bodies after their hinge breaks, preventing unintended movement.",
-            "commit_ids": [
-              745935
-            ]
-          },
-          {
-            "text": "Water junkpiles remain at correct positions instead of being displaced 1000 m down when covered by water visibility volumes.",
-            "commit_ids": [
-              745934
-            ]
-          },
-          {
-            "text": "Xmas dungeons will no longer spawn on roads, reducing unwanted obstruction.",
-            "commit_ids": [
-              745920
-            ]
-          },
-          {
-            "text": "Small Christmas stocking stack size increased from 5 to 6, allowing upgrade to a super stocking.",
-            "commit_ids": [
-              745918
-            ]
-          },
-          {
-            "text": "Palm tree markers and scaling now work correctly in deep sea, persisting across server saves/loads.",
-            "commit_ids": [
-              746212
-            ]
-          },
-          {
-            "text": "Rain effects are disabled while inside dungeons, improving visibility.",
-            "commit_ids": [
-              745908
-            ]
-          },
-          {
-            "text": "Xmas dungeons no longer spawn on roads, preventing unexpected placement.",
-            "commit_ids": [
-              745907
-            ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Quality of Life",
-        "items": [
-          {
-            "text": "World screens are removed when their entity is killed, cleaning up the UI.",
-            "commit_ids": [
-              745870
-            ]
-          },
-          {
-            "text": "Hit markers, overlays, and fade previews now display correctly, restoring combat feedback.",
-            "commit_ids": [
-              745868
-            ]
-          },
-          {
-            "text": "Loot panel previews now show actual items instead of empty slots.",
-            "commit_ids": [
-              745865
-            ]
-          },
-          {
-            "text": "Empty loot slots no longer display a wrench icon, fixing misleading UI.",
-            "commit_ids": [
-              745864
-            ]
-          }
-        ]
-      }
-    ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "### Map & Exploration\n- Added deep sea islands and floating cities to the map, now visible from the main island.\n- Map UI now shows raid window status.\n- Map label colors correctly update when entering or exiting dungeons.\n\n### Combat & AI\n- Boat scientist health and damage reduction adjusted; driver takeover delay increased to 6 seconds; they only target players near the surface and retaliate only when attacked.\n- Melee combat reworked: swing recovery only on hit, reduced shield coverage, shield drop required for parries, limited swing turn speed for smoother aiming, and headshot detection now based on blade reach.\n\n### Events & Rewards\n- Christmas 2026: Small stocking stack size increased to 6, enabling upgrade to a super stocking.\n- Fixed exploit where server restarts let players reclaim Advent Calendar rewards.\n\n### Loot & Interaction\n- BBQ at outposts now limited to one player looting at a time.\n- Fixed crash when opening oven loot panels after joining a server.\n- Fixed car lift crash after a vehicle collision on the code-lock screen, restoring lift functionality.\n\n### Gameplay & Balance\n- Power plant fuse box slots no longer wrap at 6, ensuring correct slot selection.\n- Battering ram doors now properly detach and stop being live physics bodies after their hinge breaks, preventing unintended movement.\n- Water junkpiles remain at correct positions instead of being displaced 1000 m down when covered by water visibility volumes.\n- Xmas dungeons will no longer spawn on roads, reducing unwanted obstruction.\n- Small Christmas stocking stack size increased from 5 to 6, allowing upgrade to a super stocking.\n- Palm tree markers and scaling now work correctly in deep sea, persisting across server saves/loads.\n- Rain effects are disabled while inside dungeons, improving visibility.\n- Xmas dungeons no longer spawn on roads, preventing unexpected placement.\n\n### UI & Quality of Life\n- World screens are removed when their entity is killed, cleaning up the UI.\n- Hit markers, overlays, and fade previews now display correctly, restoring combat feedback.\n- Loot panel previews now show actual items instead of empty slots.\n- Empty loot slots no longer display a wrench icon, fixing misleading UI.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
