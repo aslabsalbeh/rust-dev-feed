@@ -173,53 +173,35 @@
     "new_summary": ""
   },
   "2026-12-10": {
-    "commit_count": 89,
-    "relevant_commit_count": 35,
-    "relevant_signature": "746282,746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428,746449,746470,746493,746537,746538,746539,746540,746541,746542,746543,746544,746545,746609",
+    "commit_count": 87,
+    "relevant_commit_count": 34,
+    "relevant_signature": "746290,746291,746292,746333,746355,746356,746357,746358,746361,746380,746384,746385,746387,746388,746389,746410,746421,746424,746425,746427,746428,746449,746470,746493,746537,746538,746539,746540,746541,746542,746543,746544,746545,746609",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Transport & Vehicles",
+        "title": "Animals & AI",
         "items": [
           {
-            "text": "Fixed bug where only hits on the boat affect ram chance, preventing unintended rerolls.",
-            "commit_ids": [
-              746282
-            ]
-          },
-          {
-            "text": "Adjusted zipline mechanics so the hook tethers at maximum range and can be whipped or dropped at that distance.",
-            "commit_ids": [
-              746425,
-              746428
-            ]
-          },
-          {
-            "text": "Added an AI train driver that patrols a line, starts engines, and handles stopping and turning automatically.",
-            "commit_ids": [
-              746410
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Animals",
-        "items": [
-          {
-            "text": "Fixed a crash that occurred when killing a retriever, preventing client disconnects.",
+            "text": "Fixed server disconnects caused by killing a retriever.",
             "commit_ids": [
               746384
             ]
           },
           {
-            "text": "Resolved animals getting stuck or aborting when docking near points or walls.",
+            "text": "Removed dog neglect mechanic.",
+            "commit_ids": [
+              746385
+            ]
+          },
+          {
+            "text": "Fixed animals getting stuck or aborting when docking near points or walls.",
             "commit_ids": [
               746387
             ]
           },
           {
-            "text": "Replaced the dog skill system with clicker training, adding a clicker item and treats for training dogs.",
+            "text": "Replaced dog skills with clicker training; added clicker item and treats for training.",
             "commit_ids": [
               746389
             ]
@@ -227,27 +209,47 @@
         ]
       },
       {
-        "title": "User Interface",
+        "title": "Transportation",
         "items": [
           {
-            "text": "Improved crosshair UI: panels now work in custom builds, preview matches in‑game UI, and settings panels have better alignment and interaction.",
+            "text": "Added AI train driver that patrols a line, starts engines, and handles collisions, allowing trains to operate without player control.",
             "commit_ids": [
-              746540,
-              746541,
-              746543,
-              746544,
-              746545
+              746410
             ]
           }
         ]
       },
       {
-        "title": "Weapons",
+        "title": "Zipline",
         "items": [
           {
-            "text": "Dropped weapons now display their attached mods, letting players see attachments before looting.",
+            "text": "Adjusted zipline max range handling: tether hook now respects max range and can be whipped or dropped at max distance.",
+            "commit_ids": [
+              746424,
+              746425,
+              746428
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Looting",
+        "items": [
+          {
+            "text": "Dropped weapons now display attached mods, clarifying attachments on the ground.",
             "commit_ids": [
               746609
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tools & Building",
+        "items": [
+          {
+            "text": "Default sculpt and set actions moved to item actions; custom inventory panel removed.",
+            "commit_ids": [
+              746290
             ]
           }
         ]
@@ -256,21 +258,27 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Modifier pooling and corrected source counts improve consistency of player and horse buffs.",
+            "text": "Crosshair panels in custom builds are fixed, restoring proper UI targeting for custom build configurations.",
+            "commit_ids": [
+              746540
+            ]
+          },
+          {
+            "text": "Player and horse modifiers are pooled and source counts corrected, ensuring buffs and debuffs apply consistently.",
             "commit_ids": [
               746449
             ]
           },
           {
-            "text": "Sculptable rocks now use item actions for sculpting and default placement, removing the custom inventory panel.",
+            "text": "Third‑person spray can deployment bugs are resolved, improving spray can usage in third‑person view.",
             "commit_ids": [
-              746290
+              746380
             ]
           },
           {
-            "text": "Fixed spray can functionality in third-person view.",
+            "text": "Sculptable rock bugs are fixed, making rock sculpting more reliable and preventing related errors.",
             "commit_ids": [
-              746380
+              746292
             ]
           }
         ]
@@ -279,7 +287,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Transport & Vehicles\n- Fixed bug where only hits on the boat affect ram chance, preventing unintended rerolls.\n- Adjusted zipline mechanics so the hook tethers at maximum range and can be whipped or dropped at that distance.\n- Added an AI train driver that patrols a line, starts engines, and handles stopping and turning automatically.\n\n### Animals\n- Fixed a crash that occurred when killing a retriever, preventing client disconnects.\n- Resolved animals getting stuck or aborting when docking near points or walls.\n- Replaced the dog skill system with clicker training, adding a clicker item and treats for training dogs.\n\n### User Interface\n- Improved crosshair UI: panels now work in custom builds, preview matches in‑game UI, and settings panels have better alignment and interaction.\n\n### Weapons\n- Dropped weapons now display their attached mods, letting players see attachments before looting.\n\n### Gameplay & Balance\n- Modifier pooling and corrected source counts improve consistency of player and horse buffs.\n- Sculptable rocks now use item actions for sculpting and default placement, removing the custom inventory panel.\n- Fixed spray can functionality in third-person view.",
+    "summary": "### Animals & AI\n- Fixed server disconnects caused by killing a retriever.\n- Removed dog neglect mechanic.\n- Fixed animals getting stuck or aborting when docking near points or walls.\n- Replaced dog skills with clicker training; added clicker item and treats for training.\n\n### Transportation\n- Added AI train driver that patrols a line, starts engines, and handles collisions, allowing trains to operate without player control.\n\n### Zipline\n- Adjusted zipline max range handling: tether hook now respects max range and can be whipped or dropped at max distance.\n\n### Looting\n- Dropped weapons now display attached mods, clarifying attachments on the ground.\n\n### Tools & Building\n- Default sculpt and set actions moved to item actions; custom inventory panel removed.\n\n### Gameplay & Balance\n- Crosshair panels in custom builds are fixed, restoring proper UI targeting for custom build configurations.\n- Player and horse modifiers are pooled and source counts corrected, ensuring buffs and debuffs apply consistently.\n- Third‑person spray can deployment bugs are resolved, improving spray can usage in third‑person view.\n- Sculptable rock bugs are fixed, making rock sculpting more reliable and preventing related errors.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
