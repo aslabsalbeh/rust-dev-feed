@@ -1,46 +1,95 @@
 {
   "2026-12-15": {
-    "commit_count": 75,
-    "relevant_commit_count": 24,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240",
+    "commit_count": 105,
+    "relevant_commit_count": 30,
+    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "World & Rail",
+        "title": "Performance & Stability",
         "items": [
           {
-            "text": "Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.",
+            "text": "Object quality release speed improved, fixing extreme slowness when releasing objects.",
             "commit_ids": [
-              748240
-            ]
-          }
-        ]
-      },
-      {
-        "title": "NPC & AI",
-        "items": [
-          {
-            "text": "New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.",
-            "commit_ids": [
-              748214
+              748020
             ]
           },
           {
-            "text": "Dogs now react to combat: they escalate fights, respond to hits, turn quickly, anticipate throws, and flee when aimed at with weapons.",
+            "text": "Map loading is now smoother, eliminating opening hitches.",
             "commit_ids": [
-              748029
+              748022,
+              748092
             ]
           }
         ]
       },
       {
-        "title": "Crafting & Items",
+        "title": "AI & Combat",
         "items": [
           {
-            "text": "Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.",
+            "text": "Dog AI overhauled with fight escalation, hit reactions, quicker turns, throw anticipation, and dogs now flee when aimed at with weapons.",
+            "commit_ids": [
+              748029
+            ]
+          },
+          {
+            "text": "Autonomous NPC patrol trains with wagons and guards now navigate the rail network, reacting to hazards and crew deaths.",
+            "commit_ids": [
+              748214
+            ]
+          }
+        ]
+      },
+      {
+        "title": "World & Building",
+        "items": [
+          {
+            "text": "Sculptable rocks retain their carvings when placed in a backpack.",
             "commit_ids": [
               748225
+            ]
+          },
+          {
+            "text": "Rail link ramps always connect correctly to the above‑ground rail network.",
+            "commit_ids": [
+              748240
+            ]
+          },
+          {
+            "text": "Monument no‑build zones no longer contain large rock formations or caves, keeping building areas clear and caves usable.",
+            "commit_ids": [
+              748275,
+              748279
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Connectivity",
+        "items": [
+          {
+            "text": "Unresponsive servers now show an error after about 12 seconds instead of 51 seconds, reducing wait times.",
+            "commit_ids": [
+              748118
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Interaction",
+        "items": [
+          {
+            "text": "Name‑tag panels stay attached to players instead of drifting away.",
+            "commit_ids": [
+              748301
+            ]
+          },
+          {
+            "text": "Wanted poster \"Take Photo\" correctly opens the friend picker in Unity builds, and the dialog no longer references sleeping bags.",
+            "commit_ids": [
+              748303,
+              748320
             ]
           }
         ]
@@ -49,57 +98,38 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.",
+            "text": "Demo scrubbing now correctly restores player positions, preventing characters from remaining in the wrong spot during playback.",
             "commit_ids": [
               748198
             ]
           },
           {
-            "text": "Connect modal now shows the correct server website link during loading and after errors.",
-            "commit_ids": [
-              748119
-            ]
-          },
-          {
-            "text": "Server info loading no longer hangs indefinitely after a lost query packet.",
+            "text": "Server browser fixes prevent indefinite loading of server info after a lost query packet, ensuring connections complete normally.",
             "commit_ids": [
               748117
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "UI & Quality of Life",
+        "items": [
           {
-            "text": "Object quality calculations are now fast, eliminating long delays when viewing item details.",
-            "commit_ids": [
-              748020
-            ]
-          },
-          {
-            "text": "Connection screen spinner now stays visible until loading completes, preventing premature disappearance.",
+            "text": "Connect modal's loading spinner now stays visible until the server fully loads, preventing premature disappearance.",
             "commit_ids": [
               748120
             ]
           },
           {
-            "text": "Server browser now reports unresponsive servers as errors after ~12 seconds instead of ~51 seconds, reducing wait times.",
+            "text": "Connect modal's website button now shows the correct server link during loading and after errors.",
             "commit_ids": [
-              748118
+              748119
             ]
           },
           {
-            "text": "Player corpse panels now correctly display clothing slots without wrapping at six items.",
+            "text": "Player corpse panels display clothing slots correctly without wrapping after six items.",
             "commit_ids": [
               748101
-            ]
-          },
-          {
-            "text": "Initial map opening no longer experiences a hitch on fresh launch, resulting in smoother start.",
-            "commit_ids": [
-              748092
-            ]
-          },
-          {
-            "text": "General map opening hitches have been fixed, improving overall navigation responsiveness.",
-            "commit_ids": [
-              748022
             ]
           }
         ]
@@ -108,39 +138,34 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### World & Rail\n- Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.\n\n### NPC & AI\n- New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.\n- Dogs now react to combat: they escalate fights, respond to hits, turn quickly, anticipate throws, and flee when aimed at with weapons.\n\n### Crafting & Items\n- Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.\n\n### Gameplay & Balance\n- Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.\n- Connect modal now shows the correct server website link during loading and after errors.\n- Server info loading no longer hangs indefinitely after a lost query packet.\n- Object quality calculations are now fast, eliminating long delays when viewing item details.\n- Connection screen spinner now stays visible until loading completes, preventing premature disappearance.\n- Server browser now reports unresponsive servers as errors after ~12 seconds instead of ~51 seconds, reducing wait times.\n- Player corpse panels now correctly display clothing slots without wrapping at six items.\n- Initial map opening no longer experiences a hitch on fresh launch, resulting in smoother start.\n- General map opening hitches have been fixed, improving overall navigation responsiveness.",
+    "summary": "### Performance & Stability\n- Object quality release speed improved, fixing extreme slowness when releasing objects.\n- Map loading is now smoother, eliminating opening hitches.\n\n### AI & Combat\n- Dog AI overhauled with fight escalation, hit reactions, quicker turns, throw anticipation, and dogs now flee when aimed at with weapons.\n- Autonomous NPC patrol trains with wagons and guards now navigate the rail network, reacting to hazards and crew deaths.\n\n### World & Building\n- Sculptable rocks retain their carvings when placed in a backpack.\n- Rail link ramps always connect correctly to the above‑ground rail network.\n- Monument no‑build zones no longer contain large rock formations or caves, keeping building areas clear and caves usable.\n\n### Connectivity\n- Unresponsive servers now show an error after about 12 seconds instead of 51 seconds, reducing wait times.\n\n### UI & Interaction\n- Name‑tag panels stay attached to players instead of drifting away.\n- Wanted poster \"Take Photo\" correctly opens the friend picker in Unity builds, and the dialog no longer references sleeping bags.\n\n### Gameplay & Balance\n- Demo scrubbing now correctly restores player positions, preventing characters from remaining in the wrong spot during playback.\n- Server browser fixes prevent indefinite loading of server info after a lost query packet, ensuring connections complete normally.\n\n### UI & Quality of Life\n- Connect modal's loading spinner now stays visible until the server fully loads, preventing premature disappearance.\n- Connect modal's website button now shows the correct server link during loading and after errors.\n- Player corpse panels display clothing slots correctly without wrapping after six items.",
     "new_items": [
       {
-        "text": "Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.",
+        "text": "Monument no‑build zones no longer contain large rock formations or caves, keeping building areas clear and caves usable.",
         "commit_ids": [
-          748240
+          748275,
+          748279
         ],
-        "section": "World & Rail"
+        "section": "World & Building"
       },
       {
-        "text": "New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.",
+        "text": "Name‑tag panels stay attached to players instead of drifting away.",
         "commit_ids": [
-          748214
+          748301
         ],
-        "section": "NPC & AI"
+        "section": "UI & Interaction"
       },
       {
-        "text": "Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.",
+        "text": "Wanted poster \"Take Photo\" correctly opens the friend picker in Unity builds, and the dialog no longer references sleeping bags.",
         "commit_ids": [
-          748225
+          748303,
+          748320
         ],
-        "section": "Crafting & Items"
-      },
-      {
-        "text": "Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.",
-        "commit_ids": [
-          748198
-        ],
-        "section": "Gameplay & Balance"
+        "section": "UI & Interaction"
       }
     ],
-    "new_relevant_count": 4,
-    "new_summary": "- Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.\n- New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.\n- Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.\n- Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot."
+    "new_relevant_count": 5,
+    "new_summary": "- Monument no‑build zones no longer contain large rock formations or caves, keeping building areas clear and caves usable.\n- Name‑tag panels stay attached to players instead of drifting away.\n- Wanted poster \"Take Photo\" correctly opens the friend picker in Unity builds, and the dialog no longer references sleeping bags."
   },
   "2026-12-14": {
     "commit_count": 89,
