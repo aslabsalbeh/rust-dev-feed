@@ -1,18 +1,71 @@
 {
   "2026-12-15": {
-    "commit_count": 37,
-    "relevant_commit_count": 11,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101",
+    "commit_count": 60,
+    "relevant_commit_count": 19,
+    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
+        "title": "Server & Connectivity",
+        "items": [
+          {
+            "text": "Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.",
+            "commit_ids": [
+              748118
+            ]
+          },
+          {
+            "text": "Server info no longer hangs indefinitely after a lost query packet.",
+            "commit_ids": [
+              748117
+            ]
+          },
+          {
+            "text": "Connect modal's website button now displays the correct link while loading or after errors.",
+            "commit_ids": [
+              748119
+            ]
+          },
+          {
+            "text": "Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.",
+            "commit_ids": [
+              748120
+            ]
+          }
+        ]
+      },
+      {
         "title": "NPC & AI",
         "items": [
           {
-            "text": "Dogs now have fight escalation, hit reactions, quicker turns, and will flee when aimed at, changing how they engage players.",
+            "text": "Dogs now have combat escalation, hit reactions, quicker turns, throw anticipation, and will flee when aimed at.",
             "commit_ids": [
               748029
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Performance",
+        "items": [
+          {
+            "text": "Map opening hitches have been fixed, reducing lag when first opening the map after launch.",
+            "commit_ids": [
+              748092,
+              748022
+            ]
+          },
+          {
+            "text": "Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.",
+            "commit_ids": [
+              748101
+            ]
+          },
+          {
+            "text": "Object quality display performance improved, eliminating the previous severe slowdown.",
+            "commit_ids": [
+              748020
             ]
           }
         ]
@@ -21,9 +74,9 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Object quality calculations are now fast, removing lag when handling items.",
+            "text": "Ore break particles now match the colour of the ore node, giving clearer visual feedback when mining.",
             "commit_ids": [
-              748020
+              748069
             ]
           }
         ]
@@ -32,25 +85,54 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### NPC & AI\n- Dogs now have fight escalation, hit reactions, quicker turns, and will flee when aimed at, changing how they engage players.\n\n### Gameplay & Balance\n- Object quality calculations are now fast, removing lag when handling items.",
+    "summary": "### Server & Connectivity\n- Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.\n- Server info no longer hangs indefinitely after a lost query packet.\n- Connect modal's website button now displays the correct link while loading or after errors.\n- Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.\n\n### NPC & AI\n- Dogs now have combat escalation, hit reactions, quicker turns, throw anticipation, and will flee when aimed at.\n\n### UI & Performance\n- Map opening hitches have been fixed, reducing lag when first opening the map after launch.\n- Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.\n- Object quality display performance improved, eliminating the previous severe slowdown.\n\n### Gameplay & Balance\n- Ore break particles now match the colour of the ore node, giving clearer visual feedback when mining.",
     "new_items": [
       {
-        "text": "Dogs now have fight escalation, hit reactions, quicker turns, and will flee when aimed at, changing how they engage players.",
+        "text": "Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.",
         "commit_ids": [
-          748029
+          748118
         ],
-        "section": "NPC & AI"
+        "section": "Server & Connectivity"
       },
       {
-        "text": "Object quality calculations are now fast, removing lag when handling items.",
+        "text": "Server info no longer hangs indefinitely after a lost query packet.",
         "commit_ids": [
-          748020
+          748117
         ],
-        "section": "Gameplay & Balance"
+        "section": "Server & Connectivity"
+      },
+      {
+        "text": "Connect modal's website button now displays the correct link while loading or after errors.",
+        "commit_ids": [
+          748119
+        ],
+        "section": "Server & Connectivity"
+      },
+      {
+        "text": "Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.",
+        "commit_ids": [
+          748120
+        ],
+        "section": "Server & Connectivity"
+      },
+      {
+        "text": "Map opening hitches have been fixed, reducing lag when first opening the map after launch.",
+        "commit_ids": [
+          748092,
+          748022
+        ],
+        "section": "UI & Performance"
+      },
+      {
+        "text": "Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.",
+        "commit_ids": [
+          748101
+        ],
+        "section": "UI & Performance"
       }
     ],
-    "new_relevant_count": 2,
-    "new_summary": "- Dogs now have fight escalation, hit reactions, quicker turns, and will flee when aimed at, changing how they engage players.\n- Object quality calculations are now fast, removing lag when handling items."
+    "new_relevant_count": 7,
+    "new_summary": "- Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.\n- Server info no longer hangs indefinitely after a lost query packet.\n- Connect modal's website button now displays the correct link while loading or after errors.\n- Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.\n- Map opening hitches have been fixed, reducing lag when first opening the map after launch.\n- Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly."
   },
   "2026-12-14": {
     "commit_count": 89,
