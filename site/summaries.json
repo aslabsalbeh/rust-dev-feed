@@ -1,49 +1,95 @@
 {
   "2026-12-14": {
-    "commit_count": 75,
-    "relevant_commit_count": 23,
-    "relevant_signature": "747485,747486,747656,747711,747712,747720,747721,747736,747755,747756,747771,747772,747773,747774,747783,747784,747785,747789,747793,747794,747795,747796,747797",
+    "commit_count": 85,
+    "relevant_commit_count": 28,
+    "relevant_signature": "747485,747486,747656,747711,747712,747720,747721,747736,747755,747756,747771,747772,747773,747774,747783,747784,747785,747789,747793,747794,747795,747796,747797,747828,747837,747839,747847,747857",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "NPC & AI",
-        "items": [
-          {
-            "text": "Scientist boats now aggressively attack players standing against their hull, preventing boarding while unarmed.",
-            "commit_ids": [
-              747796
-            ]
-          },
-          {
-            "text": "Fixed several targeting bugs: PT boat gunners stop shooting after dropping a player, scientist boats no longer re‑target killed players who respawn nearby, and patrol helicopters no longer consider respawned players armed for up to 30 seconds.",
-            "commit_ids": [
-              747785,
-              747784,
-              747783
-            ]
-          }
-        ]
-      },
-      {
-        "title": "World & Monuments",
-        "items": [
-          {
-            "text": "Icelakes now blend softly with underground train tunnel bunker entrances, preventing them from sinking or burying those entrances.",
-            "commit_ids": [
-              747736
-            ]
-          }
-        ]
-      },
-      {
         "title": "Events & Rewards",
         "items": [
           {
-            "text": "Advent calendar rewards for Dec 16‑25 added, featuring new doors, diving gear, weapons, ammo, grenades, drones, rifles, and other items.",
+            "text": "Advent calendar now offers daily rewards from Dec 16‑25, including new gear, weapons, consumables and presents.",
             "commit_ids": [
-              747486,
-              747485
+              747485,
+              747486
+            ]
+          }
+        ]
+      },
+      {
+        "title": "World & Map Improvements",
+        "items": [
+          {
+            "text": "Underground train tunnel entrances no longer sink or become buried in icy lakes.",
+            "commit_ids": [
+              747736
+            ]
+          },
+          {
+            "text": "Map ground renders correctly after server switches and grid labels stay steady while zooming, improving navigation clarity.",
+            "commit_ids": [
+              747774,
+              747773
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI & Combat Targeting",
+        "items": [
+          {
+            "text": "Roaming boats and patrol helicopters now recognize respawned players as unarmed immediately.",
+            "commit_ids": [
+              747783
+            ]
+          },
+          {
+            "text": "Scientist boats no longer keep a killed player as a target after they respawn nearby, stopping repeated attacks.",
+            "commit_ids": [
+              747784
+            ]
+          },
+          {
+            "text": "PT boat gunners stop firing at players once the boat drops them as a target.",
+            "commit_ids": [
+              747785
+            ]
+          },
+          {
+            "text": "Roaming scientist boats will attack any player who touches their hull, preventing unarmed boarding and crew clubbing.",
+            "commit_ids": [
+              747796
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Stability & Crash Fixes",
+        "items": [
+          {
+            "text": "Blowing up fruit trees no longer crashes the game due to a loot container error.",
+            "commit_ids": [
+              747720
+            ]
+          },
+          {
+            "text": "Spectating a pooled target no longer shows stretched first‑person legs.",
+            "commit_ids": [
+              747837
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Travelling Vendor",
+        "items": [
+          {
+            "text": "Travelling vendor now always appears on the map with a proper route and notification.",
+            "commit_ids": [
+              747847,
+              747857
             ]
           }
         ]
@@ -52,33 +98,27 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Boat respawn now correctly targets players after respawn.",
+            "text": "Spectate view stretch issue resolved for smoother spectator experience.",
+            "commit_ids": [
+              747839
+            ]
+          },
+          {
+            "text": "Roaming boat respawn now correctly targets players, fixing spawn targeting bugs.",
             "commit_ids": [
               747789
             ]
           },
           {
-            "text": "Map ground now appears in the correct location when switching servers, fixing navigation errors.",
-            "commit_ids": [
-              747774
-            ]
-          },
-          {
-            "text": "Loot containers no longer cause null reference errors when fruit trees are destroyed, preventing crashes and ensuring loot drops.",
-            "commit_ids": [
-              747720
-            ]
-          },
-          {
-            "text": "Map performance hitches when the sun moves have been resolved, resulting in smoother map interaction.",
-            "commit_ids": [
-              747711
-            ]
-          },
-          {
-            "text": "Fixed a bug that could cause loot containers to error or crash, ensuring they work reliably for players.",
+            "text": "Loot container null reference crash fixed, preventing loot errors and crashes.",
             "commit_ids": [
               747721
+            ]
+          },
+          {
+            "text": "Resolved map stutter when the sun moves, smoothing gameplay.",
+            "commit_ids": [
+              747711
             ]
           }
         ]
@@ -87,41 +127,33 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### NPC & AI\n- Scientist boats now aggressively attack players standing against their hull, preventing boarding while unarmed.\n- Fixed several targeting bugs: PT boat gunners stop shooting after dropping a player, scientist boats no longer re‑target killed players who respawn nearby, and patrol helicopters no longer consider respawned players armed for up to 30 seconds.\n\n### World & Monuments\n- Icelakes now blend softly with underground train tunnel bunker entrances, preventing them from sinking or burying those entrances.\n\n### Events & Rewards\n- Advent calendar rewards for Dec 16‑25 added, featuring new doors, diving gear, weapons, ammo, grenades, drones, rifles, and other items.\n\n### Gameplay & Balance\n- Boat respawn now correctly targets players after respawn.\n- Map ground now appears in the correct location when switching servers, fixing navigation errors.\n- Loot containers no longer cause null reference errors when fruit trees are destroyed, preventing crashes and ensuring loot drops.\n- Map performance hitches when the sun moves have been resolved, resulting in smoother map interaction.\n- Fixed a bug that could cause loot containers to error or crash, ensuring they work reliably for players.",
+    "summary": "### Events & Rewards\n- Advent calendar now offers daily rewards from Dec 16‑25, including new gear, weapons, consumables and presents.\n\n### World & Map Improvements\n- Underground train tunnel entrances no longer sink or become buried in icy lakes.\n- Map ground renders correctly after server switches and grid labels stay steady while zooming, improving navigation clarity.\n\n### AI & Combat Targeting\n- Roaming boats and patrol helicopters now recognize respawned players as unarmed immediately.\n- Scientist boats no longer keep a killed player as a target after they respawn nearby, stopping repeated attacks.\n- PT boat gunners stop firing at players once the boat drops them as a target.\n- Roaming scientist boats will attack any player who touches their hull, preventing unarmed boarding and crew clubbing.\n\n### Stability & Crash Fixes\n- Blowing up fruit trees no longer crashes the game due to a loot container error.\n- Spectating a pooled target no longer shows stretched first‑person legs.\n\n### Travelling Vendor\n- Travelling vendor now always appears on the map with a proper route and notification.\n\n### Gameplay & Balance\n- Spectate view stretch issue resolved for smoother spectator experience.\n- Roaming boat respawn now correctly targets players, fixing spawn targeting bugs.\n- Loot container null reference crash fixed, preventing loot errors and crashes.\n- Resolved map stutter when the sun moves, smoothing gameplay.",
     "new_items": [
       {
-        "text": "Scientist boats now aggressively attack players standing against their hull, preventing boarding while unarmed.",
+        "text": "Spectating a pooled target no longer shows stretched first‑person legs.",
         "commit_ids": [
-          747796
+          747837
         ],
-        "section": "NPC & AI"
+        "section": "Stability & Crash Fixes"
       },
       {
-        "text": "Fixed several targeting bugs: PT boat gunners stop shooting after dropping a player, scientist boats no longer re‑target killed players who respawn nearby, and patrol helicopters no longer consider respawned players armed for up to 30 seconds.",
+        "text": "Travelling vendor now always appears on the map with a proper route and notification.",
         "commit_ids": [
-          747785,
-          747784,
-          747783
+          747847,
+          747857
         ],
-        "section": "NPC & AI"
+        "section": "Travelling Vendor"
       },
       {
-        "text": "Boat respawn now correctly targets players after respawn.",
+        "text": "Spectate view stretch issue resolved for smoother spectator experience.",
         "commit_ids": [
-          747789
-        ],
-        "section": "Gameplay & Balance"
-      },
-      {
-        "text": "Map ground now appears in the correct location when switching servers, fixing navigation errors.",
-        "commit_ids": [
-          747774
+          747839
         ],
         "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 6,
-    "new_summary": "- Scientist boats now aggressively attack players standing against their hull, preventing boarding while unarmed.\n- Fixed several targeting bugs: PT boat gunners stop shooting after dropping a player, scientist boats no longer re‑target killed players who respawn nearby, and patrol helicopters no longer consider respawned players armed for up to 30 seconds.\n- Boat respawn now correctly targets players after respawn.\n- Map ground now appears in the correct location when switching servers, fixing navigation errors."
+    "new_relevant_count": 4,
+    "new_summary": "- Spectating a pooled target no longer shows stretched first‑person legs.\n- Travelling vendor now always appears on the map with a proper route and notification.\n- Spectate view stretch issue resolved for smoother spectator experience."
   },
   "2026-12-13": {
     "commit_count": 33,
