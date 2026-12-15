@@ -1,23 +1,18 @@
 {
   "2026-12-15": {
-    "commit_count": 124,
-    "relevant_commit_count": 33,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320,748350,748351,748369",
+    "commit_count": 144,
+    "relevant_commit_count": 38,
+    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320,748350,748351,748369,748405,748453,748454,748463,748464",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Performance & UI",
+        "title": "Performance & Loading",
         "items": [
           {
-            "text": "Object quality loading is now fast when released.",
+            "text": "Improved overall loading speed and map opening responsiveness, fixing slow object quality processing and eliminating initial map hitches.",
             "commit_ids": [
-              748020
-            ]
-          },
-          {
-            "text": "Map opening no longer stutters, including the first launch.",
-            "commit_ids": [
+              748020,
               748022,
               748092
             ]
@@ -25,16 +20,16 @@
         ]
       },
       {
-        "title": "AI & NPC",
+        "title": "AI & NPC Behavior",
         "items": [
           {
-            "text": "Dogs now react to fights, hits, quick turns, thrown objects and flee when aimed at.",
+            "text": "Enhanced dog behavior with fight escalation, hit reactions, quicker turns, throw anticipation, and dogs now flee when a weapon is aimed at them.",
             "commit_ids": [
               748029
             ]
           },
           {
-            "text": "Patrol trains with wagons and guards roam autonomously; they become driverless if the crew is eliminated.",
+            "text": "Added autonomous NPC patrol trains with wagons and guard crews that navigate tracks, switch direction on hazards, and become driverless only when the entire crew is dead.",
             "commit_ids": [
               748214
             ]
@@ -42,53 +37,69 @@
         ]
       },
       {
-        "title": "Server & Networking",
+        "title": "World Generation & Environment",
         "items": [
           {
-            "text": "Server info loading no longer hangs after a lost query packet.",
+            "text": "Fixed rail‑link ramps lacking proper connections, prevented dead‑end tracks, and stopped caves and large rock formations from spawning inside monument no‑build zones, preserving buildable space.",
             "commit_ids": [
-              748117
-            ]
-          },
-          {
-            "text": "Unresponsive servers now time out after about 12 seconds instead of 51, giving quicker error feedback.",
-            "commit_ids": [
-              748118
-            ]
-          }
-        ]
-      },
-      {
-        "title": "World & Building",
-        "items": [
-          {
-            "text": "Rail link ramps only appear where tracks can connect, preventing floating ramps.",
-            "commit_ids": [
-              748240
-            ]
-          },
-          {
-            "text": "Caves no longer spawn inside monument no‑build zones, ensuring they are usable.",
-            "commit_ids": [
-              748275
-            ]
-          },
-          {
-            "text": "Large rock formations no longer appear inside monument no‑build zones, avoiding obstruction where building is prohibited.",
-            "commit_ids": [
+              748240,
+              748275,
               748279
             ]
           }
         ]
       },
       {
-        "title": "Social & UI",
+        "title": "UI & Interaction Improvements",
         "items": [
           {
-            "text": "\"Take Photo\" on wanted posters now correctly opens the friend picker, and the picker UI no longer shows unrelated items.",
+            "text": "Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).",
             "commit_ids": [
+              748101,
+              748301,
               748303,
-              748320
+              748320,
+              748453
+            ]
+          },
+          {
+            "text": "Fixed the connect modal website button to display the correct server link during loading or after errors.",
+            "commit_ids": [
+              748119
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Server & Connectivity",
+        "items": [
+          {
+            "text": "Resolved a server‑info loading hang caused by lost query packets, restoring proper server list updates.",
+            "commit_ids": [
+              748117
+            ]
+          },
+          {
+            "text": "Reduced server‑rules timeout and retry intervals, now showing errors after about 12 seconds instead of 51 seconds.",
+            "commit_ids": [
+              748118
+            ]
+          },
+          {
+            "text": "Fixed a server crash that occurred when a wolf stepped on a landmine.",
+            "commit_ids": [
+              748463
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combat & Vehicles",
+        "items": [
+          {
+            "text": "Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.",
+            "commit_ids": [
+              748405
             ]
           }
         ]
@@ -97,31 +108,33 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Sculptable rocks now retain their carv when sculpted inside a backpack, preventing loss of player-made designs.",
+            "text": "Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.",
+            "commit_ids": [
+              748464
+            ]
+          },
+          {
+            "text": "Sculptable rocks retain their carved shape when placed inside a backpack, preserving player designs.",
             "commit_ids": [
               748225
             ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Quality of Life",
-        "items": [
+          },
           {
-            "text": "Player name tags no longer drift away after using the F7 report screen, keeping identifiers stable.",
+            "text": "Corpses now correctly display all clothing slots, allowing players to loot apparel as intended.",
             "commit_ids": [
-              748301
+              748106
             ]
-          }
-        ]
-      },
-      {
-        "title": "Visual Feedback",
-        "items": [
+          },
           {
-            "text": "Ore break particles now match the colour of the ore node, giving clearer visual cues when mining.",
+            "text": "Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong location after rewinding a replay.",
             "commit_ids": [
-              748069
+              748198
+            ]
+          },
+          {
+            "text": "Connect screen banner spinner now stays visible until the proper image loads, fixing premature disappearance that could hide loading status.",
+            "commit_ids": [
+              748120
             ]
           }
         ]
@@ -130,21 +143,15 @@
         "title": "Quality of Life",
         "items": [
           {
-            "text": "Demo scrubbing now correctly restores player positions, preventing characters from appearing in the wrong spot.",
+            "text": "Ore break particles now match the colour of the ore node, making it easier to identify mined resources.",
             "commit_ids": [
-              748198
+              748069
             ]
           },
           {
-            "text": "Connect modal banner spinner now stays visible until the image fully loads, avoiding premature disappearance.",
+            "text": "Wanted poster panels now display correctly, ensuring players can see and respond to bounties.",
             "commit_ids": [
-              748120
-            ]
-          },
-          {
-            "text": "Connect modal website button now shows the correct server link during loading and after errors.",
-            "commit_ids": [
-              748119
+              748454
             ]
           }
         ]
@@ -153,10 +160,50 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Performance & UI\n- Object quality loading is now fast when released.\n- Map opening no longer stutters, including the first launch.\n\n### AI & NPC\n- Dogs now react to fights, hits, quick turns, thrown objects and flee when aimed at.\n- Patrol trains with wagons and guards roam autonomously; they become driverless if the crew is eliminated.\n\n### Server & Networking\n- Server info loading no longer hangs after a lost query packet.\n- Unresponsive servers now time out after about 12 seconds instead of 51, giving quicker error feedback.\n\n### World & Building\n- Rail link ramps only appear where tracks can connect, preventing floating ramps.\n- Caves no longer spawn inside monument no‑build zones, ensuring they are usable.\n- Large rock formations no longer appear inside monument no‑build zones, avoiding obstruction where building is prohibited.\n\n### Social & UI\n- \"Take Photo\" on wanted posters now correctly opens the friend picker, and the picker UI no longer shows unrelated items.\n\n### Gameplay & Balance\n- Sculptable rocks now retain their carv when sculpted inside a backpack, preventing loss of player-made designs.\n\n### UI & Quality of Life\n- Player name tags no longer drift away after using the F7 report screen, keeping identifiers stable.\n\n### Visual Feedback\n- Ore break particles now match the colour of the ore node, giving clearer visual cues when mining.\n\n### Quality of Life\n- Demo scrubbing now correctly restores player positions, preventing characters from appearing in the wrong spot.\n- Connect modal banner spinner now stays visible until the image fully loads, avoiding premature disappearance.\n- Connect modal website button now shows the correct server link during loading and after errors.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
+    "summary": "### Performance & Loading\n- Improved overall loading speed and map opening responsiveness, fixing slow object quality processing and eliminating initial map hitches.\n\n### AI & NPC Behavior\n- Enhanced dog behavior with fight escalation, hit reactions, quicker turns, throw anticipation, and dogs now flee when a weapon is aimed at them.\n- Added autonomous NPC patrol trains with wagons and guard crews that navigate tracks, switch direction on hazards, and become driverless only when the entire crew is dead.\n\n### World Generation & Environment\n- Fixed rail‑link ramps lacking proper connections, prevented dead‑end tracks, and stopped caves and large rock formations from spawning inside monument no‑build zones, preserving buildable space.\n\n### UI & Interaction Improvements\n- Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).\n- Fixed the connect modal website button to display the correct server link during loading or after errors.\n\n### Server & Connectivity\n- Resolved a server‑info loading hang caused by lost query packets, restoring proper server list updates.\n- Reduced server‑rules timeout and retry intervals, now showing errors after about 12 seconds instead of 51 seconds.\n- Fixed a server crash that occurred when a wolf stepped on a landmine.\n\n### Combat & Vehicles\n- Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.\n\n### Gameplay & Balance\n- Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.\n- Sculptable rocks retain their carved shape when placed inside a backpack, preserving player designs.\n- Corpses now correctly display all clothing slots, allowing players to loot apparel as intended.\n- Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong location after rewinding a replay.\n- Connect screen banner spinner now stays visible until the proper image loads, fixing premature disappearance that could hide loading status.\n\n### Quality of Life\n- Ore break particles now match the colour of the ore node, making it easier to identify mined resources.\n- Wanted poster panels now display correctly, ensuring players can see and respond to bounties.",
+    "new_items": [
+      {
+        "text": "Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).",
+        "commit_ids": [
+          748101,
+          748301,
+          748303,
+          748320,
+          748453
+        ],
+        "section": "UI & Interaction Improvements"
+      },
+      {
+        "text": "Fixed a server crash that occurred when a wolf stepped on a landmine.",
+        "commit_ids": [
+          748463
+        ],
+        "section": "Server & Connectivity"
+      },
+      {
+        "text": "Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.",
+        "commit_ids": [
+          748405
+        ],
+        "section": "Combat & Vehicles"
+      },
+      {
+        "text": "Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.",
+        "commit_ids": [
+          748464
+        ],
+        "section": "Gameplay & Balance"
+      },
+      {
+        "text": "Wanted poster panels now display correctly, ensuring players can see and respond to bounties.",
+        "commit_ids": [
+          748454
+        ],
+        "section": "Quality of Life"
+      }
+    ],
+    "new_relevant_count": 9,
+    "new_summary": "- Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).\n- Fixed a server crash that occurred when a wolf stepped on a landmine.\n- Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.\n- Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.\n- Wanted poster panels now display correctly, ensuring players can see and respond to bounties."
   },
   "2026-12-14": {
     "commit_count": 89,

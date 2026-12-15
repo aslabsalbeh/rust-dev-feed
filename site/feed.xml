@@ -6,59 +6,66 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 16:17:46 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:18:17 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 15</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;124 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;144 development commits&lt;/strong&gt;&lt;/p&gt;
 
-
-&lt;h3&gt;Performance &amp;amp; UI&lt;/h3&gt;
+&lt;div class="rust-new-updates"&gt;
+&lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748020"&gt;Object quality loading is now fast when released.&lt;/li&gt;
-&lt;li data-rust-commits="748022,748092"&gt;Map opening no longer stutters, including the first launch.&lt;/li&gt;
+&lt;li data-rust-commits="748101,748301,748303,748320,748453"&gt;Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).&lt;/li&gt;
+&lt;li data-rust-commits="748463"&gt;Fixed a server crash that occurred when a wolf stepped on a landmine.&lt;/li&gt;
+&lt;li data-rust-commits="748405"&gt;Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.&lt;/li&gt;
+&lt;li data-rust-commits="748464"&gt;Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.&lt;/li&gt;
+&lt;li data-rust-commits="748454"&gt;Wanted poster panels now display correctly, ensuring players can see and respond to bounties.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;AI &amp;amp; NPC&lt;/h3&gt;
+&lt;/div&gt;
+&lt;h3&gt;Performance &amp;amp; Loading&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748029"&gt;Dogs now react to fights, hits, quick turns, thrown objects and flee when aimed at.&lt;/li&gt;
-&lt;li data-rust-commits="748214"&gt;Patrol trains with wagons and guards roam autonomously; they become driverless if the crew is eliminated.&lt;/li&gt;
+&lt;li data-rust-commits="748020,748022,748092"&gt;Improved overall loading speed and map opening responsiveness, fixing slow object quality processing and eliminating initial map hitches.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Server &amp;amp; Networking&lt;/h3&gt;
+&lt;h3&gt;AI &amp;amp; NPC Behavior&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748117"&gt;Server info loading no longer hangs after a lost query packet.&lt;/li&gt;
-&lt;li data-rust-commits="748118"&gt;Unresponsive servers now time out after about 12 seconds instead of 51, giving quicker error feedback.&lt;/li&gt;
+&lt;li data-rust-commits="748029"&gt;Enhanced dog behavior with fight escalation, hit reactions, quicker turns, throw anticipation, and dogs now flee when a weapon is aimed at them.&lt;/li&gt;
+&lt;li data-rust-commits="748214"&gt;Added autonomous NPC patrol trains with wagons and guard crews that navigate tracks, switch direction on hazards, and become driverless only when the entire crew is dead.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Building&lt;/h3&gt;
+&lt;h3&gt;World Generation &amp;amp; Environment&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748240"&gt;Rail link ramps only appear where tracks can connect, preventing floating ramps.&lt;/li&gt;
-&lt;li data-rust-commits="748275"&gt;Caves no longer spawn inside monument no‑build zones, ensuring they are usable.&lt;/li&gt;
-&lt;li data-rust-commits="748279"&gt;Large rock formations no longer appear inside monument no‑build zones, avoiding obstruction where building is prohibited.&lt;/li&gt;
+&lt;li data-rust-commits="748240,748275,748279"&gt;Fixed rail‑link ramps lacking proper connections, prevented dead‑end tracks, and stopped caves and large rock formations from spawning inside monument no‑build zones, preserving buildable space.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Social &amp;amp; UI&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; Interaction Improvements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748303,748320"&gt;&amp;quot;Take Photo&amp;quot; on wanted posters now correctly opens the friend picker, and the picker UI no longer shows unrelated items.&lt;/li&gt;
+&lt;li data-rust-commits="748101,748301,748303,748320,748453"&gt;Corrected corpse clothing slots UI wrapping, fixed panels name tags drifting, and refined wanted poster UI (friend picker, sleeping‑bag text, and recent players display).&lt;/li&gt;
+&lt;li data-rust-commits="748119"&gt;Fixed the connect modal website button to display the correct server link during loading or after errors.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Server &amp;amp; Connectivity&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="748117"&gt;Resolved a server‑info loading hang caused by lost query packets, restoring proper server list updates.&lt;/li&gt;
+&lt;li data-rust-commits="748118"&gt;Reduced server‑rules timeout and retry intervals, now showing errors after about 12 seconds instead of 51 seconds.&lt;/li&gt;
+&lt;li data-rust-commits="748463"&gt;Fixed a server crash that occurred when a wolf stepped on a landmine.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Combat &amp;amp; Vehicles&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="748405"&gt;Fixed damage calculation for CH‑47 gunner scientists when mounted, ensuring proper damage handling.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748225"&gt;Sculptable rocks now retain their carv when sculpted inside a backpack, preventing loss of player-made designs.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="748301"&gt;Player name tags no longer drift away after using the F7 report screen, keeping identifiers stable.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Visual Feedback&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="748069"&gt;Ore break particles now match the colour of the ore node, giving clearer visual cues when mining.&lt;/li&gt;
+&lt;li data-rust-commits="748464"&gt;Wolves no longer damage the attacker when the wolf is destroyed, preventing unintended self‑damage.&lt;/li&gt;
+&lt;li data-rust-commits="748225"&gt;Sculptable rocks retain their carved shape when placed inside a backpack, preserving player designs.&lt;/li&gt;
+&lt;li data-rust-commits="748106"&gt;Corpses now correctly display all clothing slots, allowing players to loot apparel as intended.&lt;/li&gt;
+&lt;li data-rust-commits="748198"&gt;Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong location after rewinding a replay.&lt;/li&gt;
+&lt;li data-rust-commits="748120"&gt;Connect screen banner spinner now stays visible until the proper image loads, fixing premature disappearance that could hide loading status.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748198"&gt;Demo scrubbing now correctly restores player positions, preventing characters from appearing in the wrong spot.&lt;/li&gt;
-&lt;li data-rust-commits="748120"&gt;Connect modal banner spinner now stays visible until the image fully loads, avoiding premature disappearance.&lt;/li&gt;
-&lt;li data-rust-commits="748119"&gt;Connect modal website button now shows the correct server link during loading and after errors.&lt;/li&gt;
+&lt;li data-rust-commits="748069"&gt;Ore break particles now match the colour of the ore node, making it easier to identify mined resources.&lt;/li&gt;
+&lt;li data-rust-commits="748454"&gt;Wanted poster panels now display correctly, ensuring players can see and respond to bounties.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-15</guid>
-      <pubDate>Tue, 15 Dec 2026 16:17:46 -0500</pubDate>
+      <pubDate>Tue, 15 Dec 2026 18:18:17 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 14</title>
