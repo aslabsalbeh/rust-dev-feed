@@ -1,36 +1,18 @@
 {
   "2026-12-15": {
-    "commit_count": 60,
-    "relevant_commit_count": 19,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151",
+    "commit_count": 75,
+    "relevant_commit_count": 24,
+    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Server & Connectivity",
+        "title": "World & Rail",
         "items": [
           {
-            "text": "Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.",
+            "text": "Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.",
             "commit_ids": [
-              748118
-            ]
-          },
-          {
-            "text": "Server info no longer hangs indefinitely after a lost query packet.",
-            "commit_ids": [
-              748117
-            ]
-          },
-          {
-            "text": "Connect modal's website button now displays the correct link while loading or after errors.",
-            "commit_ids": [
-              748119
-            ]
-          },
-          {
-            "text": "Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.",
-            "commit_ids": [
-              748120
+              748240
             ]
           }
         ]
@@ -39,7 +21,13 @@
         "title": "NPC & AI",
         "items": [
           {
-            "text": "Dogs now have combat escalation, hit reactions, quicker turns, throw anticipation, and will flee when aimed at.",
+            "text": "New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.",
+            "commit_ids": [
+              748214
+            ]
+          },
+          {
+            "text": "Dogs now react to combat: they escalate fights, respond to hits, turn quickly, anticipate throws, and flee when aimed at with weapons.",
             "commit_ids": [
               748029
             ]
@@ -47,25 +35,12 @@
         ]
       },
       {
-        "title": "UI & Performance",
+        "title": "Crafting & Items",
         "items": [
           {
-            "text": "Map opening hitches have been fixed, reducing lag when first opening the map after launch.",
+            "text": "Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.",
             "commit_ids": [
-              748092,
-              748022
-            ]
-          },
-          {
-            "text": "Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.",
-            "commit_ids": [
-              748101
-            ]
-          },
-          {
-            "text": "Object quality display performance improved, eliminating the previous severe slowdown.",
-            "commit_ids": [
-              748020
+              748225
             ]
           }
         ]
@@ -74,9 +49,57 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Ore break particles now match the colour of the ore node, giving clearer visual feedback when mining.",
+            "text": "Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.",
             "commit_ids": [
-              748069
+              748198
+            ]
+          },
+          {
+            "text": "Connect modal now shows the correct server website link during loading and after errors.",
+            "commit_ids": [
+              748119
+            ]
+          },
+          {
+            "text": "Server info loading no longer hangs indefinitely after a lost query packet.",
+            "commit_ids": [
+              748117
+            ]
+          },
+          {
+            "text": "Object quality calculations are now fast, eliminating long delays when viewing item details.",
+            "commit_ids": [
+              748020
+            ]
+          },
+          {
+            "text": "Connection screen spinner now stays visible until loading completes, preventing premature disappearance.",
+            "commit_ids": [
+              748120
+            ]
+          },
+          {
+            "text": "Server browser now reports unresponsive servers as errors after ~12 seconds instead of ~51 seconds, reducing wait times.",
+            "commit_ids": [
+              748118
+            ]
+          },
+          {
+            "text": "Player corpse panels now correctly display clothing slots without wrapping at six items.",
+            "commit_ids": [
+              748101
+            ]
+          },
+          {
+            "text": "Initial map opening no longer experiences a hitch on fresh launch, resulting in smoother start.",
+            "commit_ids": [
+              748092
+            ]
+          },
+          {
+            "text": "General map opening hitches have been fixed, improving overall navigation responsiveness.",
+            "commit_ids": [
+              748022
             ]
           }
         ]
@@ -85,54 +108,39 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Server & Connectivity\n- Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.\n- Server info no longer hangs indefinitely after a lost query packet.\n- Connect modal's website button now displays the correct link while loading or after errors.\n- Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.\n\n### NPC & AI\n- Dogs now have combat escalation, hit reactions, quicker turns, throw anticipation, and will flee when aimed at.\n\n### UI & Performance\n- Map opening hitches have been fixed, reducing lag when first opening the map after launch.\n- Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.\n- Object quality display performance improved, eliminating the previous severe slowdown.\n\n### Gameplay & Balance\n- Ore break particles now match the colour of the ore node, giving clearer visual feedback when mining.",
+    "summary": "### World & Rail\n- Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.\n\n### NPC & AI\n- New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.\n- Dogs now react to combat: they escalate fights, respond to hits, turn quickly, anticipate throws, and flee when aimed at with weapons.\n\n### Crafting & Items\n- Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.\n\n### Gameplay & Balance\n- Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.\n- Connect modal now shows the correct server website link during loading and after errors.\n- Server info loading no longer hangs indefinitely after a lost query packet.\n- Object quality calculations are now fast, eliminating long delays when viewing item details.\n- Connection screen spinner now stays visible until loading completes, preventing premature disappearance.\n- Server browser now reports unresponsive servers as errors after ~12 seconds instead of ~51 seconds, reducing wait times.\n- Player corpse panels now correctly display clothing slots without wrapping at six items.\n- Initial map opening no longer experiences a hitch on fresh launch, resulting in smoother start.\n- General map opening hitches have been fixed, improving overall navigation responsiveness.",
     "new_items": [
       {
-        "text": "Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.",
+        "text": "Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.",
         "commit_ids": [
-          748118
+          748240
         ],
-        "section": "Server & Connectivity"
+        "section": "World & Rail"
       },
       {
-        "text": "Server info no longer hangs indefinitely after a lost query packet.",
+        "text": "New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.",
         "commit_ids": [
-          748117
+          748214
         ],
-        "section": "Server & Connectivity"
+        "section": "NPC & AI"
       },
       {
-        "text": "Connect modal's website button now displays the correct link while loading or after errors.",
+        "text": "Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.",
         "commit_ids": [
-          748119
+          748225
         ],
-        "section": "Server & Connectivity"
+        "section": "Crafting & Items"
       },
       {
-        "text": "Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.",
+        "text": "Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot.",
         "commit_ids": [
-          748120
+          748198
         ],
-        "section": "Server & Connectivity"
-      },
-      {
-        "text": "Map opening hitches have been fixed, reducing lag when first opening the map after launch.",
-        "commit_ids": [
-          748092,
-          748022
-        ],
-        "section": "UI & Performance"
-      },
-      {
-        "text": "Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly.",
-        "commit_ids": [
-          748101
-        ],
-        "section": "UI & Performance"
+        "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 7,
-    "new_summary": "- Unresponsive servers now time out after ~12 seconds instead of ~51 seconds, showing an error faster.\n- Server info no longer hangs indefinitely after a lost query packet.\n- Connect modal's website button now displays the correct link while loading or after errors.\n- Connect modal spinner now stays visible until the image finishes loading, preventing premature hiding.\n- Map opening hitches have been fixed, reducing lag when first opening the map after launch.\n- Corpse panel clothing slots no longer wrap at six items, showing the full inventory correctly."
+    "new_relevant_count": 4,
+    "new_summary": "- Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.\n- New autonomous NPC patrol trains roam the rail system with guards that take over if the driver dies; they can load/unload wagons and turn back at hazards.\n- Sculptable rocks retain their carved shape when sculpted from a backpack, fixing the previous loss of carving.\n- Demo scrubbing now correctly restores player positions, preventing characters from being stuck in the wrong spot."
   },
   "2026-12-14": {
     "commit_count": 89,
