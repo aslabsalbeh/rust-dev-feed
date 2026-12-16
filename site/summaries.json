@@ -1,8 +1,23 @@
 {
+  "2026-12-16": {
+    "commit_count": 2,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v9-audit-fixes",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-15": {
-    "commit_count": 161,
-    "relevant_commit_count": 45,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320,748350,748351,748369,748405,748453,748454,748463,748464,748504,748522,748524,748571,748572,748573,748574",
+    "commit_count": 162,
+    "relevant_commit_count": 46,
+    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320,748350,748351,748369,748405,748453,748454,748463,748464,748504,748522,748524,748571,748572,748573,748574,748592",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -10,50 +25,26 @@
         "title": "Performance & Stability",
         "items": [
           {
-            "text": "Improved overall game responsiveness by fixing a severe slowdown during object quality checks and eliminating map opening delays after launch.",
+            "text": "Fixed severe slowdown when applying object quality, restoring smooth performance.",
             "commit_ids": [
-              748020,
+              748020
+            ]
+          },
+          {
+            "text": "Resolved map opening hitches for smoother map loading.",
+            "commit_ids": [
               748022,
               748092
             ]
           },
           {
-            "text": "Resolved server crash when wolves trigger landmines and corrected CH‑47 gunner scientist damage handling while mounted.",
-            "commit_ids": [
-              748463,
-              748405
-            ]
-          }
-        ]
-      },
-      {
-        "title": "AI & NPC",
-        "items": [
-          {
-            "text": "Enhanced dog combat behavior with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing when targeted with weapons.",
-            "commit_ids": [
-              748029
-            ]
-          },
-          {
-            "text": "Introduced autonomous NPC patrol trains complete with wagons, guards, rail population, track navigation, driver switching on death, and loading of uncoupled wagons.",
-            "commit_ids": [
-              748214
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Connectivity",
-        "items": [
-          {
-            "text": "Fixed Steamworks integration to stop endless loading when server info queries fail.",
+            "text": "Fixed server browser hanging after lost query packets, preventing indefinite waits.",
             "commit_ids": [
               748117
             ]
           },
           {
-            "text": "Reduced server rules timeout so unresponsive servers now report an error after roughly 12 seconds instead of 51 seconds.",
+            "text": "Reduced server rules timeout to ~12 seconds, giving faster feedback on unresponsive servers.",
             "commit_ids": [
               748118
             ]
@@ -61,52 +52,111 @@
         ]
       },
       {
-        "title": "World & Build",
+        "title": "AI & Animal Behavior",
         "items": [
           {
-            "text": "Ensured rail link ramps correctly connect to the above‑ground network and prevented caves from spawning inside monument no‑build zones.",
+            "text": "Enhanced dog AI with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing from aimed weapons.",
             "commit_ids": [
-              748240,
-              748275
+              748029
             ]
           },
           {
-            "text": "Stopped large rock formations from appearing inside monument no‑build zones and preserved player‑carved details on sculptable rocks when stored in backpacks.",
+            "text": "Added autonomous NPC patrol trains with wagons, guards, and rail network interactions.",
             "commit_ids": [
-              748279,
-              748225
+              748214
+            ]
+          },
+          {
+            "text": "Fixed server error caused by wolves stepping on landmines, improving wolf interaction stability.",
+            "commit_ids": [
+              748463
             ]
           }
         ]
       },
       {
-        "title": "UI & Panels",
+        "title": "World & Building",
         "items": [
           {
-            "text": "Fixed drifting name tags on panels, restored the \"Take Photo\" button functionality on wanted posters, corrected friend picker text, and brought back the list of recently seen players on wanted posters.",
+            "text": "Ensured rail link ramps always connect to the above‑ground rail network.",
             "commit_ids": [
-              748301,
-              748303,
-              748320,
-              748453
+              748240
+            ]
+          },
+          {
+            "text": "Prevented caves and large rock formations from spawning inside monument no‑build zones, restoring usable building areas.",
+            "commit_ids": [
+              748275,
+              748279
             ]
           }
         ]
       },
       {
-        "title": "Respawn System",
+        "title": "Respawn & Spawn System",
         "items": [
           {
-            "text": "Expanded valid random respawn areas by over 50%, adding more beach, jungle, and proximity options and allowing spawns near fishing villages.",
+            "text": "Expanded random respawn validation, increasing allowed beach and jungle spawn distances and reducing monument‑zone buffer, boosting overall valid respawn area by over 50 %.",
             "commit_ids": [
               748571
             ]
           },
           {
-            "text": "Enabled apartment spawns after six deaths with configurable settings and added additional randomised spawn points to diversify player respawns.",
+            "text": "Added optional apartment respawn after six deaths, with a 30‑minute cooldown and toggleable setting.",
             "commit_ids": [
-              748572,
+              748572
+            ]
+          },
+          {
+            "text": "Added additional randomised spawn points for greater respawn diversity.",
+            "commit_ids": [
               748574
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Combat & Damage",
+        "items": [
+          {
+            "text": "Fixed CH‑47 gunner damage calculation when scientists are mounted, ensuring correct damage handling.",
+            "commit_ids": [
+              748405
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life",
+        "items": [
+          {
+            "text": "Wanted posters now display recently seen players, letting you identify recent activity.",
+            "commit_ids": [
+              748453
+            ]
+          },
+          {
+            "text": "The \"Take Photo\" button on wanted posters now correctly opens the friend picker in Unity builds, restoring the ability to tag friends.",
+            "commit_ids": [
+              748303
+            ]
+          },
+          {
+            "text": "Player name tags no longer drift away after reporting a player (F7), ensuring tags stay correctly positioned.",
+            "commit_ids": [
+              748301
+            ]
+          },
+          {
+            "text": "Sculpted rocks kept in a backpack retain their carvings, preventing loss of work when stored.",
+            "commit_ids": [
+              748225
+            ]
+          },
+          {
+            "text": "Fixed friend picker UI on wanted posters that incorrectly referenced sleeping bags, cleaning up confusing text.",
+            "commit_ids": [
+              748320
             ]
           }
         ]
@@ -115,26 +165,21 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Wolves now correctly apply damage to attackers when they are hurt or destroyed, fixing combat inconsistencies.",
+            "text": "Wolves now correctly handle damage after being destroyed, fixing unintended hurt behavior.",
             "commit_ids": [
               748464
             ]
           },
           {
-            "text": "Player corpse clothing slots no longer wrap at six, ensuring all equipped items display correctly on corpses.",
-            "commit_ids": [
-              748101
-            ]
-          }
-        ]
-      },
-      {
-        "title": "UI & Quality of Life",
-        "items": [
-          {
-            "text": "Connect modal's website button now correctly displays the current server's link, fixing the previous server link bleed during loading or errors.",
+            "text": "Connect modal’s website button now displays the correct server link during loading and after errors.",
             "commit_ids": [
               748119
+            ]
+          },
+          {
+            "text": "Player corpse clothing slots no longer wrap at slot 6, preserving proper item placement.",
+            "commit_ids": [
+              748101
             ]
           }
         ]
@@ -143,7 +188,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Performance & Stability\n- Improved overall game responsiveness by fixing a severe slowdown during object quality checks and eliminating map opening delays after launch.\n- Resolved server crash when wolves trigger landmines and corrected CH‑47 gunner scientist damage handling while mounted.\n\n### AI & NPC\n- Enhanced dog combat behavior with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing when targeted with weapons.\n- Introduced autonomous NPC patrol trains complete with wagons, guards, rail population, track navigation, driver switching on death, and loading of uncoupled wagons.\n\n### Connectivity\n- Fixed Steamworks integration to stop endless loading when server info queries fail.\n- Reduced server rules timeout so unresponsive servers now report an error after roughly 12 seconds instead of 51 seconds.\n\n### World & Build\n- Ensured rail link ramps correctly connect to the above‑ground network and prevented caves from spawning inside monument no‑build zones.\n- Stopped large rock formations from appearing inside monument no‑build zones and preserved player‑carved details on sculptable rocks when stored in backpacks.\n\n### UI & Panels\n- Fixed drifting name tags on panels, restored the \"Take Photo\" button functionality on wanted posters, corrected friend picker text, and brought back the list of recently seen players on wanted posters.\n\n### Respawn System\n- Expanded valid random respawn areas by over 50%, adding more beach, jungle, and proximity options and allowing spawns near fishing villages.\n- Enabled apartment spawns after six deaths with configurable settings and added additional randomised spawn points to diversify player respawns.\n\n### Gameplay & Balance\n- Wolves now correctly apply damage to attackers when they are hurt or destroyed, fixing combat inconsistencies.\n- Player corpse clothing slots no longer wrap at six, ensuring all equipped items display correctly on corpses.\n\n### UI & Quality of Life\n- Connect modal's website button now correctly displays the current server's link, fixing the previous server link bleed during loading or errors.",
+    "summary": "### Performance & Stability\n- Fixed severe slowdown when applying object quality, restoring smooth performance.\n- Resolved map opening hitches for smoother map loading.\n- Fixed server browser hanging after lost query packets, preventing indefinite waits.\n- Reduced server rules timeout to ~12 seconds, giving faster feedback on unresponsive servers.\n\n### AI & Animal Behavior\n- Enhanced dog AI with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing from aimed weapons.\n- Added autonomous NPC patrol trains with wagons, guards, and rail network interactions.\n- Fixed server error caused by wolves stepping on landmines, improving wolf interaction stability.\n\n### World & Building\n- Ensured rail link ramps always connect to the above‑ground rail network.\n- Prevented caves and large rock formations from spawning inside monument no‑build zones, restoring usable building areas.\n\n### Respawn & Spawn System\n- Expanded random respawn validation, increasing allowed beach and jungle spawn distances and reducing monument‑zone buffer, boosting overall valid respawn area by over 50 %.\n- Added optional apartment respawn after six deaths, with a 30‑minute cooldown and toggleable setting.\n- Added additional randomised spawn points for greater respawn diversity.\n\n### Combat & Damage\n- Fixed CH‑47 gunner damage calculation when scientists are mounted, ensuring correct damage handling.\n\n### Quality of Life\n- Wanted posters now display recently seen players, letting you identify recent activity.\n- The \"Take Photo\" button on wanted posters now correctly opens the friend picker in Unity builds, restoring the ability to tag friends.\n- Player name tags no longer drift away after reporting a player (F7), ensuring tags stay correctly positioned.\n- Sculpted rocks kept in a backpack retain their carvings, preventing loss of work when stored.\n- Fixed friend picker UI on wanted posters that incorrectly referenced sleeping bags, cleaning up confusing text.\n\n### Gameplay & Balance\n- Wolves now correctly handle damage after being destroyed, fixing unintended hurt behavior.\n- Connect modal’s website button now displays the correct server link during loading and after errors.\n- Player corpse clothing slots no longer wrap at slot 6, preserving proper item placement.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
@@ -277,21 +322,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Events & Rewards\n- Advent calendar now offers daily rewards from Dec 16‑25, including new gear, weapons, consumables and presents.\n\n### World & Map Improvements\n- Underground train tunnel entrances no longer sink or become buried in icy lakes.\n- Map ground renders correctly after server switches and grid labels stay steady while zooming, improving navigation clarity.\n\n### AI & Combat Targeting\n- Roaming boats and patrol helicopters now recognize respawned players as unarmed immediately.\n- Scientist boats no longer keep a killed player as a target after they respawn nearby, stopping repeated attacks.\n- PT boat gunners stop firing at players once the boat drops them as a target.\n- Roaming scientist boats will attack any player who touches their hull, preventing unarmed boarding and crew clubbing.\n\n### Stability & Crash Fixes\n- Blowing up fruit trees no longer crashes the game due to a loot container error.\n- Spectating a pooled target no longer shows stretched first‑person legs.\n\n### Travelling Vendor\n- Travelling vendor now always appears on the map with a proper route and notification.\n\n### Gameplay & Balance\n- Spectate view stretch issue resolved for smoother spectator experience.\n- Roaming boat respawn now correctly targets players, fixing spawn targeting bugs.\n- Loot container null reference crash fixed, preventing loot errors and crashes.\n- Resolved map stutter when the sun moves, smoothing gameplay.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-13": {
-    "commit_count": 33,
-    "relevant_commit_count": 12,
-    "relevant_signature": "747175,747176,747178,747207,747212,747213,747215,747216,747217,747238,747272,747274",
-    "prompt_version": "structured-read-state-v9-audit-fixes",
-    "chunk_cache": {},
-    "sections": [],
-    "status": "no_significant_updates",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "No notable player-facing changes were identified in the latest development commits.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
