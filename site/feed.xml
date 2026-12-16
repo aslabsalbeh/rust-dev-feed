@@ -6,59 +6,57 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 22:17:26 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:18:23 -0500</lastBuildDate>
     <item>
-      <title>Today's Rust Updates — Dec 15</title>
+      <title>Yesterday's Rust Updates — Dec 15</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;152 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;161 development commits&lt;/strong&gt;&lt;/p&gt;
 
 
 &lt;h3&gt;Performance &amp;amp; Stability&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748020"&gt;Fixed extremely slow object quality, improving performance when releasing objects.&lt;/li&gt;
-&lt;li data-rust-commits="748022,748092"&gt;Fixed map opening hitches that caused noticeable pauses.&lt;/li&gt;
+&lt;li data-rust-commits="748020,748022,748092"&gt;Improved overall game responsiveness by fixing a severe slowdown during object quality checks and eliminating map opening delays after launch.&lt;/li&gt;
+&lt;li data-rust-commits="748463,748405"&gt;Resolved server crash when wolves trigger landmines and corrected CH‑47 gunner scientist damage handling while mounted.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;AI &amp;amp; NPC&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748029"&gt;Dogs now have fight escalation, hit reactions, quicker turns, throw anticipation and will flee when a weapon is aimed at them.&lt;/li&gt;
-&lt;li data-rust-commits="748214"&gt;Added autonomous NPC patrol trains with wagons, guards and a rail population; trains navigate the rail network and can be taken over by guards if the driver dies.&lt;/li&gt;
-&lt;li data-rust-commits="748463"&gt;Resolved server error that occurred when a wolf stepped on a landmine, preventing crashes.&lt;/li&gt;
+&lt;li data-rust-commits="748029"&gt;Enhanced dog combat behavior with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing when targeted with weapons.&lt;/li&gt;
+&lt;li data-rust-commits="748214"&gt;Introduced autonomous NPC patrol trains complete with wagons, guards, rail population, track navigation, driver switching on death, and loading of uncoupled wagons.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Building&lt;/h3&gt;
+&lt;h3&gt;Connectivity&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748240"&gt;Rail link ramps now only spawn where they can connect to the above‑ground rail network, preventing isolated ramps.&lt;/li&gt;
-&lt;li data-rust-commits="748275"&gt;Cave building areas no longer generate inside monument no‑build zones, making caves usable for construction.&lt;/li&gt;
-&lt;li data-rust-commits="748225"&gt;Sculptable rocks retain their carved shape when placed inside a backpack.&lt;/li&gt;
-&lt;li data-rust-commits="748279"&gt;Large rock formations no longer spawn inside monument no‑build zones, preventing blocked building areas.&lt;/li&gt;
+&lt;li data-rust-commits="748117"&gt;Fixed Steamworks integration to stop endless loading when server info queries fail.&lt;/li&gt;
+&lt;li data-rust-commits="748118"&gt;Reduced server rules timeout so unresponsive servers now report an error after roughly 12 seconds instead of 51 seconds.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Server &amp;amp; Connectivity&lt;/h3&gt;
+&lt;h3&gt;World &amp;amp; Build&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748117"&gt;Fixed server browser hanging forever when a query packet is lost.&lt;/li&gt;
-&lt;li data-rust-commits="748118"&gt;Reduced server rules timeout so unresponsive servers now show an error after ~12 seconds instead of ~51 seconds.&lt;/li&gt;
-&lt;li data-rust-commits="748119"&gt;Corrected the connect modal’s website button to show the proper server link while loading or after an error.&lt;/li&gt;
+&lt;li data-rust-commits="748240,748275"&gt;Ensured rail link ramps correctly connect to the above‑ground network and prevented caves from spawning inside monument no‑build zones.&lt;/li&gt;
+&lt;li data-rust-commits="748279,748225"&gt;Stopped large rock formations from appearing inside monument no‑build zones and preserved player‑carved details on sculptable rocks when stored in backpacks.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;h3&gt;UI &amp;amp; Panels&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748453"&gt;Recently seen players are now displayed again on wanted posters.&lt;/li&gt;
-&lt;li data-rust-commits="748303"&gt;Wanted poster functionality restored; taking a photo now opens the friend picker as intended.&lt;/li&gt;
-&lt;li data-rust-commits="748454"&gt;Wanted poster UI issues fixed, improving reliability of posting and viewing bounties.&lt;/li&gt;
-&lt;li data-rust-commits="748101"&gt;Player corpse clothing slots display correctly without wrapping at six slots.&lt;/li&gt;
+&lt;li data-rust-commits="748301,748303,748320,748453"&gt;Fixed drifting name tags on panels, restored the &amp;quot;Take Photo&amp;quot; button functionality on wanted posters, corrected friend picker text, and brought back the list of recently seen players on wanted posters.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Combat &amp;amp; Vehicles&lt;/h3&gt;
+&lt;h3&gt;Respawn System&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748405"&gt;Scientists mounted on CH47 gunner no longer receive unintended damage.&lt;/li&gt;
+&lt;li data-rust-commits="748571"&gt;Expanded valid random respawn areas by over 50%, adding more beach, jungle, and proximity options and allowing spawns near fishing villages.&lt;/li&gt;
+&lt;li data-rust-commits="748572,748574"&gt;Enabled apartment spawns after six deaths with configurable settings and added additional randomised spawn points to diversify player respawns.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="748464"&gt;Wolves no longer damage the attacker after being destroyed, fixing combat interactions.&lt;/li&gt;
-&lt;li data-rust-commits="748301"&gt;Name tags on panels no longer drift away after filing an F7 report, keeping player identifiers visible.&lt;/li&gt;
+&lt;li data-rust-commits="748464"&gt;Wolves now correctly apply damage to attackers when they are hurt or destroyed, fixing combat inconsistencies.&lt;/li&gt;
+&lt;li data-rust-commits="748101"&gt;Player corpse clothing slots no longer wrap at six, ensuring all equipped items display correctly on corpses.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="748119"&gt;Connect modal&amp;#x27;s website button now correctly displays the current server&amp;#x27;s link, fixing the previous server link bleed during loading or errors.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-15</guid>
-      <pubDate>Tue, 15 Dec 2026 22:17:26 -0500</pubDate>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0500</pubDate>
     </item>
     <item>
-      <title>Yesterday's Rust Updates — Dec 14</title>
+      <title>Rust Updates — 2 Days Ago — Dec 14</title>
       <description>&lt;div class="rust-dev-summary"&gt;
 &lt;p&gt;&lt;strong&gt;89 development commits&lt;/strong&gt;&lt;/p&gt;
 
@@ -100,7 +98,7 @@
       <pubDate>Mon, 14 Dec 2026 12:00:00 -0500</pubDate>
     </item>
     <item>
-      <title>Rust Updates — 2 Days Ago — Dec 13</title>
+      <title>Rust Development Updates — Dec 13</title>
       <description>&lt;div class="rust-dev-summary"&gt;
 &lt;p&gt;&lt;strong&gt;33 development commits&lt;/strong&gt;&lt;/p&gt;
 
