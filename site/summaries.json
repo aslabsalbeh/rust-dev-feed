@@ -1,4 +1,19 @@
 {
+  "2026-12-17": {
+    "commit_count": 1,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v9-audit-fixes",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-16": {
     "commit_count": 123,
     "relevant_commit_count": 19,
@@ -258,139 +273,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Performance & Stability\n- Fixed severe slowdown when applying object quality, restoring smooth performance.\n- Resolved map opening hitches for smoother map loading.\n- Fixed server browser hanging after lost query packets, preventing indefinite waits.\n- Reduced server rules timeout to ~12 seconds, giving faster feedback on unresponsive servers.\n\n### AI & Animal Behavior\n- Enhanced dog AI with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing from aimed weapons.\n- Added autonomous NPC patrol trains with wagons, guards, and rail network interactions.\n- Fixed server error caused by wolves stepping on landmines, improving wolf interaction stability.\n\n### World & Building\n- Ensured rail link ramps always connect to the above‑ground rail network.\n- Prevented caves and large rock formations from spawning inside monument no‑build zones, restoring usable building areas.\n\n### Respawn & Spawn System\n- Expanded random respawn validation, increasing allowed beach and jungle spawn distances and reducing monument‑zone buffer, boosting overall valid respawn area by over 50 %.\n- Added optional apartment respawn after six deaths, with a 30‑minute cooldown and toggleable setting.\n- Added additional randomised spawn points for greater respawn diversity.\n\n### Combat & Damage\n- Fixed CH‑47 gunner damage calculation when scientists are mounted, ensuring correct damage handling.\n\n### Quality of Life\n- Wanted posters now display recently seen players, letting you identify recent activity.\n- The \"Take Photo\" button on wanted posters now correctly opens the friend picker in Unity builds, restoring the ability to tag friends.\n- Player name tags no longer drift away after reporting a player (F7), ensuring tags stay correctly positioned.\n- Sculpted rocks kept in a backpack retain their carvings, preventing loss of work when stored.\n- Fixed friend picker UI on wanted posters that incorrectly referenced sleeping bags, cleaning up confusing text.\n\n### Gameplay & Balance\n- Wolves now correctly handle damage after being destroyed, fixing unintended hurt behavior.\n- Connect modal’s website button now displays the correct server link during loading and after errors.\n- Player corpse clothing slots no longer wrap at slot 6, preserving proper item placement.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-14": {
-    "commit_count": 89,
-    "relevant_commit_count": 28,
-    "relevant_signature": "747485,747486,747656,747711,747712,747720,747721,747736,747755,747756,747771,747772,747773,747774,747783,747784,747785,747789,747793,747794,747795,747796,747797,747828,747837,747839,747847,747857",
-    "prompt_version": "structured-read-state-v9-audit-fixes",
-    "chunk_cache": {},
-    "sections": [
-      {
-        "title": "Events & Rewards",
-        "items": [
-          {
-            "text": "Advent calendar now offers daily rewards from Dec 16‑25, including new gear, weapons, consumables and presents.",
-            "commit_ids": [
-              747485,
-              747486
-            ]
-          }
-        ]
-      },
-      {
-        "title": "World & Map Improvements",
-        "items": [
-          {
-            "text": "Underground train tunnel entrances no longer sink or become buried in icy lakes.",
-            "commit_ids": [
-              747736
-            ]
-          },
-          {
-            "text": "Map ground renders correctly after server switches and grid labels stay steady while zooming, improving navigation clarity.",
-            "commit_ids": [
-              747774,
-              747773
-            ]
-          }
-        ]
-      },
-      {
-        "title": "AI & Combat Targeting",
-        "items": [
-          {
-            "text": "Roaming boats and patrol helicopters now recognize respawned players as unarmed immediately.",
-            "commit_ids": [
-              747783
-            ]
-          },
-          {
-            "text": "Scientist boats no longer keep a killed player as a target after they respawn nearby, stopping repeated attacks.",
-            "commit_ids": [
-              747784
-            ]
-          },
-          {
-            "text": "PT boat gunners stop firing at players once the boat drops them as a target.",
-            "commit_ids": [
-              747785
-            ]
-          },
-          {
-            "text": "Roaming scientist boats will attack any player who touches their hull, preventing unarmed boarding and crew clubbing.",
-            "commit_ids": [
-              747796
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Stability & Crash Fixes",
-        "items": [
-          {
-            "text": "Blowing up fruit trees no longer crashes the game due to a loot container error.",
-            "commit_ids": [
-              747720
-            ]
-          },
-          {
-            "text": "Spectating a pooled target no longer shows stretched first‑person legs.",
-            "commit_ids": [
-              747837
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Travelling Vendor",
-        "items": [
-          {
-            "text": "Travelling vendor now always appears on the map with a proper route and notification.",
-            "commit_ids": [
-              747847,
-              747857
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Spectate view stretch issue resolved for smoother spectator experience.",
-            "commit_ids": [
-              747839
-            ]
-          },
-          {
-            "text": "Roaming boat respawn now correctly targets players, fixing spawn targeting bugs.",
-            "commit_ids": [
-              747789
-            ]
-          },
-          {
-            "text": "Loot container null reference crash fixed, preventing loot errors and crashes.",
-            "commit_ids": [
-              747721
-            ]
-          },
-          {
-            "text": "Resolved map stutter when the sun moves, smoothing gameplay.",
-            "commit_ids": [
-              747711
-            ]
-          }
-        ]
-      }
-    ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "### Events & Rewards\n- Advent calendar now offers daily rewards from Dec 16‑25, including new gear, weapons, consumables and presents.\n\n### World & Map Improvements\n- Underground train tunnel entrances no longer sink or become buried in icy lakes.\n- Map ground renders correctly after server switches and grid labels stay steady while zooming, improving navigation clarity.\n\n### AI & Combat Targeting\n- Roaming boats and patrol helicopters now recognize respawned players as unarmed immediately.\n- Scientist boats no longer keep a killed player as a target after they respawn nearby, stopping repeated attacks.\n- PT boat gunners stop firing at players once the boat drops them as a target.\n- Roaming scientist boats will attack any player who touches their hull, preventing unarmed boarding and crew clubbing.\n\n### Stability & Crash Fixes\n- Blowing up fruit trees no longer crashes the game due to a loot container error.\n- Spectating a pooled target no longer shows stretched first‑person legs.\n\n### Travelling Vendor\n- Travelling vendor now always appears on the map with a proper route and notification.\n\n### Gameplay & Balance\n- Spectate view stretch issue resolved for smoother spectator experience.\n- Roaming boat respawn now correctly targets players, fixing spawn targeting bugs.\n- Loot container null reference crash fixed, preventing loot errors and crashes.\n- Resolved map stutter when the sun moves, smoothing gameplay.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
