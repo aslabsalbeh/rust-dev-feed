@@ -1,35 +1,77 @@
 {
   "2026-12-18": {
-    "commit_count": 134,
-    "relevant_commit_count": 49,
-    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158",
+    "commit_count": 150,
+    "relevant_commit_count": 58,
+    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158,751168,751169,751172,751182,751196,751197,751219,751220,751225",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Events & Loot",
+        "title": "Christmas Event",
         "items": [
           {
-            "text": "Updated the present drop to use the newer airdrop loot table, changing the loot you receive from presents.",
+            "text": "Updated present drop to use newer airdrop loot table, improving loot variety.",
             "commit_ids": [
               749729,
               749760
             ]
           },
           {
-            "text": "Fixed the Christmas event present spawning so presents now appear correctly during the event.",
+            "text": "Fixed present spawning activation during the Xmas event.",
             "commit_ids": [
-              749783,
-              749780
+              749783
             ]
           }
         ]
       },
       {
-        "title": "Monument Reset Mechanics",
+        "title": "World Objects",
         "items": [
           {
-            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.",
+            "text": "Fixed invisible or broken models by clearing missing mesh references on various props and weapons.",
+            "commit_ids": [
+              751002,
+              751004
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Map UI",
+        "items": [
+          {
+            "text": "Prevented map from zooming out beyond edges on ultrawide monitors, ensuring proper map view.",
+            "commit_ids": [
+              751026,
+              751027
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Map Lighting",
+        "items": [
+          {
+            "text": "Street lamps now illuminate only when the power plant has power, enhancing night‑time visibility.",
+            "commit_ids": [
+              751128,
+              751129
+            ]
+          },
+          {
+            "text": "Safe zones receive extra lamps at night, improving visibility.",
+            "commit_ids": [
+              751128,
+              751129
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Monument & Base Resets",
+        "items": [
+          {
+            "text": "Sleeping or dead players in underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
             "commit_ids": [
               751109
             ]
@@ -37,53 +79,57 @@
         ]
       },
       {
-        "title": "Audio/Environmental Bugs",
+        "title": "UI & HUD",
         "items": [
           {
-            "text": "Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.",
+            "text": "Fixed loot timer appearing tiny on attachment slots.",
             "commit_ids": [
-              751157
+              751196,
+              751197
             ]
           }
         ]
       },
       {
-        "title": "Map & Navigation",
+        "title": "Gameplay & Mechanics",
         "items": [
           {
-            "text": "Map grid names no longer appear through fog of war, preventing misleading navigation cues.",
+            "text": "Scope fade now clean, no dark lines obscuring view when aiming.",
             "commit_ids": [
-              751154,
+              751168
+            ]
+          },
+          {
+            "text": "Bushes hidden under foundations no longer produce sound, improving stealth.",
+            "commit_ids": [
+              751157
+            ]
+          },
+          {
+            "text": "Map grid names no longer appear through fog of war, preserving map concealment.",
+            "commit_ids": [
               751153
             ]
           },
           {
-            "text": "Fog of war rendering is now smooth on the panels map, improving visibility consistency.",
+            "text": "Fixed physics issues with gingerbread walls and debris, ensuring walls behave correctly and debris reacts realistically during combat.",
             "commit_ids": [
-              751152,
-              751151
-            ]
-          },
-          {
-            "text": "Map zoom is constrained to map edges on ultrawide monitors, avoiding accidental off‑map views.",
-            "commit_ids": [
-              751026
+              749763
             ]
           }
         ]
       },
       {
-        "title": "Server & Connectivity",
+        "title": "Connectivity & Server",
         "items": [
           {
-            "text": "Server browser joins are faster, reducing wait times when connecting via Panels.",
+            "text": "Server browser joins are faster, reducing wait times when connecting to servers.",
             "commit_ids": [
-              750918,
               750917
             ]
           },
           {
-            "text": "Steam authentication failures with Steam Networking + SDR are resolved, allowing reliable server connections.",
+            "text": "Steam authentication failures resolved, improving connection reliability for players using Steam networking and SDR.",
             "commit_ids": [
               750904
             ]
@@ -91,12 +137,12 @@
         ]
       },
       {
-        "title": "Physics & Combat",
+        "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Gingerbread wall and gib physics are corrected, fixing unexpected wall break behavior and improving combat realism.",
+            "text": "New seasonal Christmas monuments added to the world.",
             "commit_ids": [
-              749763
+              749780
             ]
           }
         ]
@@ -105,27 +151,15 @@
         "title": "Quality of Life",
         "items": [
           {
-            "text": "CUI grids no longer collapse and icons retain their proper images instead of resetting to the Rust logo.",
+            "text": "Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.",
             "commit_ids": [
-              751086
+              751151
             ]
           },
           {
-            "text": "Vehicle loot editing panel now works correctly, fixing review-related issues.",
+            "text": "Server browser protocol fixed, improving server list visibility and connection reliability.",
             "commit_ids": [
-              751080
-            ]
-          },
-          {
-            "text": "Map now supports ultrawide zoom, allowing a broader view for players with ultrawide monitors.",
-            "commit_ids": [
-              751027
-            ]
-          },
-          {
-            "text": "Sorting settings no longer break when an unknown sort mode is selected, restoring proper inventory sorting.",
-            "commit_ids": [
-              750934
+              750918
             ]
           }
         ]
@@ -134,41 +168,47 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Events & Loot\n- Updated the present drop to use the newer airdrop loot table, changing the loot you receive from presents.\n- Fixed the Christmas event present spawning so presents now appear correctly during the event.\n\n### Monument Reset Mechanics\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.\n\n### Audio/Environmental Bugs\n- Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.\n\n### Map & Navigation\n- Map grid names no longer appear through fog of war, preventing misleading navigation cues.\n- Fog of war rendering is now smooth on the panels map, improving visibility consistency.\n- Map zoom is constrained to map edges on ultrawide monitors, avoiding accidental off‑map views.\n\n### Server & Connectivity\n- Server browser joins are faster, reducing wait times when connecting via Panels.\n- Steam authentication failures with Steam Networking + SDR are resolved, allowing reliable server connections.\n\n### Physics & Combat\n- Gingerbread wall and gib physics are corrected, fixing unexpected wall break behavior and improving combat realism.\n\n### Quality of Life\n- CUI grids no longer collapse and icons retain their proper images instead of resetting to the Rust logo.\n- Vehicle loot editing panel now works correctly, fixing review-related issues.\n- Map now supports ultrawide zoom, allowing a broader view for players with ultrawide monitors.\n- Sorting settings no longer break when an unknown sort mode is selected, restoring proper inventory sorting.",
+    "summary": "### Christmas Event\n- Updated present drop to use newer airdrop loot table, improving loot variety.\n- Fixed present spawning activation during the Xmas event.\n\n### World Objects\n- Fixed invisible or broken models by clearing missing mesh references on various props and weapons.\n\n### Map UI\n- Prevented map from zooming out beyond edges on ultrawide monitors, ensuring proper map view.\n\n### Map Lighting\n- Street lamps now illuminate only when the power plant has power, enhancing night‑time visibility.\n- Safe zones receive extra lamps at night, improving visibility.\n\n### Monument & Base Resets\n- Sleeping or dead players in underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### UI & HUD\n- Fixed loot timer appearing tiny on attachment slots.\n\n### Gameplay & Mechanics\n- Scope fade now clean, no dark lines obscuring view when aiming.\n- Bushes hidden under foundations no longer produce sound, improving stealth.\n- Map grid names no longer appear through fog of war, preserving map concealment.\n- Fixed physics issues with gingerbread walls and debris, ensuring walls behave correctly and debris reacts realistically during combat.\n\n### Connectivity & Server\n- Server browser joins are faster, reducing wait times when connecting to servers.\n- Steam authentication failures resolved, improving connection reliability for players using Steam networking and SDR.\n\n### Gameplay & Balance\n- New seasonal Christmas monuments added to the world.\n\n### Quality of Life\n- Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.\n- Server browser protocol fixed, improving server list visibility and connection reliability.",
     "new_items": [
       {
-        "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.",
+        "text": "Fixed loot timer appearing tiny on attachment slots.",
         "commit_ids": [
-          751109
+          751196,
+          751197
         ],
-        "section": "Monument Reset Mechanics"
+        "section": "UI & HUD"
       },
       {
-        "text": "Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.",
+        "text": "Scope fade now clean, no dark lines obscuring view when aiming.",
+        "commit_ids": [
+          751168
+        ],
+        "section": "Gameplay & Mechanics"
+      },
+      {
+        "text": "Bushes hidden under foundations no longer produce sound, improving stealth.",
         "commit_ids": [
           751157
         ],
-        "section": "Audio/Environmental Bugs"
+        "section": "Gameplay & Mechanics"
       },
       {
-        "text": "Map grid names no longer appear through fog of war, preventing misleading navigation cues.",
+        "text": "Map grid names no longer appear through fog of war, preserving map concealment.",
         "commit_ids": [
-          751154,
           751153
         ],
-        "section": "Map & Navigation"
+        "section": "Gameplay & Mechanics"
       },
       {
-        "text": "Fog of war rendering is now smooth on the panels map, improving visibility consistency.",
+        "text": "Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.",
         "commit_ids": [
-          751152,
           751151
         ],
-        "section": "Map & Navigation"
+        "section": "Quality of Life"
       }
     ],
     "new_relevant_count": 6,
-    "new_summary": "- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.\n- Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.\n- Map grid names no longer appear through fog of war, preventing misleading navigation cues.\n- Fog of war rendering is now smooth on the panels map, improving visibility consistency."
+    "new_summary": "- Fixed loot timer appearing tiny on attachment slots.\n- Scope fade now clean, no dark lines obscuring view when aiming.\n- Bushes hidden under foundations no longer produce sound, improving stealth.\n- Map grid names no longer appear through fog of war, preserving map concealment.\n- Fog of war on the panels map is now smooth, eliminating choppy visual artifacts."
   },
   "2026-12-17": {
     "commit_count": 108,
