@@ -1,4 +1,19 @@
 {
+  "2026-12-18": {
+    "commit_count": 2,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v9-audit-fixes",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-17": {
     "commit_count": 108,
     "relevant_commit_count": 35,
@@ -200,185 +215,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Spawning\n- Added optional beach region selection for player spawn; servers can enable/disable via convar, with default random fallback.\n\n### Deployables\n- Increased max player‑placed bags/beds to 50 (up from 15) and expanded bag reset radius to 300 m (was 50 m).\n\n### UI & Quality of Life\n- Vending machine admin panel bugs fixed, improving management and transactions.\n- Escape key now correctly closes windows after dropdowns, preventing accidental UI closures.\n- Chicken coop water panel issues resolved, ensuring proper water management UI.\n- F7 report window now opens correctly from panels, restoring reporting functionality.\n\n### Gameplay & Balance\n- Sleeping bag placement now uses a spatial grid, reducing lag when placing bags.\n- Arched iron gates now have dedicated bullet collision, making them block shots.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-15": {
-    "commit_count": 162,
-    "relevant_commit_count": 46,
-    "relevant_signature": "748020,748021,748022,748029,748069,748070,748089,748090,748091,748092,748101,748106,748109,748117,748118,748119,748120,748148,748151,748198,748214,748225,748232,748240,748275,748279,748301,748303,748304,748320,748350,748351,748369,748405,748453,748454,748463,748464,748504,748522,748524,748571,748572,748573,748574,748592",
-    "prompt_version": "structured-read-state-v9-audit-fixes",
-    "chunk_cache": {},
-    "sections": [
-      {
-        "title": "Performance & Stability",
-        "items": [
-          {
-            "text": "Fixed severe slowdown when applying object quality, restoring smooth performance.",
-            "commit_ids": [
-              748020
-            ]
-          },
-          {
-            "text": "Resolved map opening hitches for smoother map loading.",
-            "commit_ids": [
-              748022,
-              748092
-            ]
-          },
-          {
-            "text": "Fixed server browser hanging after lost query packets, preventing indefinite waits.",
-            "commit_ids": [
-              748117
-            ]
-          },
-          {
-            "text": "Reduced server rules timeout to ~12 seconds, giving faster feedback on unresponsive servers.",
-            "commit_ids": [
-              748118
-            ]
-          }
-        ]
-      },
-      {
-        "title": "AI & Animal Behavior",
-        "items": [
-          {
-            "text": "Enhanced dog AI with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing from aimed weapons.",
-            "commit_ids": [
-              748029
-            ]
-          },
-          {
-            "text": "Added autonomous NPC patrol trains with wagons, guards, and rail network interactions.",
-            "commit_ids": [
-              748214
-            ]
-          },
-          {
-            "text": "Fixed server error caused by wolves stepping on landmines, improving wolf interaction stability.",
-            "commit_ids": [
-              748463
-            ]
-          }
-        ]
-      },
-      {
-        "title": "World & Building",
-        "items": [
-          {
-            "text": "Ensured rail link ramps always connect to the above‑ground rail network.",
-            "commit_ids": [
-              748240
-            ]
-          },
-          {
-            "text": "Prevented caves and large rock formations from spawning inside monument no‑build zones, restoring usable building areas.",
-            "commit_ids": [
-              748275,
-              748279
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Respawn & Spawn System",
-        "items": [
-          {
-            "text": "Expanded random respawn validation, increasing allowed beach and jungle spawn distances and reducing monument‑zone buffer, boosting overall valid respawn area by over 50 %.",
-            "commit_ids": [
-              748571
-            ]
-          },
-          {
-            "text": "Added optional apartment respawn after six deaths, with a 30‑minute cooldown and toggleable setting.",
-            "commit_ids": [
-              748572
-            ]
-          },
-          {
-            "text": "Added additional randomised spawn points for greater respawn diversity.",
-            "commit_ids": [
-              748574
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Combat & Damage",
-        "items": [
-          {
-            "text": "Fixed CH‑47 gunner damage calculation when scientists are mounted, ensuring correct damage handling.",
-            "commit_ids": [
-              748405
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Quality of Life",
-        "items": [
-          {
-            "text": "Wanted posters now display recently seen players, letting you identify recent activity.",
-            "commit_ids": [
-              748453
-            ]
-          },
-          {
-            "text": "The \"Take Photo\" button on wanted posters now correctly opens the friend picker in Unity builds, restoring the ability to tag friends.",
-            "commit_ids": [
-              748303
-            ]
-          },
-          {
-            "text": "Player name tags no longer drift away after reporting a player (F7), ensuring tags stay correctly positioned.",
-            "commit_ids": [
-              748301
-            ]
-          },
-          {
-            "text": "Sculpted rocks kept in a backpack retain their carvings, preventing loss of work when stored.",
-            "commit_ids": [
-              748225
-            ]
-          },
-          {
-            "text": "Fixed friend picker UI on wanted posters that incorrectly referenced sleeping bags, cleaning up confusing text.",
-            "commit_ids": [
-              748320
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Wolves now correctly handle damage after being destroyed, fixing unintended hurt behavior.",
-            "commit_ids": [
-              748464
-            ]
-          },
-          {
-            "text": "Connect modal’s website button now displays the correct server link during loading and after errors.",
-            "commit_ids": [
-              748119
-            ]
-          },
-          {
-            "text": "Player corpse clothing slots no longer wrap at slot 6, preserving proper item placement.",
-            "commit_ids": [
-              748101
-            ]
-          }
-        ]
-      }
-    ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "### Performance & Stability\n- Fixed severe slowdown when applying object quality, restoring smooth performance.\n- Resolved map opening hitches for smoother map loading.\n- Fixed server browser hanging after lost query packets, preventing indefinite waits.\n- Reduced server rules timeout to ~12 seconds, giving faster feedback on unresponsive servers.\n\n### AI & Animal Behavior\n- Enhanced dog AI with fight escalation, hit reactions, faster turning, throw anticipation, and fleeing from aimed weapons.\n- Added autonomous NPC patrol trains with wagons, guards, and rail network interactions.\n- Fixed server error caused by wolves stepping on landmines, improving wolf interaction stability.\n\n### World & Building\n- Ensured rail link ramps always connect to the above‑ground rail network.\n- Prevented caves and large rock formations from spawning inside monument no‑build zones, restoring usable building areas.\n\n### Respawn & Spawn System\n- Expanded random respawn validation, increasing allowed beach and jungle spawn distances and reducing monument‑zone buffer, boosting overall valid respawn area by over 50 %.\n- Added optional apartment respawn after six deaths, with a 30‑minute cooldown and toggleable setting.\n- Added additional randomised spawn points for greater respawn diversity.\n\n### Combat & Damage\n- Fixed CH‑47 gunner damage calculation when scientists are mounted, ensuring correct damage handling.\n\n### Quality of Life\n- Wanted posters now display recently seen players, letting you identify recent activity.\n- The \"Take Photo\" button on wanted posters now correctly opens the friend picker in Unity builds, restoring the ability to tag friends.\n- Player name tags no longer drift away after reporting a player (F7), ensuring tags stay correctly positioned.\n- Sculpted rocks kept in a backpack retain their carvings, preventing loss of work when stored.\n- Fixed friend picker UI on wanted posters that incorrectly referenced sleeping bags, cleaning up confusing text.\n\n### Gameplay & Balance\n- Wolves now correctly handle damage after being destroyed, fixing unintended hurt behavior.\n- Connect modal’s website button now displays the correct server link during loading and after errors.\n- Player corpse clothing slots no longer wrap at slot 6, preserving proper item placement.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
