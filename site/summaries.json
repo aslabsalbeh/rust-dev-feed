@@ -1,55 +1,77 @@
 {
   "2026-12-18": {
-    "commit_count": 79,
-    "relevant_commit_count": 24,
-    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027",
+    "commit_count": 104,
+    "relevant_commit_count": 30,
+    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Map & UI",
+        "title": "Events & Loot",
         "items": [
           {
-            "text": "Fixed map zoom on ultrawide monitors so the map no longer scrolls past its edges.",
-            "commit_ids": [
-              751026,
-              751027
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Events",
-        "items": [
-          {
-            "text": "Restored proper spawning of Christmas event presents, making them appear again during the holiday event.",
-            "commit_ids": [
-              749783
-            ]
-          },
-          {
-            "text": "Updated the Christmas present drop to use the newer airdrop loot table, changing the items you can get from presents.",
+            "text": "Updated the present drop to use the newer airdrop loot table.",
             "commit_ids": [
               749729,
               749760
             ]
+          },
+          {
+            "text": "Fixed the Christmas event present spawning to be active.",
+            "commit_ids": [
+              749783
+            ]
           }
         ]
       },
       {
-        "title": "Connectivity",
+        "title": "Monument Reset",
         "items": [
           {
-            "text": "Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection issues.",
+            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
             "commit_ids": [
-              750904
+              751109
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life & Stability",
+        "items": [
+          {
+            "text": "Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.",
+            "commit_ids": [
+              751086
             ]
           },
           {
-            "text": "Reduced server browser join times by fixing slow joins from the panels server browser.",
+            "text": "Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.",
             "commit_ids": [
-              750917,
-              750918
+              751080
+            ]
+          },
+          {
+            "text": "Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.",
+            "commit_ids": [
+              751026
+            ]
+          },
+          {
+            "text": "Corrected sorting settings that could break when an unknown sort mode was selected, restoring reliable inventory sorting.",
+            "commit_ids": [
+              750934
+            ]
+          },
+          {
+            "text": "Improved server browser performance in panels, eliminating slow join times.",
+            "commit_ids": [
+              750917
+            ]
+          },
+          {
+            "text": "Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection errors.",
+            "commit_ids": [
+              750904
             ]
           }
         ]
@@ -58,21 +80,15 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Auto turrets now work correctly when replaying older demo files.",
+            "text": "Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.",
             "commit_ids": [
-              750945
+              751027
             ]
           },
           {
-            "text": "Inventory sorting no longer breaks when an unknown sort mode is selected.",
+            "text": "Fixed server browser protocol issues, improving server list visibility and connection stability.",
             "commit_ids": [
-              750934
-            ]
-          },
-          {
-            "text": "Skin viewer now displays correctly instead of appearing dark before joining a server.",
-            "commit_ids": [
-              750842
+              750918
             ]
           }
         ]
@@ -81,33 +97,46 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Map & UI\n- Fixed map zoom on ultrawide monitors so the map no longer scrolls past its edges.\n\n### Events\n- Restored proper spawning of Christmas event presents, making them appear again during the holiday event.\n- Updated the Christmas present drop to use the newer airdrop loot table, changing the items you can get from presents.\n\n### Connectivity\n- Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection issues.\n- Reduced server browser join times by fixing slow joins from the panels server browser.\n\n### Gameplay & Balance\n- Auto turrets now work correctly when replaying older demo files.\n- Inventory sorting no longer breaks when an unknown sort mode is selected.\n- Skin viewer now displays correctly instead of appearing dark before joining a server.",
+    "summary": "### Events & Loot\n- Updated the present drop to use the newer airdrop loot table.\n- Fixed the Christmas event present spawning to be active.\n\n### Monument Reset\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### Quality of Life & Stability\n- Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.\n- Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.\n- Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.\n- Corrected sorting settings that could break when an unknown sort mode was selected, restoring reliable inventory sorting.\n- Improved server browser performance in panels, eliminating slow join times.\n- Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection errors.\n\n### Gameplay & Balance\n- Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.\n- Fixed server browser protocol issues, improving server list visibility and connection stability.",
     "new_items": [
       {
-        "text": "Fixed map zoom on ultrawide monitors so the map no longer scrolls past its edges.",
+        "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
         "commit_ids": [
-          751026,
+          751109
+        ],
+        "section": "Monument Reset"
+      },
+      {
+        "text": "Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.",
+        "commit_ids": [
+          751086
+        ],
+        "section": "Quality of Life & Stability"
+      },
+      {
+        "text": "Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.",
+        "commit_ids": [
+          751080
+        ],
+        "section": "Quality of Life & Stability"
+      },
+      {
+        "text": "Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.",
+        "commit_ids": [
+          751026
+        ],
+        "section": "Quality of Life & Stability"
+      },
+      {
+        "text": "Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.",
+        "commit_ids": [
           751027
-        ],
-        "section": "Map & UI"
-      },
-      {
-        "text": "Auto turrets now work correctly when replaying older demo files.",
-        "commit_ids": [
-          750945
-        ],
-        "section": "Gameplay & Balance"
-      },
-      {
-        "text": "Inventory sorting no longer breaks when an unknown sort mode is selected.",
-        "commit_ids": [
-          750934
         ],
         "section": "Gameplay & Balance"
       }
     ],
-    "new_relevant_count": 4,
-    "new_summary": "- Fixed map zoom on ultrawide monitors so the map no longer scrolls past its edges.\n- Auto turrets now work correctly when replaying older demo files.\n- Inventory sorting no longer breaks when an unknown sort mode is selected."
+    "new_relevant_count": 5,
+    "new_summary": "- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n- Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.\n- Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.\n- Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.\n- Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once."
   },
   "2026-12-17": {
     "commit_count": 108,
