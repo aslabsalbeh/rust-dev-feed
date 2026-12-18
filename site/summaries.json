@@ -1,8 +1,8 @@
 {
   "2026-12-18": {
-    "commit_count": 104,
-    "relevant_commit_count": 30,
-    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109",
+    "commit_count": 134,
+    "relevant_commit_count": 49,
+    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
@@ -10,25 +10,26 @@
         "title": "Events & Loot",
         "items": [
           {
-            "text": "Updated the present drop to use the newer airdrop loot table.",
+            "text": "Updated the present drop to use the newer airdrop loot table, changing the loot you receive from presents.",
             "commit_ids": [
               749729,
               749760
             ]
           },
           {
-            "text": "Fixed the Christmas event present spawning to be active.",
+            "text": "Fixed the Christmas event present spawning so presents now appear correctly during the event.",
             "commit_ids": [
-              749783
+              749783,
+              749780
             ]
           }
         ]
       },
       {
-        "title": "Monument Reset",
+        "title": "Monument Reset Mechanics",
         "items": [
           {
-            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
+            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.",
             "commit_ids": [
               751109
             ]
@@ -36,40 +37,53 @@
         ]
       },
       {
-        "title": "Quality of Life & Stability",
+        "title": "Audio/Environmental Bugs",
         "items": [
           {
-            "text": "Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.",
+            "text": "Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.",
             "commit_ids": [
-              751086
+              751157
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Map & Navigation",
+        "items": [
+          {
+            "text": "Map grid names no longer appear through fog of war, preventing misleading navigation cues.",
+            "commit_ids": [
+              751154,
+              751153
             ]
           },
           {
-            "text": "Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.",
+            "text": "Fog of war rendering is now smooth on the panels map, improving visibility consistency.",
             "commit_ids": [
-              751080
+              751152,
+              751151
             ]
           },
           {
-            "text": "Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.",
+            "text": "Map zoom is constrained to map edges on ultrawide monitors, avoiding accidental off‑map views.",
             "commit_ids": [
               751026
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Server & Connectivity",
+        "items": [
           {
-            "text": "Corrected sorting settings that could break when an unknown sort mode was selected, restoring reliable inventory sorting.",
+            "text": "Server browser joins are faster, reducing wait times when connecting via Panels.",
             "commit_ids": [
-              750934
-            ]
-          },
-          {
-            "text": "Improved server browser performance in panels, eliminating slow join times.",
-            "commit_ids": [
+              750918,
               750917
             ]
           },
           {
-            "text": "Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection errors.",
+            "text": "Steam authentication failures with Steam Networking + SDR are resolved, allowing reliable server connections.",
             "commit_ids": [
               750904
             ]
@@ -77,18 +91,41 @@
         ]
       },
       {
-        "title": "Gameplay & Balance",
+        "title": "Physics & Combat",
         "items": [
           {
-            "text": "Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.",
+            "text": "Gingerbread wall and gib physics are corrected, fixing unexpected wall break behavior and improving combat realism.",
+            "commit_ids": [
+              749763
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life",
+        "items": [
+          {
+            "text": "CUI grids no longer collapse and icons retain their proper images instead of resetting to the Rust logo.",
+            "commit_ids": [
+              751086
+            ]
+          },
+          {
+            "text": "Vehicle loot editing panel now works correctly, fixing review-related issues.",
+            "commit_ids": [
+              751080
+            ]
+          },
+          {
+            "text": "Map now supports ultrawide zoom, allowing a broader view for players with ultrawide monitors.",
             "commit_ids": [
               751027
             ]
           },
           {
-            "text": "Fixed server browser protocol issues, improving server list visibility and connection stability.",
+            "text": "Sorting settings no longer break when an unknown sort mode is selected, restoring proper inventory sorting.",
             "commit_ids": [
-              750918
+              750934
             ]
           }
         ]
@@ -97,46 +134,41 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Events & Loot\n- Updated the present drop to use the newer airdrop loot table.\n- Fixed the Christmas event present spawning to be active.\n\n### Monument Reset\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### Quality of Life & Stability\n- Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.\n- Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.\n- Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.\n- Corrected sorting settings that could break when an unknown sort mode was selected, restoring reliable inventory sorting.\n- Improved server browser performance in panels, eliminating slow join times.\n- Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection errors.\n\n### Gameplay & Balance\n- Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.\n- Fixed server browser protocol issues, improving server list visibility and connection stability.",
+    "summary": "### Events & Loot\n- Updated the present drop to use the newer airdrop loot table, changing the loot you receive from presents.\n- Fixed the Christmas event present spawning so presents now appear correctly during the event.\n\n### Monument Reset Mechanics\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.\n\n### Audio/Environmental Bugs\n- Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.\n\n### Map & Navigation\n- Map grid names no longer appear through fog of war, preventing misleading navigation cues.\n- Fog of war rendering is now smooth on the panels map, improving visibility consistency.\n- Map zoom is constrained to map edges on ultrawide monitors, avoiding accidental off‑map views.\n\n### Server & Connectivity\n- Server browser joins are faster, reducing wait times when connecting via Panels.\n- Steam authentication failures with Steam Networking + SDR are resolved, allowing reliable server connections.\n\n### Physics & Combat\n- Gingerbread wall and gib physics are corrected, fixing unexpected wall break behavior and improving combat realism.\n\n### Quality of Life\n- CUI grids no longer collapse and icons retain their proper images instead of resetting to the Rust logo.\n- Vehicle loot editing panel now works correctly, fixing review-related issues.\n- Map now supports ultrawide zoom, allowing a broader view for players with ultrawide monitors.\n- Sorting settings no longer break when an unknown sort mode is selected, restoring proper inventory sorting.",
     "new_items": [
       {
-        "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
+        "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.",
         "commit_ids": [
           751109
         ],
-        "section": "Monument Reset"
+        "section": "Monument Reset Mechanics"
       },
       {
-        "text": "Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.",
+        "text": "Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.",
         "commit_ids": [
-          751086
+          751157
         ],
-        "section": "Quality of Life & Stability"
+        "section": "Audio/Environmental Bugs"
       },
       {
-        "text": "Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.",
+        "text": "Map grid names no longer appear through fog of war, preventing misleading navigation cues.",
         "commit_ids": [
-          751080
+          751154,
+          751153
         ],
-        "section": "Quality of Life & Stability"
+        "section": "Map & Navigation"
       },
       {
-        "text": "Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.",
+        "text": "Fog of war rendering is now smooth on the panels map, improving visibility consistency.",
         "commit_ids": [
-          751026
+          751152,
+          751151
         ],
-        "section": "Quality of Life & Stability"
-      },
-      {
-        "text": "Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.",
-        "commit_ids": [
-          751027
-        ],
-        "section": "Gameplay & Balance"
+        "section": "Map & Navigation"
       }
     ],
-    "new_relevant_count": 5,
-    "new_summary": "- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n- Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.\n- Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.\n- Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.\n- Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once."
+    "new_relevant_count": 6,
+    "new_summary": "- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.\n- Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.\n- Map grid names no longer appear through fog of war, preventing misleading navigation cues.\n- Fog of war rendering is now smooth on the panels map, improving visibility consistency."
   },
   "2026-12-17": {
     "commit_count": 108,

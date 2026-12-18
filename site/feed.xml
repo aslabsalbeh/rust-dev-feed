@@ -6,48 +6,59 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Fri, 18 Dec 2026 14:17:39 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:18:13 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 18</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;104 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;134 development commits&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class="rust-new-updates"&gt;
 &lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751109"&gt;Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.&lt;/li&gt;
-&lt;li data-rust-commits="751086"&gt;Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.&lt;/li&gt;
-&lt;li data-rust-commits="751080"&gt;Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.&lt;/li&gt;
-&lt;li data-rust-commits="751026"&gt;Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.&lt;/li&gt;
-&lt;li data-rust-commits="751027"&gt;Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.&lt;/li&gt;
+&lt;li data-rust-commits="751109"&gt;Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.&lt;/li&gt;
+&lt;li data-rust-commits="751157"&gt;Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.&lt;/li&gt;
+&lt;li data-rust-commits="751154,751153"&gt;Map grid names no longer appear through fog of war, preventing misleading navigation cues.&lt;/li&gt;
+&lt;li data-rust-commits="751152,751151"&gt;Fog of war rendering is now smooth on the panels map, improving visibility consistency.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;h3&gt;Events &amp;amp; Loot&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="749729,749760"&gt;Updated the present drop to use the newer airdrop loot table.&lt;/li&gt;
-&lt;li data-rust-commits="749783"&gt;Fixed the Christmas event present spawning to be active.&lt;/li&gt;
+&lt;li data-rust-commits="749729,749760"&gt;Updated the present drop to use the newer airdrop loot table, changing the loot you receive from presents.&lt;/li&gt;
+&lt;li data-rust-commits="749783,749780"&gt;Fixed the Christmas event present spawning so presents now appear correctly during the event.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Monument Reset&lt;/h3&gt;
+&lt;h3&gt;Monument Reset Mechanics&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751109"&gt;Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.&lt;/li&gt;
+&lt;li data-rust-commits="751109"&gt;Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs, matching other monuments.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Quality of Life &amp;amp; Stability&lt;/h3&gt;
+&lt;h3&gt;Audio/Environmental Bugs&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751086"&gt;Resolved CUI grid collapse and prevented icons from reverting to the Rust logo, improving UI stability.&lt;/li&gt;
-&lt;li data-rust-commits="751080"&gt;Fixed issues in the vehicle editing loot panel, ensuring loot configurations display correctly.&lt;/li&gt;
-&lt;li data-rust-commits="751026"&gt;Prevented the map from zooming beyond its boundaries on ultrawide monitors, keeping the map view usable.&lt;/li&gt;
-&lt;li data-rust-commits="750934"&gt;Corrected sorting settings that could break when an unknown sort mode was selected, restoring reliable inventory sorting.&lt;/li&gt;
-&lt;li data-rust-commits="750917"&gt;Improved server browser performance in panels, eliminating slow join times.&lt;/li&gt;
-&lt;li data-rust-commits="750904"&gt;Fixed Steam authentication failures when connecting to servers using Steam networking and SDR, reducing connection errors.&lt;/li&gt;
+&lt;li data-rust-commits="751157"&gt;Bushes that are hidden under foundations (CullWhenInside) no longer produce sound, eliminating misleading audio cues.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751027"&gt;Added ultrawide map zoom support, allowing players with wide monitors to see more of the map at once.&lt;/li&gt;
-&lt;li data-rust-commits="750918"&gt;Fixed server browser protocol issues, improving server list visibility and connection stability.&lt;/li&gt;
+&lt;li data-rust-commits="751154,751153"&gt;Map grid names no longer appear through fog of war, preventing misleading navigation cues.&lt;/li&gt;
+&lt;li data-rust-commits="751152,751151"&gt;Fog of war rendering is now smooth on the panels map, improving visibility consistency.&lt;/li&gt;
+&lt;li data-rust-commits="751026"&gt;Map zoom is constrained to map edges on ultrawide monitors, avoiding accidental off‑map views.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Server &amp;amp; Connectivity&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="750918,750917"&gt;Server browser joins are faster, reducing wait times when connecting via Panels.&lt;/li&gt;
+&lt;li data-rust-commits="750904"&gt;Steam authentication failures with Steam Networking + SDR are resolved, allowing reliable server connections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Physics &amp;amp; Combat&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="749763"&gt;Gingerbread wall and gib physics are corrected, fixing unexpected wall break behavior and improving combat realism.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quality of Life&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="751086"&gt;CUI grids no longer collapse and icons retain their proper images instead of resetting to the Rust logo.&lt;/li&gt;
+&lt;li data-rust-commits="751080"&gt;Vehicle loot editing panel now works correctly, fixing review-related issues.&lt;/li&gt;
+&lt;li data-rust-commits="751027"&gt;Map now supports ultrawide zoom, allowing a broader view for players with ultrawide monitors.&lt;/li&gt;
+&lt;li data-rust-commits="750934"&gt;Sorting settings no longer break when an unknown sort mode is selected, restoring proper inventory sorting.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-18</guid>
-      <pubDate>Fri, 18 Dec 2026 14:17:39 -0500</pubDate>
+      <pubDate>Fri, 18 Dec 2026 16:18:13 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 17</title>
