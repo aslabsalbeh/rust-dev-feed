@@ -1,30 +1,36 @@
 {
   "2026-12-17": {
-    "commit_count": 95,
-    "relevant_commit_count": 33,
-    "relevant_signature": "749317,749361,749395,749396,749422,749433,749449,749454,749477,749491,749527,749528,749536,749566,749572,749573,749597,749599,749602,749606,749607,749608,749614,749615,749624,749625,749626,749627,749628,749629,749630,749631,749643",
+    "commit_count": 105,
+    "relevant_commit_count": 35,
+    "relevant_signature": "749317,749361,749395,749396,749422,749433,749449,749454,749477,749491,749527,749528,749536,749566,749572,749573,749597,749599,749602,749606,749607,749608,749614,749615,749624,749625,749626,749627,749628,749629,749630,749631,749643,749666,749678",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "World & Structures",
+        "title": "World & Environment",
         "items": [
           {
-            "text": "Added a button to close iron arch gates after looting, fixing LOD culling.",
+            "text": "Added a button for players to close open iron arch gates after looting.",
             "commit_ids": [
               749317
             ]
           },
           {
-            "text": "Dungeon entrances no longer spawn inside safe zones.",
+            "text": "Fixed dungeon entrances spawning inside safe zones.",
             "commit_ids": [
               749395
             ]
           },
           {
-            "text": "Raised underwater terrain around fishing village boat vendors, allowing purchased boats to exit docks without obstruction.",
+            "text": "Raised underwater terrain around fishing village boat vendors so purchased boats can exit the dock without modular boats blocking the path.",
             "commit_ids": [
               749602
+            ]
+          },
+          {
+            "text": "Fixed underwater lab card rooms not restocking and dwellers not spawning on freshly wiped servers.",
+            "commit_ids": [
+              749608
             ]
           }
         ]
@@ -33,7 +39,7 @@
         "title": "NPC & AI",
         "items": [
           {
-            "text": "NPCs now drive workcarts; guards stay on wagon floors, and an admin command lets you teleport to the back of the next AI train.",
+            "text": "Introduced NPC workcarts: AI now drives workcarts (which spawn without wagons), guards only stand on wagon floors, and added the admin command trainai.teleport to hop onto the next AI train.",
             "commit_ids": [
               749536
             ]
@@ -41,27 +47,10 @@
         ]
       },
       {
-        "title": "Underwater Labs",
+        "title": "Gameplay & Minigames",
         "items": [
           {
-            "text": "Lab card rooms now restock and dwellers spawn correctly on freshly wiped servers.",
-            "commit_ids": [
-              749608
-            ]
-          },
-          {
-            "text": "Green, blue, and red keycards correctly respawn after being taken, restoring lab room access.",
-            "commit_ids": [
-              749643
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Darts Mini-game",
-        "items": [
-          {
-            "text": "Various darts mini‑game fixes improve reliability on boats, including reticle stability, dialog persistence, darts staying on moving boats, and start‑game hit detection.",
+            "text": "Fixed multiple darts issues: reticle NaN with high friction, dialog errors, dialog staying open after game end, darts vanishing on moving boats, and hard-to-hit start game option on boats.",
             "commit_ids": [
               749625,
               749626,
@@ -71,12 +60,47 @@
         ]
       },
       {
+        "title": "Security & Access",
+        "items": [
+          {
+            "text": "Box contents no longer remain visible to unauthenticated players after a tool cupboard is placed.",
+            "commit_ids": [
+              749631
+            ]
+          },
+          {
+            "text": "Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken.",
+            "commit_ids": [
+              749643,
+              749678
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Seasonal Content",
+        "items": [
+          {
+            "text": "Fixed the gingerbread skin unlock issue.",
+            "commit_ids": [
+              749614
+            ]
+          }
+        ]
+      },
+      {
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "Box contents are no longer visible to unauthenticated players after a tool cupboard is placed.",
+            "text": "Map overlay no longer persists after being kicked, ensuring the main menu displays correctly.",
             "commit_ids": [
-              749631
+              749572
+            ]
+          },
+          {
+            "text": "Disconnecting while the deep sea map view is open no longer causes a crash, preventing NRE errors.",
+            "commit_ids": [
+              749527
             ]
           },
           {
@@ -86,56 +110,24 @@
             ]
           }
         ]
-      },
-      {
-        "title": "Bug Fixes",
-        "items": [
-          {
-            "text": "Map UI no longer remains over the main menu after being kicked.",
-            "commit_ids": [
-              749572
-            ]
-          },
-          {
-            "text": "Disconnecting while the deep sea map view is open no longer causes a crash.",
-            "commit_ids": [
-              749527
-            ]
-          }
-        ]
       }
     ],
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### World & Structures\n- Added a button to close iron arch gates after looting, fixing LOD culling.\n- Dungeon entrances no longer spawn inside safe zones.\n- Raised underwater terrain around fishing village boat vendors, allowing purchased boats to exit docks without obstruction.\n\n### NPC & AI\n- NPCs now drive workcarts; guards stay on wagon floors, and an admin command lets you teleport to the back of the next AI train.\n\n### Underwater Labs\n- Lab card rooms now restock and dwellers spawn correctly on freshly wiped servers.\n- Green, blue, and red keycards correctly respawn after being taken, restoring lab room access.\n\n### Darts Mini-game\n- Various darts mini‑game fixes improve reliability on boats, including reticle stability, dialog persistence, darts staying on moving boats, and start‑game hit detection.\n\n### Gameplay & Balance\n- Box contents are no longer visible to unauthenticated players after a tool cupboard is placed.\n- Guitar and bass instruments now deploy at the correct position, fixing placement issues.\n\n### Bug Fixes\n- Map UI no longer remains over the main menu after being kicked.\n- Disconnecting while the deep sea map view is open no longer causes a crash.",
+    "summary": "### World & Environment\n- Added a button for players to close open iron arch gates after looting.\n- Fixed dungeon entrances spawning inside safe zones.\n- Raised underwater terrain around fishing village boat vendors so purchased boats can exit the dock without modular boats blocking the path.\n- Fixed underwater lab card rooms not restocking and dwellers not spawning on freshly wiped servers.\n\n### NPC & AI\n- Introduced NPC workcarts: AI now drives workcarts (which spawn without wagons), guards only stand on wagon floors, and added the admin command trainai.teleport to hop onto the next AI train.\n\n### Gameplay & Minigames\n- Fixed multiple darts issues: reticle NaN with high friction, dialog errors, dialog staying open after game end, darts vanishing on moving boats, and hard-to-hit start game option on boats.\n\n### Security & Access\n- Box contents no longer remain visible to unauthenticated players after a tool cupboard is placed.\n- Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken.\n\n### Seasonal Content\n- Fixed the gingerbread skin unlock issue.\n\n### Gameplay & Balance\n- Map overlay no longer persists after being kicked, ensuring the main menu displays correctly.\n- Disconnecting while the deep sea map view is open no longer causes a crash, preventing NRE errors.\n- Guitar and bass instruments now deploy at the correct position, fixing placement issues.",
     "new_items": [
       {
-        "text": "Green, blue, and red keycards correctly respawn after being taken, restoring lab room access.",
+        "text": "Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken.",
         "commit_ids": [
-          749643
+          749643,
+          749678
         ],
-        "section": "Underwater Labs"
-      },
-      {
-        "text": "Various darts mini‑game fixes improve reliability on boats, including reticle stability, dialog persistence, darts staying on moving boats, and start‑game hit detection.",
-        "commit_ids": [
-          749625,
-          749626,
-          749628
-        ],
-        "section": "Darts Mini-game"
-      },
-      {
-        "text": "Box contents are no longer visible to unauthenticated players after a tool cupboard is placed.",
-        "commit_ids": [
-          749631
-        ],
-        "section": "Gameplay & Balance"
+        "section": "Security & Access"
       }
     ],
-    "new_relevant_count": 5,
-    "new_summary": "- Green, blue, and red keycards correctly respawn after being taken, restoring lab room access.\n- Various darts mini‑game fixes improve reliability on boats, including reticle stability, dialog persistence, darts staying on moving boats, and start‑game hit detection.\n- Box contents are no longer visible to unauthenticated players after a tool cupboard is placed."
+    "new_relevant_count": 2,
+    "new_summary": "- Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken."
   },
   "2026-12-16": {
     "commit_count": 123,
