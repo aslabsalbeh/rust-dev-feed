@@ -1,77 +1,29 @@
 {
   "2026-12-18": {
-    "commit_count": 150,
-    "relevant_commit_count": 58,
-    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158,751168,751169,751172,751182,751196,751197,751219,751220,751225",
+    "commit_count": 171,
+    "relevant_commit_count": 71,
+    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158,751168,751169,751172,751182,751196,751197,751219,751220,751225,751229,751230,751248,751264,751265,751273,751274,751275,751277,751278,751280,751282,751286",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Christmas Event",
+        "title": "Christmas Event & Loot",
         "items": [
           {
-            "text": "Updated present drop to use newer airdrop loot table, improving loot variety.",
+            "text": "Christmas presents now use the updated airdrop loot table and will spawn correctly during the event.",
             "commit_ids": [
               749729,
-              749760
-            ]
-          },
-          {
-            "text": "Fixed present spawning activation during the Xmas event.",
-            "commit_ids": [
+              749760,
               749783
             ]
           }
         ]
       },
       {
-        "title": "World Objects",
+        "title": "Monument Reset",
         "items": [
           {
-            "text": "Fixed invisible or broken models by clearing missing mesh references on various props and weapons.",
-            "commit_ids": [
-              751002,
-              751004
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Map UI",
-        "items": [
-          {
-            "text": "Prevented map from zooming out beyond edges on ultrawide monitors, ensuring proper map view.",
-            "commit_ids": [
-              751026,
-              751027
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Map Lighting",
-        "items": [
-          {
-            "text": "Street lamps now illuminate only when the power plant has power, enhancing night‑time visibility.",
-            "commit_ids": [
-              751128,
-              751129
-            ]
-          },
-          {
-            "text": "Safe zones receive extra lamps at night, improving visibility.",
-            "commit_ids": [
-              751128,
-              751129
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Monument & Base Resets",
-        "items": [
-          {
-            "text": "Sleeping or dead players in underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
+            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are eliminated when the reset occurs.",
             "commit_ids": [
               751109
             ]
@@ -79,59 +31,25 @@
         ]
       },
       {
-        "title": "UI & HUD",
+        "title": "UI Improvements",
         "items": [
           {
-            "text": "Fixed loot timer appearing tiny on attachment slots.",
+            "text": "Loot timer now displays at proper size on attachment slots, and premium queue skip tag visibility is corrected on non‑Facepunch servers.",
             "commit_ids": [
               751196,
-              751197
+              751197,
+              751248
             ]
           }
         ]
       },
       {
-        "title": "Gameplay & Mechanics",
+        "title": "Deployables",
         "items": [
           {
-            "text": "Scope fade now clean, no dark lines obscuring view when aiming.",
+            "text": "Deployables can now be placed as foundations and be hammered back up.",
             "commit_ids": [
-              751168
-            ]
-          },
-          {
-            "text": "Bushes hidden under foundations no longer produce sound, improving stealth.",
-            "commit_ids": [
-              751157
-            ]
-          },
-          {
-            "text": "Map grid names no longer appear through fog of war, preserving map concealment.",
-            "commit_ids": [
-              751153
-            ]
-          },
-          {
-            "text": "Fixed physics issues with gingerbread walls and debris, ensuring walls behave correctly and debris reacts realistically during combat.",
-            "commit_ids": [
-              749763
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Connectivity & Server",
-        "items": [
-          {
-            "text": "Server browser joins are faster, reducing wait times when connecting to servers.",
-            "commit_ids": [
-              750917
-            ]
-          },
-          {
-            "text": "Steam authentication failures resolved, improving connection reliability for players using Steam networking and SDR.",
-            "commit_ids": [
-              750904
+              751282
             ]
           }
         ]
@@ -140,26 +58,79 @@
         "title": "Gameplay & Balance",
         "items": [
           {
-            "text": "New seasonal Christmas monuments added to the world.",
+            "text": "Weapon rack attachments now correctly fit scaled skins and the Uzi, fixing placement issues.",
             "commit_ids": [
-              749780
+              751275
             ]
-          }
-        ]
-      },
-      {
-        "title": "Quality of Life",
-        "items": [
+          },
           {
-            "text": "Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.",
+            "text": "Bushes hidden under foundations no longer emit sound, improving stealth when building.",
+            "commit_ids": [
+              751157
+            ]
+          },
+          {
+            "text": "Map grid names are no longer visible through fog of war, preventing unintended map information leaks.",
+            "commit_ids": [
+              751153
+            ]
+          },
+          {
+            "text": "Vehicle loot editing panel has been corrected, ensuring proper loot configuration during vehicle edits.",
+            "commit_ids": [
+              751080
+            ]
+          },
+          {
+            "text": "Street lamps now only illuminate when the power plant is operational, tying map lighting to power status.",
+            "commit_ids": [
+              751128
+            ]
+          },
+          {
+            "text": "Fog of war on the panels map is now smooth, improving visibility and navigation.",
             "commit_ids": [
               751151
             ]
           },
           {
-            "text": "Server browser protocol fixed, improving server list visibility and connection reliability.",
+            "text": "Dark lines appearing in the scope view during fade-in have been removed, restoring clear sight when using scopes.",
             "commit_ids": [
-              750918
+              751168
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Quality of Life",
+        "items": [
+          {
+            "text": "Tooltips for map grid and follow buttons now appear, restoring missing UI hints.",
+            "commit_ids": [
+              751286
+            ]
+          },
+          {
+            "text": "Map zoom is constrained to map edges on ultrawide displays, preventing view beyond map boundaries.",
+            "commit_ids": [
+              751026
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Connectivity & Performance",
+        "items": [
+          {
+            "text": "Server browser join times are faster, reducing delays when connecting to panels servers.",
+            "commit_ids": [
+              750917
+            ]
+          },
+          {
+            "text": "Steam authentication failures with Steam networking and SDR are resolved, improving server connection reliability.",
+            "commit_ids": [
+              750904
             ]
           }
         ]
@@ -168,47 +139,41 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Christmas Event\n- Updated present drop to use newer airdrop loot table, improving loot variety.\n- Fixed present spawning activation during the Xmas event.\n\n### World Objects\n- Fixed invisible or broken models by clearing missing mesh references on various props and weapons.\n\n### Map UI\n- Prevented map from zooming out beyond edges on ultrawide monitors, ensuring proper map view.\n\n### Map Lighting\n- Street lamps now illuminate only when the power plant has power, enhancing night‑time visibility.\n- Safe zones receive extra lamps at night, improving visibility.\n\n### Monument & Base Resets\n- Sleeping or dead players in underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### UI & HUD\n- Fixed loot timer appearing tiny on attachment slots.\n\n### Gameplay & Mechanics\n- Scope fade now clean, no dark lines obscuring view when aiming.\n- Bushes hidden under foundations no longer produce sound, improving stealth.\n- Map grid names no longer appear through fog of war, preserving map concealment.\n- Fixed physics issues with gingerbread walls and debris, ensuring walls behave correctly and debris reacts realistically during combat.\n\n### Connectivity & Server\n- Server browser joins are faster, reducing wait times when connecting to servers.\n- Steam authentication failures resolved, improving connection reliability for players using Steam networking and SDR.\n\n### Gameplay & Balance\n- New seasonal Christmas monuments added to the world.\n\n### Quality of Life\n- Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.\n- Server browser protocol fixed, improving server list visibility and connection reliability.",
+    "summary": "### Christmas Event & Loot\n- Christmas presents now use the updated airdrop loot table and will spawn correctly during the event.\n\n### Monument Reset\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are eliminated when the reset occurs.\n\n### UI Improvements\n- Loot timer now displays at proper size on attachment slots, and premium queue skip tag visibility is corrected on non‑Facepunch servers.\n\n### Deployables\n- Deployables can now be placed as foundations and be hammered back up.\n\n### Gameplay & Balance\n- Weapon rack attachments now correctly fit scaled skins and the Uzi, fixing placement issues.\n- Bushes hidden under foundations no longer emit sound, improving stealth when building.\n- Map grid names are no longer visible through fog of war, preventing unintended map information leaks.\n- Vehicle loot editing panel has been corrected, ensuring proper loot configuration during vehicle edits.\n- Street lamps now only illuminate when the power plant is operational, tying map lighting to power status.\n- Fog of war on the panels map is now smooth, improving visibility and navigation.\n- Dark lines appearing in the scope view during fade-in have been removed, restoring clear sight when using scopes.\n\n### UI & Quality of Life\n- Tooltips for map grid and follow buttons now appear, restoring missing UI hints.\n- Map zoom is constrained to map edges on ultrawide displays, preventing view beyond map boundaries.\n\n### Connectivity & Performance\n- Server browser join times are faster, reducing delays when connecting to panels servers.\n- Steam authentication failures with Steam networking and SDR are resolved, improving server connection reliability.",
     "new_items": [
       {
-        "text": "Fixed loot timer appearing tiny on attachment slots.",
+        "text": "Loot timer now displays at proper size on attachment slots, and premium queue skip tag visibility is corrected on non‑Facepunch servers.",
         "commit_ids": [
           751196,
-          751197
+          751197,
+          751248
         ],
-        "section": "UI & HUD"
+        "section": "UI Improvements"
       },
       {
-        "text": "Scope fade now clean, no dark lines obscuring view when aiming.",
+        "text": "Deployables can now be placed as foundations and be hammered back up.",
         "commit_ids": [
-          751168
+          751282
         ],
-        "section": "Gameplay & Mechanics"
+        "section": "Deployables"
       },
       {
-        "text": "Bushes hidden under foundations no longer produce sound, improving stealth.",
+        "text": "Weapon rack attachments now correctly fit scaled skins and the Uzi, fixing placement issues.",
         "commit_ids": [
-          751157
+          751275
         ],
-        "section": "Gameplay & Mechanics"
+        "section": "Gameplay & Balance"
       },
       {
-        "text": "Map grid names no longer appear through fog of war, preserving map concealment.",
+        "text": "Tooltips for map grid and follow buttons now appear, restoring missing UI hints.",
         "commit_ids": [
-          751153
+          751286
         ],
-        "section": "Gameplay & Mechanics"
-      },
-      {
-        "text": "Fog of war on the panels map is now smooth, eliminating choppy visual artifacts.",
-        "commit_ids": [
-          751151
-        ],
-        "section": "Quality of Life"
+        "section": "UI & Quality of Life"
       }
     ],
     "new_relevant_count": 6,
-    "new_summary": "- Fixed loot timer appearing tiny on attachment slots.\n- Scope fade now clean, no dark lines obscuring view when aiming.\n- Bushes hidden under foundations no longer produce sound, improving stealth.\n- Map grid names no longer appear through fog of war, preserving map concealment.\n- Fog of war on the panels map is now smooth, eliminating choppy visual artifacts."
+    "new_summary": "- Loot timer now displays at proper size on attachment slots, and premium queue skip tag visibility is corrected on non‑Facepunch servers.\n- Deployables can now be placed as foundations and be hammered back up.\n- Weapon rack attachments now correctly fit scaled skins and the Uzi, fixing placement issues.\n- Tooltips for map grid and follow buttons now appear, restoring missing UI hints."
   },
   "2026-12-17": {
     "commit_count": 108,
