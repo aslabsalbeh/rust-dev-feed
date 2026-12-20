@@ -1,4 +1,19 @@
 {
+  "2026-12-20": {
+    "commit_count": 2,
+    "relevant_commit_count": 0,
+    "relevant_signature": "",
+    "prompt_version": "structured-read-state-v9-audit-fixes",
+    "chunk_cache": {},
+    "sections": [],
+    "status": "no_significant_updates",
+    "notice": "",
+    "pending_relevant_count": 0,
+    "summary": "No notable player-facing changes were identified in the latest development commits.",
+    "new_items": [],
+    "new_relevant_count": 0,
+    "new_summary": ""
+  },
   "2026-12-19": {
     "commit_count": 30,
     "relevant_commit_count": 10,
@@ -269,127 +284,6 @@
     "notice": "",
     "pending_relevant_count": 0,
     "summary": "### Events & Loot\n- Updated present drop to use the newer airdrop loot table.\n- Fixed Xmas event presents not spawning when the event is active.\n\n### World & Monuments\n- Cleared missing mesh references on various props and weapons, restoring invisible or broken models.\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### Audio & Stealth\n- Bushes hidden under foundations no longer produce sound, removing unintended audio cues.\n\n### User Interface\n- Loot timer UI size fixed; premium queue skip tag removed from non‑Facepunch servers; map grid and follow button tooltips restored.\n- CUI elastic scroll views now spring back correctly and input fields no longer display raw text tags.\n- Fixed CUI covering the compass and other HUD parts; Tab key focus issue resolved, keeping chat usable.\n\n### Gameplay & Deployables\n- Deployables can now be placed as foundations and be hammered up.\n- Weapon rack attachment fitting improved for scaled skinned meshes and the Uzi.\n\n### New Interactions & Bug Fixes\n- Players can receive phone calls from NPC numbers.\n- Fixed NullReferenceException that broke blackjack machine screens, restoring screen functionality.\n- Fixed NullReferenceException in Mortar.ClientOnPlayerMounted, allowing mortars to be mounted without errors.\n\n### Gameplay & Balance\n- Exploit protections added to the biofuel minigame to prevent cheating.\n- Map grid names no longer appear through the fog of war, preserving map secrecy.\n- Gingerbread wall and gib physics fix improves structure behavior and debris interactions.\n- Street lamps on the map now only illuminate when the power plant is operational, affecting night visibility.\n- Vehicle loot editing panel bugs fixed, allowing proper review and modification of vehicle inventories.\n\n### Connectivity & Server\n- Server browser join times improved, fixing slow joins from the panels server browser.\n- Steam authentication failures resolved when using Steam networking and SDR, enabling reliable connections.\n\n### UI & Quality of Life\n- Server chat and tip messages now retain line breaks, enhancing readability.\n- Map zoom is constrained to map edges on ultrawide monitors, preventing view beyond map boundaries.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
-  },
-  "2026-12-17": {
-    "commit_count": 108,
-    "relevant_commit_count": 35,
-    "relevant_signature": "749317,749361,749395,749396,749422,749433,749449,749454,749477,749491,749527,749528,749536,749566,749572,749573,749597,749599,749602,749606,749607,749608,749614,749615,749624,749625,749626,749627,749628,749629,749630,749631,749643,749666,749678",
-    "prompt_version": "structured-read-state-v9-audit-fixes",
-    "chunk_cache": {},
-    "sections": [
-      {
-        "title": "World & Environment",
-        "items": [
-          {
-            "text": "Added a button for players to close open iron arch gates after looting.",
-            "commit_ids": [
-              749317
-            ]
-          },
-          {
-            "text": "Fixed dungeon entrances spawning inside safe zones.",
-            "commit_ids": [
-              749395
-            ]
-          },
-          {
-            "text": "Raised underwater terrain around fishing village boat vendors so purchased boats can exit the dock without modular boats blocking the path.",
-            "commit_ids": [
-              749602
-            ]
-          },
-          {
-            "text": "Fixed underwater lab card rooms not restocking and dwellers not spawning on freshly wiped servers.",
-            "commit_ids": [
-              749608
-            ]
-          }
-        ]
-      },
-      {
-        "title": "NPC & AI",
-        "items": [
-          {
-            "text": "Introduced NPC workcarts: AI now drives workcarts (which spawn without wagons), guards only stand on wagon floors, and added the admin command trainai.teleport to hop onto the next AI train.",
-            "commit_ids": [
-              749536
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Minigames",
-        "items": [
-          {
-            "text": "Fixed multiple darts issues: reticle NaN with high friction, dialog errors, dialog staying open after game end, darts vanishing on moving boats, and hard-to-hit start game option on boats.",
-            "commit_ids": [
-              749625,
-              749626,
-              749628
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Security & Access",
-        "items": [
-          {
-            "text": "Box contents no longer remain visible to unauthenticated players after a tool cupboard is placed.",
-            "commit_ids": [
-              749631
-            ]
-          },
-          {
-            "text": "Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken.",
-            "commit_ids": [
-              749643,
-              749678
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Seasonal Content",
-        "items": [
-          {
-            "text": "Fixed the gingerbread skin unlock issue.",
-            "commit_ids": [
-              749614
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Map overlay no longer persists after being kicked, ensuring the main menu displays correctly.",
-            "commit_ids": [
-              749572
-            ]
-          },
-          {
-            "text": "Disconnecting while the deep sea map view is open no longer causes a crash, preventing NRE errors.",
-            "commit_ids": [
-              749527
-            ]
-          },
-          {
-            "text": "Guitar and bass instruments now deploy at the correct position, fixing placement issues.",
-            "commit_ids": [
-              749491
-            ]
-          }
-        ]
-      }
-    ],
-    "status": "ok",
-    "notice": "",
-    "pending_relevant_count": 0,
-    "summary": "### World & Environment\n- Added a button for players to close open iron arch gates after looting.\n- Fixed dungeon entrances spawning inside safe zones.\n- Raised underwater terrain around fishing village boat vendors so purchased boats can exit the dock without modular boats blocking the path.\n- Fixed underwater lab card rooms not restocking and dwellers not spawning on freshly wiped servers.\n\n### NPC & AI\n- Introduced NPC workcarts: AI now drives workcarts (which spawn without wagons), guards only stand on wagon floors, and added the admin command trainai.teleport to hop onto the next AI train.\n\n### Gameplay & Minigames\n- Fixed multiple darts issues: reticle NaN with high friction, dialog errors, dialog staying open after game end, darts vanishing on moving boats, and hard-to-hit start game option on boats.\n\n### Security & Access\n- Box contents no longer remain visible to unauthenticated players after a tool cupboard is placed.\n- Green keycards in underwater labs and on the small oil rig now respawn correctly after being taken.\n\n### Seasonal Content\n- Fixed the gingerbread skin unlock issue.\n\n### Gameplay & Balance\n- Map overlay no longer persists after being kicked, ensuring the main menu displays correctly.\n- Disconnecting while the deep sea map view is open no longer causes a crash, preventing NRE errors.\n- Guitar and bass instruments now deploy at the correct position, fixing placement issues.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
