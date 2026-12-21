@@ -1,30 +1,125 @@
 {
   "2026-12-21": {
-    "commit_count": 25,
-    "relevant_commit_count": 4,
-    "relevant_signature": "751911,751912,751989,751990",
+    "commit_count": 52,
+    "relevant_commit_count": 24,
+    "relevant_signature": "751911,751912,751989,751990,752079,752081,752082,752083,752084,752085,752087,752089,752090,752091,752093,752095,752096,752097,752098,752101,752102,752103,752104,752105",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Crafting",
+        "title": "Dogs & Pets",
         "items": [
           {
-            "text": "Fixed rapid-click crafting so each click only crafts one item, preventing accidental multiple crafts.",
+            "text": "Dogs cannot be ordered in safe zones; they ignore player commands there.",
             "commit_ids": [
-              751989,
-              751990
+              752103
+            ]
+          },
+          {
+            "text": "Uncoated dogs now lose health in cold and radiation, and meat stored in kennels can spoil.",
+            "commit_ids": [
+              752103,
+              752096
+            ]
+          },
+          {
+            "text": "Dying dogs no longer disconnect nearby players.",
+            "commit_ids": [
+              752089
+            ]
+          },
+          {
+            "text": "Only one dog attacks a player at a time; other dogs circle and bark until it’s their turn.",
+            "commit_ids": [
+              752101
+            ]
+          },
+          {
+            "text": "Free dogs automatically return to their kennel when the owner is at home, flee if the kennel is destroyed, and dogs on the same team are friendly.",
+            "commit_ids": [
+              752098
+            ]
+          },
+          {
+            "text": "New command lets you send a dog to the direction you look or to a map marker, where it will guard the spot until recalled.",
+            "commit_ids": [
+              752097
+            ]
+          },
+          {
+            "text": "Wild dogs can be tamed by feeding them and adding a collar; the old luring‑into‑dog‑house mechanic has been removed.",
+            "commit_ids": [
+              752095
+            ]
+          },
+          {
+            "text": "Dog obedience now depends on a single bond that is increased by meat, petting, and company; orders always finish, and low bond only slows travel.",
+            "commit_ids": [
+              752091,
+              752093
+            ]
+          },
+          {
+            "text": "Wounded dogs now run away and return later instead of dying outright, and NPCs no longer walk over dog houses.",
+            "commit_ids": [
+              752083
+            ]
+          },
+          {
+            "text": "The dog clicker UI has been removed; dogs now learn from completing orders and from meat rewards.",
+            "commit_ids": [
+              752079,
+              752082
+            ]
+          },
+          {
+            "text": "Pet alert markers now use the new map marker system.",
+            "commit_ids": [
+              752105
             ]
           }
         ]
       },
       {
-        "title": "UI",
+        "title": "Crafting",
         "items": [
           {
-            "text": "Fixed long server UI text being cut off, ensuring full messages are displayed.",
+            "text": "Fixed a bug where rapid clicks in the crafting menu caused multiple items to be crafted; now each click crafts only one item.",
             "commit_ids": [
-              751911,
+              751989
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Fixed a bug where a second pause could cause other animals to lose their pathing, restoring normal animal movement.",
+            "commit_ids": [
+              752085
+            ]
+          },
+          {
+            "text": "Resolved an issue where rapid clicking could spam the crafting system, preventing unintended multiple craft attempts.",
+            "commit_ids": [
+              751990
+            ]
+          },
+          {
+            "text": "Corrected UI text truncation on server messages, ensuring full information is displayed to players.",
+            "commit_ids": [
+              751911
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UI & Quality of Life",
+        "items": [
+          {
+            "text": "Fixed panels CUI text rendering issues, improving readability of in‑game UI elements.",
+            "commit_ids": [
               751912
             ]
           }
@@ -34,10 +129,98 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Crafting\n- Fixed rapid-click crafting so each click only crafts one item, preventing accidental multiple crafts.\n\n### UI\n- Fixed long server UI text being cut off, ensuring full messages are displayed.",
-    "new_items": [],
-    "new_relevant_count": 0,
-    "new_summary": ""
+    "summary": "### Dogs & Pets\n- Dogs cannot be ordered in safe zones; they ignore player commands there.\n- Uncoated dogs now lose health in cold and radiation, and meat stored in kennels can spoil.\n- Dying dogs no longer disconnect nearby players.\n- Only one dog attacks a player at a time; other dogs circle and bark until it’s their turn.\n- Free dogs automatically return to their kennel when the owner is at home, flee if the kennel is destroyed, and dogs on the same team are friendly.\n- New command lets you send a dog to the direction you look or to a map marker, where it will guard the spot until recalled.\n- Wild dogs can be tamed by feeding them and adding a collar; the old luring‑into‑dog‑house mechanic has been removed.\n- Dog obedience now depends on a single bond that is increased by meat, petting, and company; orders always finish, and low bond only slows travel.\n- Wounded dogs now run away and return later instead of dying outright, and NPCs no longer walk over dog houses.\n- The dog clicker UI has been removed; dogs now learn from completing orders and from meat rewards.\n- Pet alert markers now use the new map marker system.\n\n### Crafting\n- Fixed a bug where rapid clicks in the crafting menu caused multiple items to be crafted; now each click crafts only one item.\n\n### Gameplay & Balance\n- Fixed a bug where a second pause could cause other animals to lose their pathing, restoring normal animal movement.\n- Resolved an issue where rapid clicking could spam the crafting system, preventing unintended multiple craft attempts.\n- Corrected UI text truncation on server messages, ensuring full information is displayed to players.\n\n### UI & Quality of Life\n- Fixed panels CUI text rendering issues, improving readability of in‑game UI elements.",
+    "new_items": [
+      {
+        "text": "Dogs cannot be ordered in safe zones; they ignore player commands there.",
+        "commit_ids": [
+          752103
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Uncoated dogs now lose health in cold and radiation, and meat stored in kennels can spoil.",
+        "commit_ids": [
+          752103,
+          752096
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Dying dogs no longer disconnect nearby players.",
+        "commit_ids": [
+          752089
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Only one dog attacks a player at a time; other dogs circle and bark until it’s their turn.",
+        "commit_ids": [
+          752101
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Free dogs automatically return to their kennel when the owner is at home, flee if the kennel is destroyed, and dogs on the same team are friendly.",
+        "commit_ids": [
+          752098
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "New command lets you send a dog to the direction you look or to a map marker, where it will guard the spot until recalled.",
+        "commit_ids": [
+          752097
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Wild dogs can be tamed by feeding them and adding a collar; the old luring‑into‑dog‑house mechanic has been removed.",
+        "commit_ids": [
+          752095
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Dog obedience now depends on a single bond that is increased by meat, petting, and company; orders always finish, and low bond only slows travel.",
+        "commit_ids": [
+          752091,
+          752093
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Wounded dogs now run away and return later instead of dying outright, and NPCs no longer walk over dog houses.",
+        "commit_ids": [
+          752083
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "The dog clicker UI has been removed; dogs now learn from completing orders and from meat rewards.",
+        "commit_ids": [
+          752079,
+          752082
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Pet alert markers now use the new map marker system.",
+        "commit_ids": [
+          752105
+        ],
+        "section": "Dogs & Pets"
+      },
+      {
+        "text": "Fixed a bug where a second pause could cause other animals to lose their pathing, restoring normal animal movement.",
+        "commit_ids": [
+          752085
+        ],
+        "section": "Gameplay & Balance"
+      }
+    ],
+    "new_relevant_count": 14,
+    "new_summary": "- Dogs cannot be ordered in safe zones; they ignore player commands there.\n- Uncoated dogs now lose health in cold and radiation, and meat stored in kennels can spoil.\n- Dying dogs no longer disconnect nearby players.\n- Only one dog attacks a player at a time; other dogs circle and bark until it’s their turn.\n- Free dogs automatically return to their kennel when the owner is at home, flee if the kennel is destroyed, and dogs on the same team are friendly.\n- New command lets you send a dog to the direction you look or to a map marker, where it will guard the spot until recalled.\n- Wild dogs can be tamed by feeding them and adding a collar; the old luring‑into‑dog‑house mechanic has been removed.\n- Dog obedience now depends on a single bond that is increased by meat, petting, and company; orders always finish, and low bond only slows travel.\n- Wounded dogs now run away and return later instead of dying outright, and NPCs no longer walk over dog houses.\n- The dog clicker UI has been removed; dogs now learn from completing orders and from meat rewards.\n- Pet alert markers now use the new map marker system.\n- Fixed a bug where a second pause could cause other animals to lose their pathing, restoring normal animal movement."
   },
   "2026-12-20": {
     "commit_count": 44,
