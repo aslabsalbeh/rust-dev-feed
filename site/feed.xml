@@ -6,7 +6,7 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Mon, 21 Dec 2026 02:17:32 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 04:18:38 -0500</lastBuildDate>
     <item>
       <title>Yesterday's Rust Updates — Dec 20</title>
       <description>&lt;div class="rust-dev-summary"&gt;
@@ -70,57 +70,66 @@
     <item>
       <title>Rust Development Updates — Dec 18</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;199 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;194 development commits&lt;/strong&gt;&lt;/p&gt;
 
 
-&lt;h3&gt;Events &amp;amp; Loot&lt;/h3&gt;
+&lt;h3&gt;Seasonal Events&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="749729,749760"&gt;Updated present drop to use the newer airdrop loot table.&lt;/li&gt;
-&lt;li data-rust-commits="749783"&gt;Fixed Xmas event presents not spawning when the event is active.&lt;/li&gt;
+&lt;li data-rust-commits="749760,749783"&gt;Christmas presents now drop correctly during the holiday event.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;World &amp;amp; Monuments&lt;/h3&gt;
+&lt;h3&gt;Connectivity &amp;amp; Server Access&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751002,751004"&gt;Cleared missing mesh references on various props and weapons, restoring invisible or broken models.&lt;/li&gt;
-&lt;li data-rust-commits="751109"&gt;Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.&lt;/li&gt;
+&lt;li data-rust-commits="750904"&gt;Steam authentication failures are resolved, improving connection reliability for Steam networking and SDR.&lt;/li&gt;
+&lt;li data-rust-commits="750917"&gt;Server browser join times are faster thanks to a fix for slow joins from the panels list.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Audio &amp;amp; Stealth&lt;/h3&gt;
+&lt;h3&gt;World &amp;amp; Monument Reset&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751157"&gt;Bushes hidden under foundations no longer produce sound, removing unintended audio cues.&lt;/li&gt;
+&lt;li data-rust-commits="751109"&gt;Sleeping or dead players no longer block monument resets in underwater labs, desert military bases, or arctic research bases; sleepers are removed when a reset occurs.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;User Interface&lt;/h3&gt;
+&lt;h3&gt;Gameplay Enhancements&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751196,751197,751248,751286"&gt;Loot timer UI size fixed; premium queue skip tag removed from non‑Facepunch servers; map grid and follow button tooltips restored.&lt;/li&gt;
-&lt;li data-rust-commits="751309,751310"&gt;CUI elastic scroll views now spring back correctly and input fields no longer display raw text tags.&lt;/li&gt;
-&lt;li data-rust-commits="751311,751313,751315,751316"&gt;Fixed CUI covering the compass and other HUD parts; Tab key focus issue resolved, keeping chat usable.&lt;/li&gt;
+&lt;li data-rust-commits="751275,751280"&gt;Weapon rack now fits attachments on scaled skinned meshes and the Uzi, and you can preview weapon mods on the placement ghost.&lt;/li&gt;
+&lt;li data-rust-commits="751282"&gt;Deployables can be placed as foundations and later hammered back up.&lt;/li&gt;
+&lt;li data-rust-commits="751304"&gt;Phones can now ring you with calls from NPC numbers.&lt;/li&gt;
+&lt;li data-rust-commits="751321,751323"&gt;Mortar can now be mounted without errors.&lt;/li&gt;
+&lt;li data-rust-commits="751320,751322"&gt;Blackjack machines now display screens correctly, restoring UI functionality.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Deployables&lt;/h3&gt;
+&lt;h3&gt;Communication &amp;amp; UI&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751282"&gt;Deployables can now be placed as foundations and be hammered up.&lt;/li&gt;
-&lt;li data-rust-commits="751275"&gt;Weapon rack attachment fitting improved for scaled skinned meshes and the Uzi.&lt;/li&gt;
+&lt;li data-rust-commits="751315,751316"&gt;Pressing Tab to switch chat channels no longer removes focus from the chat input box, allowing seamless channel changes.&lt;/li&gt;
+&lt;li data-rust-commits="751311"&gt;HUD elements no longer obscure the compass, keeping navigation clear.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;New Interactions &amp;amp; Bug Fixes&lt;/h3&gt;
+&lt;h3&gt;Audio &amp;amp; Immersion&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751304"&gt;Players can receive phone calls from NPC numbers.&lt;/li&gt;
-&lt;li data-rust-commits="751320,751322"&gt;Fixed NullReferenceException that broke blackjack machine screens, restoring screen functionality.&lt;/li&gt;
-&lt;li data-rust-commits="751321,751323"&gt;Fixed NullReferenceException in Mortar.ClientOnPlayerMounted, allowing mortars to be mounted without errors.&lt;/li&gt;
+&lt;li data-rust-commits="751157"&gt;Bush sounds that should be silent when hidden under foundations are now muted, reducing unintended audio cues.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751297"&gt;Exploit protections added to the biofuel minigame to prevent cheating.&lt;/li&gt;
-&lt;li data-rust-commits="751154,751153"&gt;Map grid names no longer appear through the fog of war, preserving map secrecy.&lt;/li&gt;
-&lt;li data-rust-commits="749763"&gt;Gingerbread wall and gib physics fix improves structure behavior and debris interactions.&lt;/li&gt;
-&lt;li data-rust-commits="751128"&gt;Street lamps on the map now only illuminate when the power plant is operational, affecting night visibility.&lt;/li&gt;
-&lt;li data-rust-commits="751080"&gt;Vehicle loot editing panel bugs fixed, allowing proper review and modification of vehicle inventories.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;Connectivity &amp;amp; Server&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="750918,750917"&gt;Server browser join times improved, fixing slow joins from the panels server browser.&lt;/li&gt;
-&lt;li data-rust-commits="750904"&gt;Steam authentication failures resolved when using Steam networking and SDR, enabling reliable connections.&lt;/li&gt;
+&lt;li data-rust-commits="751153"&gt;Map grid names no longer appear over the fog of war, preventing unintended location information leaks.&lt;/li&gt;
+&lt;li data-rust-commits="751026"&gt;Map zoom is constrained to the map edges on ultrawide displays, fixing view overflow issues.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751131"&gt;Server chat and tip messages now retain line breaks, enhancing readability.&lt;/li&gt;
-&lt;li data-rust-commits="751026"&gt;Map zoom is constrained to map edges on ultrawide monitors, preventing view beyond map boundaries.&lt;/li&gt;
+&lt;li data-rust-commits="751196"&gt;Loot timer icons on attachment slots are correctly sized, ensuring visibility of loot timers.&lt;/li&gt;
+&lt;li data-rust-commits="751131"&gt;Server chat and tip messages retain line breaks, improving readability.&lt;/li&gt;
+&lt;li data-rust-commits="751080"&gt;Vehicle editing loot panel UI issues have been resolved, streamlining vehicle inventory management.&lt;/li&gt;
+&lt;li data-rust-commits="751310"&gt;CUI input fields now display formatted text correctly instead of raw tags.&lt;/li&gt;
+&lt;li data-rust-commits="751309"&gt;CUI elastic scroll views correctly spring back after scrolling.&lt;/li&gt;
+&lt;li data-rust-commits="751086"&gt;CUI grids no longer collapse and icons remain correct instead of defaulting to the Rust logo.&lt;/li&gt;
+&lt;li data-rust-commits="751053"&gt;Text fields now maintain appropriate size without expanding with their content.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Security&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="751297"&gt;Added protections against exploits in the biofuel minigame.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="751128"&gt;Street lamps now only illuminate when the power plant is operational, affecting night visibility.&lt;/li&gt;
+&lt;li data-rust-commits="749763"&gt;Fixed physics for gingerbread walls and gibs, improving structural interactions and combat debris behavior.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quality of Life&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="750918"&gt;Server browser protocol updated to improve server list reliability.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-18</guid>

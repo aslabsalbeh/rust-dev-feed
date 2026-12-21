@@ -169,42 +169,46 @@
     "new_summary": ""
   },
   "2026-12-18": {
-    "commit_count": 199,
-    "relevant_commit_count": 83,
-    "relevant_signature": "749729,749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158,751168,751169,751172,751182,751196,751197,751219,751220,751225,751229,751230,751248,751264,751265,751273,751274,751275,751277,751278,751280,751282,751286,751297,751304,751309,751310,751311,751313,751315,751316,751320,751321,751322,751323",
+    "commit_count": 194,
+    "relevant_commit_count": 82,
+    "relevant_signature": "749760,749763,749776,749779,749780,749783,750842,750865,750904,750917,750918,750933,750934,750935,750945,750948,750951,750986,750999,751002,751004,751026,751027,751053,751079,751080,751086,751099,751109,751120,751128,751129,751130,751131,751132,751134,751143,751145,751146,751147,751148,751151,751152,751153,751154,751156,751157,751158,751168,751169,751172,751182,751196,751197,751219,751220,751225,751229,751230,751248,751264,751265,751273,751274,751275,751277,751278,751280,751282,751286,751297,751304,751309,751310,751311,751313,751315,751316,751320,751321,751322,751323",
     "prompt_version": "structured-read-state-v9-audit-fixes",
     "chunk_cache": {},
     "sections": [
       {
-        "title": "Events & Loot",
+        "title": "Seasonal Events",
         "items": [
           {
-            "text": "Updated present drop to use the newer airdrop loot table.",
+            "text": "Christmas presents now drop correctly during the holiday event.",
             "commit_ids": [
-              749729,
-              749760
-            ]
-          },
-          {
-            "text": "Fixed Xmas event presents not spawning when the event is active.",
-            "commit_ids": [
+              749760,
               749783
             ]
           }
         ]
       },
       {
-        "title": "World & Monuments",
+        "title": "Connectivity & Server Access",
         "items": [
           {
-            "text": "Cleared missing mesh references on various props and weapons, restoring invisible or broken models.",
+            "text": "Steam authentication failures are resolved, improving connection reliability for Steam networking and SDR.",
             "commit_ids": [
-              751002,
-              751004
+              750904
             ]
           },
           {
-            "text": "Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.",
+            "text": "Server browser join times are faster thanks to a fix for slow joins from the panels list.",
+            "commit_ids": [
+              750917
+            ]
+          }
+        ]
+      },
+      {
+        "title": "World & Monument Reset",
+        "items": [
+          {
+            "text": "Sleeping or dead players no longer block monument resets in underwater labs, desert military bases, or arctic research bases; sleepers are removed when a reset occurs.",
             "commit_ids": [
               751109
             ]
@@ -212,10 +216,66 @@
         ]
       },
       {
-        "title": "Audio & Stealth",
+        "title": "Gameplay Enhancements",
         "items": [
           {
-            "text": "Bushes hidden under foundations no longer produce sound, removing unintended audio cues.",
+            "text": "Weapon rack now fits attachments on scaled skinned meshes and the Uzi, and you can preview weapon mods on the placement ghost.",
+            "commit_ids": [
+              751275,
+              751280
+            ]
+          },
+          {
+            "text": "Deployables can be placed as foundations and later hammered back up.",
+            "commit_ids": [
+              751282
+            ]
+          },
+          {
+            "text": "Phones can now ring you with calls from NPC numbers.",
+            "commit_ids": [
+              751304
+            ]
+          },
+          {
+            "text": "Mortar can now be mounted without errors.",
+            "commit_ids": [
+              751321,
+              751323
+            ]
+          },
+          {
+            "text": "Blackjack machines now display screens correctly, restoring UI functionality.",
+            "commit_ids": [
+              751320,
+              751322
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Communication & UI",
+        "items": [
+          {
+            "text": "Pressing Tab to switch chat channels no longer removes focus from the chat input box, allowing seamless channel changes.",
+            "commit_ids": [
+              751315,
+              751316
+            ]
+          },
+          {
+            "text": "HUD elements no longer obscure the compass, keeping navigation clear.",
+            "commit_ids": [
+              751311
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Audio & Immersion",
+        "items": [
+          {
+            "text": "Bush sounds that should be silent when hidden under foundations are now muted, reducing unintended audio cues.",
             "commit_ids": [
               751157
             ]
@@ -223,127 +283,18 @@
         ]
       },
       {
-        "title": "User Interface",
+        "title": "Map & Navigation",
         "items": [
           {
-            "text": "Loot timer UI size fixed; premium queue skip tag removed from non‑Facepunch servers; map grid and follow button tooltips restored.",
+            "text": "Map grid names no longer appear over the fog of war, preventing unintended location information leaks.",
             "commit_ids": [
-              751196,
-              751197,
-              751248,
-              751286
-            ]
-          },
-          {
-            "text": "CUI elastic scroll views now spring back correctly and input fields no longer display raw text tags.",
-            "commit_ids": [
-              751309,
-              751310
-            ]
-          },
-          {
-            "text": "Fixed CUI covering the compass and other HUD parts; Tab key focus issue resolved, keeping chat usable.",
-            "commit_ids": [
-              751311,
-              751313,
-              751315,
-              751316
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Deployables",
-        "items": [
-          {
-            "text": "Deployables can now be placed as foundations and be hammered up.",
-            "commit_ids": [
-              751282
-            ]
-          },
-          {
-            "text": "Weapon rack attachment fitting improved for scaled skinned meshes and the Uzi.",
-            "commit_ids": [
-              751275
-            ]
-          }
-        ]
-      },
-      {
-        "title": "New Interactions & Bug Fixes",
-        "items": [
-          {
-            "text": "Players can receive phone calls from NPC numbers.",
-            "commit_ids": [
-              751304
-            ]
-          },
-          {
-            "text": "Fixed NullReferenceException that broke blackjack machine screens, restoring screen functionality.",
-            "commit_ids": [
-              751320,
-              751322
-            ]
-          },
-          {
-            "text": "Fixed NullReferenceException in Mortar.ClientOnPlayerMounted, allowing mortars to be mounted without errors.",
-            "commit_ids": [
-              751321,
-              751323
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Gameplay & Balance",
-        "items": [
-          {
-            "text": "Exploit protections added to the biofuel minigame to prevent cheating.",
-            "commit_ids": [
-              751297
-            ]
-          },
-          {
-            "text": "Map grid names no longer appear through the fog of war, preserving map secrecy.",
-            "commit_ids": [
-              751154,
               751153
             ]
           },
           {
-            "text": "Gingerbread wall and gib physics fix improves structure behavior and debris interactions.",
+            "text": "Map zoom is constrained to the map edges on ultrawide displays, fixing view overflow issues.",
             "commit_ids": [
-              749763
-            ]
-          },
-          {
-            "text": "Street lamps on the map now only illuminate when the power plant is operational, affecting night visibility.",
-            "commit_ids": [
-              751128
-            ]
-          },
-          {
-            "text": "Vehicle loot editing panel bugs fixed, allowing proper review and modification of vehicle inventories.",
-            "commit_ids": [
-              751080
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Connectivity & Server",
-        "items": [
-          {
-            "text": "Server browser join times improved, fixing slow joins from the panels server browser.",
-            "commit_ids": [
-              750918,
-              750917
-            ]
-          },
-          {
-            "text": "Steam authentication failures resolved when using Steam networking and SDR, enabling reliable connections.",
-            "commit_ids": [
-              750904
+              751026
             ]
           }
         ]
@@ -352,15 +303,84 @@
         "title": "UI & Quality of Life",
         "items": [
           {
-            "text": "Server chat and tip messages now retain line breaks, enhancing readability.",
+            "text": "Loot timer icons on attachment slots are correctly sized, ensuring visibility of loot timers.",
+            "commit_ids": [
+              751196
+            ]
+          },
+          {
+            "text": "Server chat and tip messages retain line breaks, improving readability.",
             "commit_ids": [
               751131
             ]
           },
           {
-            "text": "Map zoom is constrained to map edges on ultrawide monitors, preventing view beyond map boundaries.",
+            "text": "Vehicle editing loot panel UI issues have been resolved, streamlining vehicle inventory management.",
             "commit_ids": [
-              751026
+              751080
+            ]
+          },
+          {
+            "text": "CUI input fields now display formatted text correctly instead of raw tags.",
+            "commit_ids": [
+              751310
+            ]
+          },
+          {
+            "text": "CUI elastic scroll views correctly spring back after scrolling.",
+            "commit_ids": [
+              751309
+            ]
+          },
+          {
+            "text": "CUI grids no longer collapse and icons remain correct instead of defaulting to the Rust logo.",
+            "commit_ids": [
+              751086
+            ]
+          },
+          {
+            "text": "Text fields now maintain appropriate size without expanding with their content.",
+            "commit_ids": [
+              751053
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Security",
+        "items": [
+          {
+            "text": "Added protections against exploits in the biofuel minigame.",
+            "commit_ids": [
+              751297
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gameplay & Balance",
+        "items": [
+          {
+            "text": "Street lamps now only illuminate when the power plant is operational, affecting night visibility.",
+            "commit_ids": [
+              751128
+            ]
+          },
+          {
+            "text": "Fixed physics for gingerbread walls and gibs, improving structural interactions and combat debris behavior.",
+            "commit_ids": [
+              749763
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality of Life",
+        "items": [
+          {
+            "text": "Server browser protocol updated to improve server list reliability.",
+            "commit_ids": [
+              750918
             ]
           }
         ]
@@ -369,7 +389,7 @@
     "status": "ok",
     "notice": "",
     "pending_relevant_count": 0,
-    "summary": "### Events & Loot\n- Updated present drop to use the newer airdrop loot table.\n- Fixed Xmas event presents not spawning when the event is active.\n\n### World & Monuments\n- Cleared missing mesh references on various props and weapons, restoring invisible or broken models.\n- Sleeping or dead players inside underwater labs, desert military bases, or arctic research bases no longer block monument resets; they are killed when the reset occurs.\n\n### Audio & Stealth\n- Bushes hidden under foundations no longer produce sound, removing unintended audio cues.\n\n### User Interface\n- Loot timer UI size fixed; premium queue skip tag removed from non‑Facepunch servers; map grid and follow button tooltips restored.\n- CUI elastic scroll views now spring back correctly and input fields no longer display raw text tags.\n- Fixed CUI covering the compass and other HUD parts; Tab key focus issue resolved, keeping chat usable.\n\n### Gameplay & Deployables\n- Deployables can now be placed as foundations and be hammered up.\n- Weapon rack attachment fitting improved for scaled skinned meshes and the Uzi.\n\n### New Interactions & Bug Fixes\n- Players can receive phone calls from NPC numbers.\n- Fixed NullReferenceException that broke blackjack machine screens, restoring screen functionality.\n- Fixed NullReferenceException in Mortar.ClientOnPlayerMounted, allowing mortars to be mounted without errors.\n\n### Gameplay & Balance\n- Exploit protections added to the biofuel minigame to prevent cheating.\n- Map grid names no longer appear through the fog of war, preserving map secrecy.\n- Gingerbread wall and gib physics fix improves structure behavior and debris interactions.\n- Street lamps on the map now only illuminate when the power plant is operational, affecting night visibility.\n- Vehicle loot editing panel bugs fixed, allowing proper review and modification of vehicle inventories.\n\n### Connectivity & Server\n- Server browser join times improved, fixing slow joins from the panels server browser.\n- Steam authentication failures resolved when using Steam networking and SDR, enabling reliable connections.\n\n### UI & Quality of Life\n- Server chat and tip messages now retain line breaks, enhancing readability.\n- Map zoom is constrained to map edges on ultrawide monitors, preventing view beyond map boundaries.",
+    "summary": "### Seasonal Events\n- Christmas presents now drop correctly during the holiday event.\n\n### Connectivity & Server Access\n- Steam authentication failures are resolved, improving connection reliability for Steam networking and SDR.\n- Server browser join times are faster thanks to a fix for slow joins from the panels list.\n\n### World & Monument Reset\n- Sleeping or dead players no longer block monument resets in underwater labs, desert military bases, or arctic research bases; sleepers are removed when a reset occurs.\n\n### Gameplay Enhancements\n- Weapon rack now fits attachments on scaled skinned meshes and the Uzi, and you can preview weapon mods on the placement ghost.\n- Deployables can be placed as foundations and later hammered back up.\n- Phones can now ring you with calls from NPC numbers.\n- Mortar can now be mounted without errors.\n- Blackjack machines now display screens correctly, restoring UI functionality.\n\n### Communication & UI\n- Pressing Tab to switch chat channels no longer removes focus from the chat input box, allowing seamless channel changes.\n- HUD elements no longer obscure the compass, keeping navigation clear.\n\n### Audio & Immersion\n- Bush sounds that should be silent when hidden under foundations are now muted, reducing unintended audio cues.\n\n### Map & Navigation\n- Map grid names no longer appear over the fog of war, preventing unintended location information leaks.\n- Map zoom is constrained to the map edges on ultrawide displays, fixing view overflow issues.\n\n### UI & Quality of Life\n- Loot timer icons on attachment slots are correctly sized, ensuring visibility of loot timers.\n- Server chat and tip messages retain line breaks, improving readability.\n- Vehicle editing loot panel UI issues have been resolved, streamlining vehicle inventory management.\n- CUI input fields now display formatted text correctly instead of raw tags.\n- CUI elastic scroll views correctly spring back after scrolling.\n- CUI grids no longer collapse and icons remain correct instead of defaulting to the Rust logo.\n- Text fields now maintain appropriate size without expanding with their content.\n\n### Security\n- Added protections against exploits in the biofuel minigame.\n\n### Gameplay & Balance\n- Street lamps now only illuminate when the power plant is operational, affecting night visibility.\n- Fixed physics for gingerbread walls and gibs, improving structural interactions and combat debris behavior.\n\n### Quality of Life\n- Server browser protocol updated to improve server list reliability.",
     "new_items": [],
     "new_relevant_count": 0,
     "new_summary": ""
