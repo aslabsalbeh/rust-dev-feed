@@ -6,44 +6,56 @@
     <description>AI-summarized daily Rust development updates from Facepunch source-control commits.</description>
     <language>en-ca</language>
     <ttl>15</ttl>
-    <lastBuildDate>Mon, 21 Dec 2026 18:17:19 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 20:17:59 -0500</lastBuildDate>
     <item>
       <title>Today's Rust Updates — Dec 21</title>
       <description>&lt;div class="rust-dev-summary"&gt;
-&lt;p&gt;&lt;strong&gt;52 development commits&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;63 development commits&lt;/strong&gt;&lt;/p&gt;
 
-
-&lt;h3&gt;Dogs &amp;amp; Pets&lt;/h3&gt;
+&lt;div class="rust-new-updates"&gt;
+&lt;h3&gt;✨ NEW — LAST 3 HRS&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="752103"&gt;Dogs cannot be ordered in safe zones; they ignore player commands there.&lt;/li&gt;
-&lt;li data-rust-commits="752103,752096"&gt;Uncoated dogs now lose health in cold and radiation, and meat stored in kennels can spoil.&lt;/li&gt;
-&lt;li data-rust-commits="752089"&gt;Dying dogs no longer disconnect nearby players.&lt;/li&gt;
-&lt;li data-rust-commits="752101"&gt;Only one dog attacks a player at a time; other dogs circle and bark until it’s their turn.&lt;/li&gt;
-&lt;li data-rust-commits="752098"&gt;Free dogs automatically return to their kennel when the owner is at home, flee if the kennel is destroyed, and dogs on the same team are friendly.&lt;/li&gt;
-&lt;li data-rust-commits="752097"&gt;New command lets you send a dog to the direction you look or to a map marker, where it will guard the spot until recalled.&lt;/li&gt;
-&lt;li data-rust-commits="752095"&gt;Wild dogs can be tamed by feeding them and adding a collar; the old luring‑into‑dog‑house mechanic has been removed.&lt;/li&gt;
-&lt;li data-rust-commits="752091,752093"&gt;Dog obedience now depends on a single bond that is increased by meat, petting, and company; orders always finish, and low bond only slows travel.&lt;/li&gt;
-&lt;li data-rust-commits="752083"&gt;Wounded dogs now run away and return later instead of dying outright, and NPCs no longer walk over dog houses.&lt;/li&gt;
-&lt;li data-rust-commits="752079,752082"&gt;The dog clicker UI has been removed; dogs now learn from completing orders and from meat rewards.&lt;/li&gt;
-&lt;li data-rust-commits="752105"&gt;Pet alert markers now use the new map marker system.&lt;/li&gt;
+&lt;li data-rust-commits="752151"&gt;Fixed missing gesture pack in the gestures settings, making all gesture packs selectable.&lt;/li&gt;
+&lt;li data-rust-commits="753172,753173"&gt;Fixed engine ribbon covering the hostile timer UI.&lt;/li&gt;
+&lt;li data-rust-commits="752156,752158"&gt;Fixed map stutter when jumping while following the player.&lt;/li&gt;
+&lt;li data-rust-commits="752152"&gt;Fixed gesture handling on UI panels, improving interaction reliability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;h3&gt;UI&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="751911"&gt;Fixed long server UI text being cut in half, restoring full messages.&lt;/li&gt;
+&lt;li data-rust-commits="752151"&gt;Fixed missing gesture pack in the gestures settings, making all gesture packs selectable.&lt;/li&gt;
+&lt;li data-rust-commits="753172,753173"&gt;Fixed engine ribbon covering the hostile timer UI.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Crafting&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="751989"&gt;Fixed a bug where rapid clicks in the crafting menu caused multiple items to be crafted; now each click crafts only one item.&lt;/li&gt;
+&lt;li data-rust-commits="751989"&gt;Fixed crafting menu spam: after the first click, each subsequent click now crafts a single item instead of multiple items.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Dogs (NPC &amp;amp; AI)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="752079,752091,752093"&gt;Removed the dog clicker and introduced a bond system; dogs learn from orders, meat rewards, petting and company, and obedience now depends on a single bond value.&lt;/li&gt;
+&lt;li data-rust-commits="752083,752097,752098,752101"&gt;Overhauled dog behavior: wounded dogs retreat and return instead of dying, dogs can be sent to map markers or where you look to guard spots, only one dog attacks a player at a time while others circle and bark, and dogs flee when their kennel is destroyed.&lt;/li&gt;
+&lt;li data-rust-commits="752095,752096,752103"&gt;Added new dog mechanics: tame wild dogs by feeding and collaring, dogs lose health in cold and radiation without a coat, kennel meat now spoils, dogs refuse orders in safe zones, and pet FSM queue now runs before livestock for better pathing priority.&lt;/li&gt;
+&lt;li data-rust-commits="752089,752085"&gt;Fixed bugs affecting dogs: dying dogs no longer disconnect nearby players, and a second pause bug that dropped paths for other animals has been resolved.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Map &amp;amp; Navigation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="752156,752158"&gt;Fixed map stutter when jumping while following the player.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quality of Life&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li data-rust-commits="752152"&gt;Fixed gesture handling on UI panels, improving interaction reliability.&lt;/li&gt;
+&lt;li data-rust-commits="751990"&gt;Resolved crafting spam click issue, preventing accidental multiple craft attempts.&lt;/li&gt;
+&lt;li data-rust-commits="751912"&gt;Corrected CUI text rendering on panels, ensuring readable UI messages.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;Gameplay &amp;amp; Balance&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li data-rust-commits="752085"&gt;Fixed a bug where a second pause could cause other animals to lose their pathing, restoring normal animal movement.&lt;/li&gt;
-&lt;li data-rust-commits="751990"&gt;Resolved an issue where rapid clicking could spam the crafting system, preventing unintended multiple craft attempts.&lt;/li&gt;
-&lt;li data-rust-commits="751911"&gt;Corrected UI text truncation on server messages, ensuring full information is displayed to players.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;UI &amp;amp; Quality of Life&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li data-rust-commits="751912"&gt;Fixed panels CUI text rendering issues, improving readability of in‑game UI elements.&lt;/li&gt;
+&lt;li data-rust-commits="752105"&gt;Pet alert markers now appear on the new map marker system, improving alert visibility.&lt;/li&gt;
+&lt;li data-rust-commits="752082"&gt;The dog clicker has been removed, disabling clicker interactions with dogs.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;</description>
       <guid isPermaLink="false">rust-dev-2026-12-21</guid>
-      <pubDate>Mon, 21 Dec 2026 18:17:19 -0500</pubDate>
+      <pubDate>Mon, 21 Dec 2026 20:17:59 -0500</pubDate>
     </item>
     <item>
       <title>Yesterday's Rust Updates — Dec 20</title>
